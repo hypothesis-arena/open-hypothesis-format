@@ -571,7 +571,7 @@ def check_licence(card, errors, warnings, licences=None):
         if not SPDX_FORM.fullmatch(licence):
             warnings.append(issue('REF_LICENCE_FORM', path, f'{licence!r} is neither an SPDX id nor a LicenseRef- id'))
         return
-    found = errors if card.get('standard_version') == '1.3' else warnings
+    found = errors if card.get('standard_version') in ('1.3', '1.4') else warnings
     licences = licences if licences is not None else load(ROOT / 'vocabularies/licence-refs-1.json')
     since = {row['id']: row['since'] for row in licences['licence_refs']}
     if licence not in since:
@@ -627,7 +627,7 @@ def check_quotes(card, errors, warnings):
     reason. The reported words of the estimate are in the quote. A dose or an age in the quote
     without the matching condition or a gap is a warning, because the pattern is a heuristic.
     """
-    if card.get('standard_version') not in ('1.1', '1.2', '1.3'):
+    if card.get('standard_version') not in ('1.1', '1.2', '1.3', '1.4'):
         return
     for index, line in enumerate(layers(card, 'added').get('evidence', {}).get('lines', [])):
         quote = unwrap(line.get('quote'))
@@ -654,8 +654,8 @@ def check_quotes(card, errors, warnings):
 def check(card, taxa=None, release=None, licences=None):
     errors, warnings, external, comparable, not_comparable = [], [], [], [], []
     fields = {}
-    if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3'):
-        return {'valid': False, 'errors': [issue('REF_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0, 1.1, 1.2 and 1.3 cards are checked')],
+    if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3', '1.4'):
+        return {'valid': False, 'errors': [issue('REF_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0, 1.1, 1.2, 1.3 and 1.4 cards are checked')],
                 'warnings': [], 'external': [], 'comparable': [], 'not_comparable': [], 'completeness': None}
     ids = identifiers(card, errors)
     domains = {zone: layers(card, zone).get('profile', {}).get('domain') for zone in ZONES}

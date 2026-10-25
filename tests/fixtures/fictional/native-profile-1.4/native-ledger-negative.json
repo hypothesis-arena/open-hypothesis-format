@@ -1,0 +1,381 @@
+{
+  "format": "ohf-entailment-ledger/2",
+  "canonicalisation": "value_sha256: SHA-256 of the UTF-8 bytes of json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')), value as given to the checker; passage_sha256: SHA-256 of the UTF-8 bytes of the passage text as given to the checker; note_sha256: SHA-256 of the UTF-8 bytes of the note; target_sha256: the same canonical JSON hash of the versioned scientific target projection, required for a direction item; all written \"sha256:<hex>\"; entries keyed \"<pointer>|<basis>\", each a list of checks in time order",
+  "card_id": "h_native-relational-fictional",
+  "card_version": 1,
+  "proposition_version": 1,
+  "content_hash": "sha256:218641599f7f199f9e54cbd0ee2952bb2f516df9f47289144e3f7cee83033a73",
+  "target_projection": "ohf-target-projection/1",
+  "entries": {
+    "/added/layers/core/statement|src": [
+      {
+        "value_sha256": "sha256:97907274d75e595d935cf1c5a633401e25f59bbae04e8fdd6fecb0418b403a9f",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/scope|src": [
+      {
+        "value_sha256": "sha256:de2f26c7cc9b3df4643d84c7da86d19df5c4047b9f8c08c15ae86dcf38d9b5b9",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/kind|src": [
+      {
+        "value_sha256": "sha256:c77844b220c506315c87428b86045ef6092d31b46eae48060d71790bdf972a06",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/atoms/0/statement|src": [
+      {
+        "value_sha256": "sha256:ad052b5612d245d7be29fc5c77c1867fbce6cf1d51e3aecc0b248069db6d3c59",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/atoms/0/claim_type|src": [
+      {
+        "value_sha256": "sha256:c77844b220c506315c87428b86045ef6092d31b46eae48060d71790bdf972a06",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/atoms/0/modality|src": [
+      {
+        "value_sha256": "sha256:ff278f96de1e0054fc6dda4d8dd7ceb593b081768618deac8e7725361786fa70",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/atoms/0/modality|basis_quote": [
+      {
+        "value_sha256": "sha256:ff278f96de1e0054fc6dda4d8dd7ceb593b081768618deac8e7725361786fa70",
+        "passage_sha256": "sha256:a94f8bffb614e6c6f90d90c0d3ca3618f23ab2407f1ede72f309cdaf3ae70e84",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/core/atoms/0/role|src": [
+      {
+        "value_sha256": "sha256:ae6e9157995bdbcae79f0221fc05ca3df41dadbabd1d489c5aaee1a944a9c16d",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/predictions/0/population|src": [
+      {
+        "value_sha256": "sha256:e2e89369dc56516a6de4d2d037ba2248376dff362241735f8f9abcff412112ee",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/predictions/0/endpoint|src": [
+      {
+        "value_sha256": "sha256:b338a7d29cdedc642081a0c7ca207c1f2eeec220df6e9bc8e664de869215521d",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/predictions/0/direction|src": [
+      {
+        "value_sha256": "sha256:035826b5763d6a37a391d63e75fb7a58b79985beedb6998d7913751bdfbcf418",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/predictions/0/horizon|src": [
+      {
+        "value_sha256": "sha256:374c10c514740554577624ecd5654dc18de035821c0d1b86cc557d69e43c79e6",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/evidence/lines/0/direction|src": [
+      {
+        "value_sha256": "sha256:5666e124fb7f7c8ce4ac2267169980fd7473e1ab2dbea58d3ad341c81468fe6b",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "target_sha256": "sha256:7da735295fcfcbaec90c4b2a8d064ef8c5d924fb77fcdd89f947cecbc7997d8b",
+        "target_projection": "ohf-target-projection/1",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/evidence/lines/0/indirectness|src": [
+      {
+        "value_sha256": "sha256:0c0b804179f9fb982fc48596fd55d4032beaf50d2e71e9c6b7220015146f6040",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "target_sha256": "sha256:7da735295fcfcbaec90c4b2a8d064ef8c5d924fb77fcdd89f947cecbc7997d8b",
+        "target_projection": "ohf-target-projection/1",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/evidence/lines/0/sample_size|src": [
+      {
+        "value_sha256": "sha256:29c2819829ac126af99cd65545446a5832e7fc3ca5a304033188a7538e84ae07",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ],
+    "/added/layers/evidence/lines/0/endpoint_kind|src": [
+      {
+        "value_sha256": "sha256:c621d603407128cd34d0e487ed8f8fb2f77038fede632f867c2364faa7df22aa",
+        "passage_sha256": "sha256:a36c2af490f4c9aab28208fcf2bf82428d87a3eced6ace5d2ff0bb9b765bec28",
+        "checked_at": "2026-02-03T00:00:01Z",
+        "verdict": "no",
+        "note_sha256": "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e"
+      }
+    ]
+  },
+  "notes": {
+    "sha256:fadb47cc6c9cb663efbcd395b570f9b30c29f83a361eec3b1f3f45d02b3eb59e": "Invented serialization test only; no checker ran."
+  },
+  "fixture": {
+    "kind": "fictional-native-complete-value-negative",
+    "scientific_evidence": false,
+    "actual_checker_invocations": 0,
+    "expected_mismatch_keys": [
+      "/added/layers/evidence/lines/0/direction|src",
+      "/added/layers/evidence/lines/0/endpoint_kind|src",
+      "/added/layers/evidence/lines/0/indirectness|src",
+      "/added/layers/evidence/lines/0/sample_size|src"
+    ],
+    "expected_item_count": 16,
+    "source_passage_verified": false
+  },
+  "native_complete_values": {
+    "/added/layers/evidence/lines/0/direction|src": {
+      "direction": "supports",
+      "target_statement": {
+        "format": "ohf-target-projection/1",
+        "kind": "prediction",
+        "zone": "added",
+        "identity": {
+          "card_id": "h_native-relational-fictional",
+          "proposition_id": "h_native-relational-fictional"
+        },
+        "card_conditions": {
+          "author": {
+            "core": {
+              "statement": "A square is followed by a circle in blue mode."
+            },
+            "not_recorded_core_conditions": [
+              "kind",
+              "explanandum",
+              "scope",
+              "context",
+              "assumptions",
+              "falsification_condition"
+            ],
+            "profile": {}
+          },
+          "added": {
+            "core": {
+              "statement": "A square is followed by a circle in blue mode.",
+              "kind": "mechanism",
+              "scope": "Blue boards only."
+            },
+            "not_recorded_core_conditions": [
+              "explanandum",
+              "context",
+              "assumptions",
+              "falsification_condition"
+            ],
+            "profile": {
+              "domain": [
+                "none"
+              ]
+            }
+          }
+        },
+        "targets": {
+          "added": {
+            "record": {
+              "id": "pr_glyph",
+              "population": "blue panels",
+              "endpoint": "circle count",
+              "direction": "increase",
+              "horizon": "one day",
+              "derives_from_atom_refs": [
+                "a_main"
+              ]
+            },
+            "atom_binding": {
+              "lineages": [
+                [
+                  {
+                    "id": "a_main",
+                    "statement": "Square precedes circle.",
+                    "claim_type": "mechanism",
+                    "modality": "proposed",
+                    "role": "core"
+                  }
+                ]
+              ],
+              "related_atoms": [
+                {
+                  "id": "a_main",
+                  "statement": "Square precedes circle.",
+                  "claim_type": "mechanism",
+                  "modality": "proposed",
+                  "role": "core"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence_conditions": {
+        "quote": "The square is followed by a circle.",
+        "indirectness": {
+          "system": "some",
+          "endpoint": "none",
+          "intervention": "none",
+          "comparison": "none"
+        },
+        "sample_size": 8,
+        "endpoint_kind": {
+          "value": "glyph shape",
+          "term": "other"
+        }
+      },
+      "line_quote": "The square is followed by a circle."
+    },
+    "/added/layers/evidence/lines/0/indirectness|src": {
+      "target_statement": {
+        "format": "ohf-target-projection/1",
+        "kind": "prediction",
+        "zone": "added",
+        "identity": {
+          "card_id": "h_native-relational-fictional",
+          "proposition_id": "h_native-relational-fictional"
+        },
+        "card_conditions": {
+          "author": {
+            "core": {
+              "statement": "A square is followed by a circle in blue mode."
+            },
+            "not_recorded_core_conditions": [
+              "kind",
+              "explanandum",
+              "scope",
+              "context",
+              "assumptions",
+              "falsification_condition"
+            ],
+            "profile": {}
+          },
+          "added": {
+            "core": {
+              "statement": "A square is followed by a circle in blue mode.",
+              "kind": "mechanism",
+              "scope": "Blue boards only."
+            },
+            "not_recorded_core_conditions": [
+              "explanandum",
+              "context",
+              "assumptions",
+              "falsification_condition"
+            ],
+            "profile": {
+              "domain": [
+                "none"
+              ]
+            }
+          }
+        },
+        "targets": {
+          "added": {
+            "record": {
+              "id": "pr_glyph",
+              "population": "blue panels",
+              "endpoint": "circle count",
+              "direction": "increase",
+              "horizon": "one day",
+              "derives_from_atom_refs": [
+                "a_main"
+              ]
+            },
+            "atom_binding": {
+              "lineages": [
+                [
+                  {
+                    "id": "a_main",
+                    "statement": "Square precedes circle.",
+                    "claim_type": "mechanism",
+                    "modality": "proposed",
+                    "role": "core"
+                  }
+                ]
+              ],
+              "related_atoms": [
+                {
+                  "id": "a_main",
+                  "statement": "Square precedes circle.",
+                  "claim_type": "mechanism",
+                  "modality": "proposed",
+                  "role": "core"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "evidence_conditions": {
+        "quote": "The square is followed by a circle.",
+        "sample_size": 8,
+        "endpoint_kind": {
+          "value": "glyph shape",
+          "term": "other"
+        },
+        "direction": "supports"
+      },
+      "indirectness": {
+        "system": "some",
+        "endpoint": "none",
+        "intervention": "none",
+        "comparison": "none"
+      },
+      "line_quote": "The square is followed by a circle."
+    },
+    "/added/layers/evidence/lines/0/sample_size|src": {
+      "sample_size": 8,
+      "line_quote": "The square is followed by a circle."
+    },
+    "/added/layers/evidence/lines/0/endpoint_kind|src": {
+      "endpoint_kind": "glyph shape",
+      "term": "other",
+      "note": "invented",
+      "line_quote": "The square is followed by a circle."
+    }
+  }
+}

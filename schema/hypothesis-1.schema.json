@@ -10996,7 +10996,8 @@
         "1.0",
         "1.1",
         "1.2",
-        "1.3"
+        "1.3",
+        "1.4"
       ]
     },
     "vocabularies": {
@@ -11407,7 +11408,8 @@
             "enum": [
               "1.1",
               "1.2",
-              "1.3"
+              "1.3",
+              "1.4"
             ]
           }
         },
@@ -12782,7 +12784,8 @@
           "standard_version": {
             "enum": [
               "1.2",
-              "1.3"
+              "1.3",
+              "1.4"
             ]
           }
         },
@@ -13229,7 +13232,10 @@
       "if": {
         "properties": {
           "standard_version": {
-            "const": "1.3"
+            "enum": [
+              "1.3",
+              "1.4"
+            ]
           },
           "author": {
             "properties": {
@@ -13260,6 +13266,60 @@
             "required": [
               "licence_refs"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "standard_version": {
+            "const": "1.4"
+          }
+        },
+        "required": [
+          "standard_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "added": {
+            "properties": {
+              "budget": {
+                "properties": {
+                  "model_calls": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "http_requests": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "input_tokens": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "output_tokens": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
           }
         }
       }

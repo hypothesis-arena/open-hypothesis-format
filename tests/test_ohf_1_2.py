@@ -296,11 +296,21 @@ def test_target_statement_for_each_kind_of_target(kind):  # P2c
     }[kind]()
     line['target_ref'] = expected[0]
     statement = target_statement(card, line)
+    assert statement['format'] == 'ohf-target-projection/1'
+    projected = statement['targets']['author' if kind == 'proposition' else 'added']
     if kind == 'alternative':
         alternative = next(a for a in layers['core']['alternative_explanations']['value'] if a.get('id') == expected[0])
-        assert statement == alternative['claim_or_ref'].get('text', alternative['claim_or_ref'].get('ref'))
+        assert projected['record']['claim_or_ref'] == alternative['claim_or_ref']
+    elif kind == 'step':
+        assert projected['entities']['subject_ref']['label'] == expected[1]['subject']
+        assert projected['entities']['object_ref']['label'] == expected[1]['object']
+        assert projected['record']['relation'] == expected[1]['relation']
+    elif kind == 'prediction':
+        assert all(projected['record'][key] == value for key, value in expected[1].items())
+    elif kind == 'proposition':
+        assert projected['record'] == expected[1]
     else:
-        assert statement == expected[1]
+        assert projected['record']['statement'] == expected[1]
 
 
 def test_target_statement_of_an_alternative_named_by_pointer():
@@ -310,7 +320,8 @@ def test_target_statement_of_an_alternative_named_by_pointer():
     for pointer in ('/added/layers/core/alternative_explanations/value/0', '/added/layers/core/alternative_explanations/0'):
         line['target_ref'] = {'kind': 'card', 'pointer': pointer}
         claim = alternatives[0]['claim_or_ref']
-        assert target_statement(card, line) == claim.get('text', claim.get('ref'))
+        projection = target_statement(card, line)
+        assert projection['targets']['added']['record']['claim_or_ref'] == claim
 
 
 def ledger_errors(card):
@@ -353,9 +364,13 @@ def test_target_statement_of_the_cards_own_version():  # Codex R1
     own = {f"{card['id']}@{card['version']}", f"{card['identity']['proposition_id']}@{card['identity']['version']}"}
     for ref in own:
         line['target_ref'] = ref
-        assert target_statement(card, line) == statement
+        projection = target_statement(card, line)
+        assert projection['kind'] == 'proposition'
+        assert projection['targets']['author']['record'] == statement
     line['target_ref'] = 'h_fictional-other-card@1'
-    assert target_statement(card, line) == 'h_fictional-other-card@1'
+    assert target_statement(card, line) == {
+        'format': 'ohf-target-projection/1', 'kind': 'external_unresolved',
+        'reference': 'h_fictional-other-card@1'}
 
 
 def test_a_changed_own_statement_makes_the_direction_check_stale():  # Codex R1
@@ -416,7 +431,7 @@ def test_predicates_pin_matches_the_vocabulary():
 
 
 def test_schema_predicates_are_the_vocabulary():
-    clause = schema_clause(['1.2', '1.3'])
+    clause = schema_clause(['1.2', '1.3', '1.4'])
     value = next(c for c in clause if 'atoms' in str(c) and 'enum' in str(c))
     value = value['properties']['added']['properties']['layers']['properties']['core']['properties']['atoms']['items']
     value = value['properties']['triple']['properties']['value']['properties']

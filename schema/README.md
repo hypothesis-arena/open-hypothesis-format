@@ -4,7 +4,8 @@ All schemas use JSON Schema draft 2020-12. The `$id` of each schema is its OHF i
 
 | Schema | Validates |
 | --- | --- |
-| [hypothesis-1.schema.json](hypothesis-1.schema.json) | A hypothesis card, `"standard_version"` `"1.0"`, `"1.1"`, `"1.2"` or `"1.3"`. |
+| [hypothesis-1.schema.json](hypothesis-1.schema.json) | A hypothesis card, `"standard_version"` `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"` or `"1.4"`. |
+| [native-renderer-selector-1.schema.json](native-renderer-selector-1.schema.json) | The external selector shape for the native relational renderer specification. Profile-definition identity and strict consumer selection are checked separately. |
 | [hypothesis-relations-1.schema.json](hypothesis-relations-1.schema.json) | A detached relations artifact: typed edges between card versions in a fixed pool. Types: `rival_same_explanandum`, `nested`, `compatible_independent`, `duplicate`, `refines`, `unrelated`, `analog`, `mechanism_neighbour` (the last two from OHF 1.1; an end may name one record of its card version). Support and contradiction are evidence relations, not relations between hypotheses, and are not included. |
 | [pair-brief-1.schema.json](pair-brief-1.schema.json) | A pair brief: what two card versions share and what would tell them apart. It describes the pair and does not judge which hypothesis is better. |
 | [scientific-field-extensions.schema.json](scientific-field-extensions.schema.json) | Nothing on its own. It is a library of named definitions for five scientific fields and the records they reference. Validate a fragment against one definition by reference, for example `{"$ref": "#/$defs/author:core.potential_benefit"}`. |

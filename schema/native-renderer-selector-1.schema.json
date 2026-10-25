@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ohf:native-renderer-selector@1",
+  "title": "Native relational renderer selector shape",
+  "description": "External shape only. Consumers additionally require exact integer epoch representation and the actual canonical definition digest.",
+  "type": "object",
+  "properties": {
+    "id": {"const": "ohf-native-relational@1"},
+    "epoch": {"type": "integer", "const": 2},
+    "definition_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"}
+  },
+  "required": ["id", "epoch", "definition_sha256"],
+  "additionalProperties": false
+}

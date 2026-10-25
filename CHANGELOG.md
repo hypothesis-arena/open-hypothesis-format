@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- Bind direction checks to the complete scientific target and evidence conditions, with explicit input and ledger identities.
+- Define an explicitly selected native relational renderer profile with full-schema and ledger-binding requirements, supported-shape rules and an explicit refusal contract.
+- Require nonnegative known budget counters for cards declaring format 1.4.
+- Generate specification summary counts from the field catalogue and gap policy.
+
 ## 1.3.1 (2026-10-24)
 
 - Correct the catalogue path count in the specification index and glossary from 219 to 220. A regression test compares the counts in both documents and the field reference with the field catalogue. No format or validation rule changes.

@@ -25,8 +25,20 @@ jobs:
         run: |
           .venv/bin/python tools/check_mapping.py
           .venv/bin/python tools/build_field_reference.py --check
+          .venv/bin/python tools/build_summary_counts.py --check
           .venv/bin/python tools/build_related_standards.py --check
           .venv/bin/python tools/validate.py --schema schema/gap-path-policy-1.schema.json spec/gap-path-policy.json
+      - name: Native renderer specification and fictional data
+        run: |
+          test -s tests/fixtures/fictional/native-profile-1.4/card.json
+          test -s tests/fixtures/fictional/native-profile-1.4/selector.json
+          test -s tests/fixtures/fictional/native-profile-1.4/native-ledger-negative.json
+          .venv/bin/python tools/validate.py --schema schema/native-renderer-selector-1.schema.json tests/fixtures/fictional/native-profile-1.4/selector.json
+          .venv/bin/python tools/validate.py tests/fixtures/fictional/native-profile-1.4/card.json
+          .venv/bin/python tools/content_hash.py --check tests/fixtures/fictional/native-profile-1.4/card.json
+          .venv/bin/python tools/check_refs.py tests/fixtures/fictional/native-profile-1.4/card.json
+          .venv/bin/python tools/check_gaps.py tests/fixtures/fictional/native-profile-1.4/card.json
+          .venv/bin/python -m pytest -q tests/test_native_renderer_spec.py tests/test_ohf_1_4.py
       - name: Examples
         shell: bash
         run: |
