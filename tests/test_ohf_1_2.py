@@ -25,7 +25,9 @@ SCHEMA = load(ROOT / 'schema/hypothesis-1.schema.json')
 CATALOGUE = load(ROOT / 'spec/field-catalogue.json')
 RAPA = load(ROOT / 'examples/cards/intermittent-rapamycin-mtorc2.json')
 PETO = load(ROOT / 'examples/cards/peto-paradox-mammals.json')
-LEGACY = sorted((ROOT / 'examples/cards').glob('*.json')) + sorted((ROOT / 'tests/fixtures').rglob('*.json'))
+LEGACY = sorted((ROOT / 'examples/cards').glob('*.json')) + sorted(
+    path for path in (ROOT / 'tests/fixtures').rglob('*.json')
+    if not path.is_relative_to(ROOT / 'tests/fixtures/fictional/native-profile-1.4'))
 
 WITHHELD = 52  # rapa: the first line whose quote is withheld
 REASON = f'/added/layers/evidence/lines/{WITHHELD}/quote_withheld/value/reason'
