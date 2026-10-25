@@ -108,3 +108,16 @@ def test_bare_reader_standard_value_control_on_same_invented_records():
         for record in standard_control['entries'][ledger.key_of(item)]:
             record['value_sha256']=ledger.value_sha256(item['value'])
     assert ledger.check(c,standard_control)==[]
+
+
+def test_schema_valid_format_1_4_missing_direction_binding_refuses():
+    c=load('card.json');history=load('native-ledger-negative.json')
+    for item in ledger.value_items(c):
+        for entry in history['entries'][ledger.key_of(item)]:
+            entry['value_sha256']=ledger.value_sha256(item['value'])
+    assert not validation_errors(SCHEMA,c) and ledger.check(c,history)==[]
+    key='/added/layers/evidence/lines/0/direction|src'
+    history['entries'][key][0].pop('target_projection')
+    history['entries'][key][0].pop('target_sha256')
+    errors=ledger.check(c,history)
+    assert len(errors)==1 and errors[0].startswith(key+': target projection binding is missing or stale')

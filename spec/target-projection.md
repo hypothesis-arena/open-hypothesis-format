@@ -1,33 +1,29 @@
 # Direction-check target binding
 
-A direction check binds the complete scientific target and the evidence line's conditions to its input. Its projection format is `ohf-target-projection/1`. Canonical JSON is UTF-8 with sorted keys, no insignificant separators and unescaped Unicode. The pure API is `target_statement(card, line)`; `value_sha256(projection)` identifies its result. `checked_value` places that result in the direction input.
+For cards declaring format 1.4, direction checks bind the complete target and evidence conditions through `ohf-target-projection/1`. Formats 1.2 and 1.3 use the target statement: an atom's statement; a prediction's population, endpoint and direction; a step's subject, relation and object; an alternative's claim; or the proposition's statement.
 
-## Scientific input
+The pure API is `target_statement(card, line)`, selected by the card's format. Canonical JSON is UTF-8 with sorted keys, no insignificant separators and unescaped Unicode. For format 1.4, `checked_value` includes the projection and evidence conditions, and `value_sha256` identifies the complete value.
 
-The projection retains card and proposition identifiers, target kind and selected zone, complete target values, and scientific core statement, kind, scope, context, assumptions, explanandum and falsification conditions. Domain-profile conditions and available author/added counterparts are retained. Unrecorded conditions are named explicitly; absence does not establish unrestricted applicability.
+## Target conditions
 
-An atom retains ordered root-to-target lineage, every scope/context override/operator, and transitive local requires/contradicts dependencies with their ancestors. A prediction retains its complete population, system, intervention, comparator/control, endpoint/measure, form, direction, threshold/equivalence bounds, horizon, age window, uncertainty, intercurrent events and other scientific members. Its derives-from atom lineage is included. Used entity definitions are bound in the target's own zone.
+The projection retains card and proposition identifiers, target kind and zone, complete target values, core statement, kind, scope, context, assumptions, explanandum, falsification conditions and domain-profile conditions. Available author/added counterparts are retained. Unrecorded conditions are named explicitly.
 
-An alternative holds its literal claim or its typed local referent's complete projection and context. Reference chains use the same bounded resolver. Ambiguous, duplicate, missing, external or unsupported referents and cyclic parent/reference chains refuse rather than yielding a partial scientific target. A resolved referent is a namespace boundary: the surrounding alternative cannot resolve its entities again in another zone. Unrelated same-ID entities in another zone do not affect that referent.
+Atoms retain ordered root-to-target lineage, scope/context overrides, operators, and transitive local requires/contradicts dependencies with their ancestors. Predictions retain population, system, intervention, comparator/control, endpoint/measure, form, direction, thresholds, horizon, age window, uncertainty and intercurrent events. Their derives-from atom lineage is included. Used entity definitions are bound in the target's own zone.
 
-The resolver permits at most 16 reference transitions and a shared budget of 64 target projections, including counterpart branches. These bounds do not prove scientific consistency, scope inheritance, implication or unit equivalence.
+An alternative holds its literal claim or its typed local referent's full projection and context. Ambiguous, duplicate, missing, external or unsupported references and cyclic parent/reference chains refuse. A resolved referent is a namespace boundary: the surrounding alternative uses its already resolved entities. The resolver permits at most 16 reference transitions and 64 target projections, including counterpart branches.
 
-Metadata exclusion applies at known source-wrapper/record boundaries. Scientific logical members are retained even when their names resemble bookkeeping. In particular, `quote_withheld.value.paraphrase` is scientific relation input, whereas the source wrapper's annotation and access/assessment metadata are separate. A change to scientific conditions, local referents, relevant entities or the line's scientific values changes the direction input. Unrelated target records and transport metadata do not become scientific conditions.
+Metadata exclusion applies at known source-wrapper/record boundaries. Logical members are retained even when their names resemble bookkeeping. In particular, `quote_withheld.value.paraphrase` belongs to the relation input; the wrapper's annotation and access/assessment metadata are separate. Changes to relevant conditions, referents, entities or evidence values change the direction input.
 
-## Ledger identity and active history
+## Ledger bindings
 
-Ledger format `ohf-entailment-ledger/2` identifies the projection version. Each direction history entry records `target_projection` and `target_sha256`; its `value_sha256` covers the complete checked value, including the projection. All bindings must match current input. A low-level value/passage hash match alone does not admit a direction entry lacking its own projection binding.
+Format 1.4 uses `ohf-entailment-ledger/2` with a projection version on the ledger and `target_projection`/`target_sha256` on each direction history entry. `value_sha256` covers the complete checked value. Current input, target, passage and entry bindings must match. A missing or stale direction projection binding refuses.
 
-The checker filters eligible history before taking the worst current verdict. A matching later result cannot hide a worse eligible result. Changed target conditions invalidate support even when an outer card/ledger envelope is refreshed. Source-passage, whole-card, proposition-version and release-envelope identities remain separate from the scientific target digest. A metadata revision can preserve that digest while needing a new explicit envelope and lineage.
+The checker filters eligible history before selecting the worst current verdict. A later result cannot hide a worse eligible result. Target, passage, card hash, proposition version and release envelope have separate identities. A metadata revision can retain the target digest while requiring a new explicit envelope and lineage.
 
-Input serialization identifies supplied bytes; it does not attest that a remote checker received them. A producer must freeze checker-visible input, effective configuration and result linkage before merge. Build, stale detection, merge, carry, restore, validation and export must use the same selected encoding and eligibility contract. Digests cannot be stamped onto unbound results to create a check. Reproduction uses the exact declared tool and artifact pins; no frozen record is automatically regraded.
+Producers freeze input, configuration and result linkage before merge. Build, stale detection, merge, carry, restore, validation and export use the same selected encoding and eligibility rules. Unbound results cannot acquire a check through refreshed hashes. Formats 1.2 and 1.3 retain their statement-based values, ledger entries and envelope rules.
 
-## Native renderer selection
+## Native renderer
 
-The [native relational renderer specification](native-renderer-profile.md) shares the target projection while retaining its complete quotation, indirectness and term conditioning. Equal target digests do not imply equal full checked-value hashes. Its external selector and schema/binding conformance are explicit. The bare standard reader refuses the different native complete encodings; removing conditioning or converting hashes cannot discharge that refusal.
+The [native relational renderer specification](native-renderer-profile.md) shares the projection while retaining quotation, indirectness and term conditioning. Equal target digests do not imply equal complete-value hashes. Its selector and conformance are explicit; the bare reader refuses the native complete encodings.
 
-## Structural and accounting boundaries
-
-For format 1.4, known model/HTTP/token counters have minimum 0. JSON Schema treats integral1.0 as an integer; negative, nonintegral and boolean known counters refuse. Token nulls stay null; required model/HTTP totals remain integers. Unknown history cannot be converted to zero. This shape constraint is not an accounting-completeness or resource-admission result.
-
-Projection/ledger/schema checks establish structural input identity. They do not establish source authenticity, semantic support, scientific applicability, extraction completeness, whole-card acceptance or actual checker execution. Specification class/policy summary counts are generated by `tools/build_summary_counts.py`; its `--check` mode detects drift against catalogue/policy data.
+Validation checks structure and bindings; it does not assess scientific content.

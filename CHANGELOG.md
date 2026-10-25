@@ -2,7 +2,7 @@
 
 ## 1.4.0
 
-- Bind direction checks to the complete scientific target and evidence conditions, with explicit input and ledger identities.
+- For cards declaring format 1.4, bind direction checks to the complete target and evidence conditions in `ohf-entailment-ledger/2`, with explicit input and target identities.
 - Define an explicitly selected native relational renderer profile with full-schema and ledger-binding requirements, supported-shape rules and an explicit refusal contract.
 - Require nonnegative known budget counters for cards declaring format 1.4.
 - Generate specification summary counts from the field catalogue and gap policy.

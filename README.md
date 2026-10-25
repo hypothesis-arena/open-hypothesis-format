@@ -8,7 +8,7 @@ Biological hypotheses are written as prose, spread across papers, preprints and,
 
 In OHF, a **hypothesis** is a proposed claim about a living system, typically an explanation of an observed phenomenon, that goes beyond established knowledge at the time it is stated, is stated with its scope and conditions, and entails observations that would count for or against it. The [glossary](spec/glossary.md) defines the other terms.
 
-This repository holds OHF 1.4.0: the specification, JSON Schemas, vocabularies, example cards and reference tools. A card declares its format, and the tools select that format's rules. See [OHF 1.4](spec/README.md#ohf-14) and the [native relational renderer specification](spec/native-renderer-profile.md).
+This repository holds OHF 1.4.0: the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.4 is a minor version of 1.3; a 1.0, 1.1, 1.2 or 1.3 card stays valid and is checked by its own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
 
 - **Implementers** who write, convert or read cards: start with the [schema](schema/hypothesis-1.schema.json) and the [validator](tools/validate.py).
 - **Scientists and reviewers**: start with the [field reference](spec/fields.md) and the [specification](spec/README.md).
@@ -93,4 +93,4 @@ Material from third parties is not relicensed. Passages that the example cards q
 
 ## Format 1.4
 
-Direction checks bind the scientific target and evidence conditions to immutable input and ledger history. Known budget counters are nonnegative for cards declaring format 1.4. The [native relational renderer specification](spec/native-renderer-profile.md) defines an explicitly selected technical profile; its producer implementation and conformance are separate from the standard tools.
+For cards declaring format 1.4, direction checks use the complete target and evidence conditions. Known budget counters are nonnegative. The [native relational renderer specification](spec/native-renderer-profile.md) defines an explicit profile, its supported fields and refusal rules. Producer implementations test their conformance separately.

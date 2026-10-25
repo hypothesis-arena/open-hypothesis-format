@@ -62,6 +62,7 @@ CANONICALISATION = ('value_sha256: SHA-256 of the UTF-8 bytes of json.dumps(valu
                     'target_sha256: the same canonical JSON hash of the versioned scientific target '
                     'projection, required for a direction item; '
                     'all written "sha256:<hex>"; entries keyed "<pointer>|<basis>", each a list of checks in time order')
+RELEASED_CANONICALISATION = 'value_sha256: SHA-256 of the UTF-8 bytes of json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(\',\', \':\')), value as given to the checker; passage_sha256: SHA-256 of the UTF-8 bytes of the passage text as given to the checker; note_sha256: SHA-256 of the UTF-8 bytes of the note; all written "sha256:<hex>"; entries keyed "<pointer>|<basis>", each a list of checks in time order'
 LEDGER_NAME = 'entailment-ledger.json'
 
 # ------------------------------------------------------------------ the item-building rules
@@ -236,6 +237,66 @@ def _target_in_zone(card, zone, kind, node, seen, depth, budget):
     return out
 
 
+def _released_target_statement(card, line):
+    """What the line bears on: an atom's statement; a prediction's population, endpoint and
+    direction; a mechanism step's subject, relation and object; an alternative explanation's
+    claim; or the proposition's statement. A target_ref in a source wrapper (OHF 1.1) is read
+    through it. A card pointer is resolved, and so is a versioned reference to this card's own
+    proposition; a reference to another card has no statement in this card and is given as it stands."""
+    layers = card['added']['layers']
+    ref = _value(line.get('target_ref'))
+    if isinstance(ref, dict) and ref.get('kind') == 'card':
+        pointer = ref.get('pointer', '')
+        kinds = (('atom', 'core/atoms/'), ('prediction', 'predictions/'), ('step', 'mechanism/steps/'),
+                 ('alternative', 'core/alternative_explanations/'), ('proposition', 'core/statement'))
+        kind = next((k for k, part in kinds if part in pointer), None)
+        if kind is None:
+            raise ValueError(f'evidence line {line.get("id")}: target_ref {ref!r} names no target of a known kind')
+        return _released_render(card, kind, _resolve(card, pointer))
+    if not isinstance(ref, str):
+        return ref
+    named = [('atom', a) for a in layers.get('core', {}).get('atoms', []) if _value(a.get('id')) == ref]
+    named += [('prediction', pr) for pr in layers.get('predictions', []) if _value(pr.get('id')) == ref]
+    named += [('step', st) for st in layers.get('mechanism', {}).get('steps', []) if _value(st.get('id')) == ref]
+    named += [('alternative', al) for al in _value(layers.get('core', {}).get('alternative_explanations')) or []
+              if _value(al.get('id')) == ref]
+    if len(named) == 1:
+        return _released_render(card, *named[0])
+    if named:
+        raise ValueError(f'evidence line {line.get("id")}: target_ref {ref!r} names more than one record')
+    if ref in own_versions(card):  # this card's own proposition, named by its version
+        return _released_render(card, 'proposition', card['author']['layers']['core']['statement'])
+    if '@' in ref:  # a versioned proposition of another card: not in this card
+        return ref
+    raise ValueError(f'evidence line {line.get("id")}: target_ref {ref!r} names no atom, prediction, '
+                     'mechanism step or alternative of this card')
+
+
+def _released_render(card, kind, node):
+    if kind == 'atom':
+        return _value(node.get('statement'))
+    if kind == 'prediction':
+        return {k: _value(node[k]) for k in ('population', 'endpoint', 'direction') if k in node}
+    if kind == 'step':
+        entities = {_value(e.get('id')): _value(e.get('label'))
+                    for e in card['added']['layers'].get('mechanism', {}).get('entities', [])}
+
+        def entity(ref):
+            ref = _value(ref)
+            if isinstance(ref, dict) and ref.get('kind') == 'card':
+                return _value(_resolve(card, ref['pointer']).get('label'))
+            return entities.get(ref, ref)
+        out = {'subject': entity(node.get('subject_ref')), 'relation': _value(node.get('relation')),
+               'object': entity(node.get('object_ref'))}
+        if 'sign' in node:
+            out['sign'] = _value(node['sign'])
+        return out
+    if kind == 'alternative':
+        claim = node.get('claim_or_ref', {})
+        return claim.get('text') if claim.get('kind') == 'literal' else claim.get('ref')
+    return _value(node)
+
+
 def target_statement(card, line, *, _seen=frozenset(), _depth=0, _budget=None):
     """Versioned scientific target projection, not the former display-only summary.
 
@@ -244,6 +305,8 @@ def target_statement(card, line, *, _seen=frozenset(), _depth=0, _budget=None):
     and other wrapper bookkeeping do not change the scientific projection. External
     card references are explicitly unresolved, never a fabricated local statement.
     """
+    if card.get('standard_version') != '1.4':
+        return _released_target_statement(card, line)
     if _depth > MAX_TARGET_REFERENCE_DEPTH:
         raise ValueError('scientific target reference depth exceeds the bounded contract')
     if _budget is None:
@@ -402,10 +465,12 @@ def checked_value(card, pointer, node):
     m = LINE_FIELD.match(pointer)
     if m and m.group(2) in WITH_TARGET:
         line = card['added']['layers']['evidence']['lines'][int(m.group(1))]
-        return {'direction': node['value'], 'target_statement': target_statement(card, line),
-                'evidence_conditions': {k: _semantic(v) for k, v in line.items()
-                                        if k not in ('id', 'target_ref', 'direction')
-                                        and k not in SOURCE_METADATA}}
+        value = {'direction': node['value'], 'target_statement': target_statement(card, line)}
+        if card.get('standard_version') == '1.4':
+            value['evidence_conditions'] = {k: _semantic(v) for k, v in line.items()
+                                             if k not in ('id', 'target_ref', 'direction')
+                                             and k not in SOURCE_METADATA}
+        return value
     return node.get('value')
 
 
@@ -491,6 +556,9 @@ def entry(item, record):
 
 
 def new_ledger(card, entries=None, notes=None):
+    if card.get('standard_version') != '1.4':
+        return {'format': FORMAT, 'canonicalisation': RELEASED_CANONICALISATION, 'card_id': card['id'],
+                'content_hash': card.get('content_hash'), 'entries': entries or {}, 'notes': notes or {}}
     return {'format': FORMAT, 'canonicalisation': CANONICALISATION, 'card_id': card['id'],
             'card_version': card.get('version'),
             'proposition_version': _value(card.get('identity', {}).get('version')),
@@ -600,7 +668,7 @@ def _content_hash():
     return content_hash
 
 
-def _active_for(key, item, record, history, passages):
+def _active_for(key, item, record, history, passages, *, projection_binding=True):
     """(active entries, error) for a card record. Without the src passage (no WORKDIR), the
     passage is taken to be the one the record's own entry was checked against."""
     vsha = value_sha256(item['value'])
@@ -609,7 +677,7 @@ def _active_for(key, item, record, history, passages):
         return [], (f'{key}: the value differs from the value that was checked (it changed after the '
                     'entailment pass: re-run the pass on it and merge)')
     target = item['value'].get('target_statement') if isinstance(item['value'], dict) else None
-    if isinstance(target, dict) and target.get('format') == TARGET_PROJECTION:
+    if projection_binding and isinstance(target, dict) and target.get('format') == TARGET_PROJECTION:
         if _unresolved_scientific_target(target):
             return [], (f'{key}: external scientific target is unresolved; no direction check '
                         'can be bound to its unknown conditions. Retain the historical record '
@@ -645,11 +713,12 @@ def check(card, ledger, passages=None):
     led = upgrade(ledger)
     if led.get('card_id') != card.get('id'):
         errors.append(f'ledger is for card {led.get("card_id")!r}, not {card.get("id")!r} (use the ledger of this card)')
-    for name, current in (('card_version', card.get('version')),
-                          ('proposition_version', _value(card.get('identity', {}).get('version')))):
-        if name in led and led[name] != current:
-            errors.append(f'ledger {name} is not the current card version; retain historical envelope '
-                          'and record explicit version lineage, never rewrite a scientific verdict')
+    if card.get('standard_version') == '1.4':
+        for name, current in (('card_version', card.get('version')),
+                              ('proposition_version', _value(card.get('identity', {}).get('version')))):
+            if name in led and led[name] != current:
+                errors.append(f'ledger {name} is not the current card version; retain historical envelope '
+                              'and record explicit version lineage, never rewrite a scientific verdict')
     actual = _content_hash()(card)
     if card.get('content_hash') != actual:
         errors.append(f'card content_hash {card.get("content_hash")} is not its hash {actual} (the card changed '
@@ -682,7 +751,7 @@ def check(card, ledger, passages=None):
         x = items.get(k)
         if x is None:
             continue
-        act, err = _active_for(k, x, r, history, passages)
+        act, err = _active_for(k, x, r, history, passages, projection_binding=card.get('standard_version') == '1.4')
         if err:
             errors.append(err)
             continue
@@ -723,7 +792,8 @@ def summary(card, ledger, passages=None):
     bad = unknown_verdicts(led)
     for k, history in led['entries'].items():
         if k in items and k not in bad:
-            act, err = _active_for(k, items[k], records.get(k), history, passages)
+            act, err = _active_for(k, items[k], records.get(k), history, passages,
+                                     projection_binding=card.get('standard_version') == '1.4')
             if not err and disputed(act):
                 worst = choose(act, latest_assessment(nodes[items[k]['pointer']]))
                 out.append(f"{k}: {', '.join(e['verdict'] + ' ' + e['checked_at'] for e in act)}; shown: "

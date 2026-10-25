@@ -73,7 +73,7 @@ def card_for(kind='atom'):
                                        'sign': sourced('positive'), 'context': sourced('In adults')}]},
               'evidence': {'lines': [{'id': 'e1', 'target_ref': 'a_child' if kind == 'atom' else 'p1',
                                      'direction': sourced('supports')}]}}
-    return {'id': 'h_fictional-binding', 'version': 1, 'standard_version': '1.3',
+    return {'id': 'h_fictional-binding', 'version': 1, 'standard_version': '1.4',
             'identity': {'proposition_id': 'h_fictional-binding', 'version': 1},
             'author': {'layers': {'core': {'statement': sourced('Original claim'),
                                           'scope': sourced('Mammals'),
@@ -366,3 +366,74 @@ def test_unknown_tokens_remain_unknown_and_unknown_call_counts_are_not_silently_
     assert not budget_errors(budget)
     budget['model_calls'] = None
     assert budget_errors(budget)
+
+
+def released_style_history(card):
+    """Independent statement-based fixture values for a format1.2/1.3 card."""
+    prediction=card['added']['layers']['predictions'][0]
+    target={k: prediction[k]['value'] for k in ('population','endpoint','direction') if k in prediction}
+    line=card['added']['layers']['evidence']['lines'][0]
+    expected_direction={'direction':line['direction']['value'],'target_statement':target}
+    items=ledger.value_items(card)
+    existing={ledger.key_of(r):r for r in card['added']['integrity']['entailment']}
+    records=[copy.deepcopy(existing.get(ledger.key_of(i),
+             {'pointer':i['pointer'],'basis':i['basis'],'verdict':'no',
+              'checked_at':'2026-01-02T00:00:00Z'})) for i in items]
+    card['added']['integrity']['entailment']=records
+    card['content_hash']=content_hash(card)
+    history={'format':'ohf-entailment-ledger/2','card_id':card['id'],
+             'content_hash':card['content_hash'],'entries':{},'notes':{}}
+    bykey={ledger.key_of(r):r for r in records}
+    for item in items:
+        value=expected_direction if ledger.key_of(item)==DIRECTION else item['value']
+        given=dict(item,value=value,source_passage=item.get('source_passage','Invented paragraph'))
+        # The released style has value/passage identities only, no projection metadata.
+        entry={'value_sha256':ledger.value_sha256(given['value']),
+               'passage_sha256':ledger.passage_sha256(given['source_passage']),
+               'checked_at':bykey[ledger.key_of(item)]['checked_at'],'verdict':bykey[ledger.key_of(item)]['verdict']}
+        note=bykey[ledger.key_of(item)].get('note')
+        if note:
+            entry['note_sha256']=ledger.note_sha256(note);history['notes'][entry['note_sha256']]=note
+        history['entries'][ledger.key_of(item)]=[entry]
+    return history,expected_direction
+
+
+@pytest.mark.parametrize('version',['1.2','1.3'])
+def test_released_direction_dispatch_keeps_statement_based_ledger(version):
+    card=card_for('prediction');card['standard_version']=version
+    history,expected=released_style_history(card)
+    line=card['added']['layers']['evidence']['lines'][0]
+    assert ledger.checked_value(card,DIRECTION.split('|')[0],line['direction'])==expected
+    assert ledger.check(card,history)==[]
+    # A condition outside the released three-member prediction statement is not introduced here.
+    card['added']['layers']['predictions'][0]['horizon']['value']='Changed horizon'
+    card['content_hash']=history['content_hash']=content_hash(card)
+    errors=ledger.check(card,history)
+    assert not any(e.startswith(DIRECTION+':') for e in errors)
+    assert any(e.startswith('/added/layers/predictions/0/horizon|src:') for e in errors)
+
+
+@pytest.mark.parametrize('version',['1.2','1.3'])
+def test_released_ledger_writer_has_no_projection_envelope(version):
+    card=card_for('prediction');card['standard_version']=version
+    history=ledger.new_ledger(card)
+    assert set(history)=={'format','canonicalisation','card_id','content_hash','entries','notes'}
+    assert 'target_sha256' not in history['canonicalisation']
+
+
+def test_format_1_4_direction_requires_its_own_projection_binding():
+    card=card_for('prediction');card['standard_version']='1.4';history=ledger_for(card)
+    assert ledger.check(card,history)==[]
+    entry=history['entries'][DIRECTION][0]
+    assert entry.pop('target_projection')==ledger.TARGET_PROJECTION
+    entry.pop('target_sha256')
+    errors=ledger.check(card,history)
+    assert any(e.startswith(DIRECTION+': target projection binding is missing or stale') for e in errors)
+
+
+@pytest.mark.parametrize('version',['1.2','1.3'])
+def test_released_reader_does_not_enforce_new_envelope_metadata(version):
+    card=card_for('prediction');card['standard_version']=version
+    history,_=released_style_history(card)
+    history.update(card_version=999,proposition_version=999,target_projection='uninterpreted-root-metadata')
+    assert ledger.check(card,history)==[]

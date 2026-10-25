@@ -13,4 +13,4 @@ All schemas use JSON Schema draft 2020-12. The `$id` of each schema is its OHF i
 
 Where a pattern is anchored at the end of the string, the anchor is `(?![\s\S])`, which matches only there; no pattern uses `$`. A few patterns are not anchored at the end on purpose: `\S` (any text with a non-blank character) and the prefixes of a `LicenseRef-` id, of a date with a time and of a JSON pointer. In Python's `re`, which `tools/validate.py` uses, `$` also matches before one final line feed, so a value such as a SHA-256 followed by a line feed passed there and failed in an ECMA-262 validator. Such a value never had the meaning of its pattern, and the released schemas used the same end for some patterns since 1.0; the others now use it too. In a JSON pointer a key may hold a line feed, also at the end, as in any JSON pointer. `tests/test_pattern_ends.py` checks every pattern.
 
-A schema pass checks shape only. Source support, quotation accuracy and completeness need separate checks.
+Validation checks structure and bindings; it does not assess scientific content.

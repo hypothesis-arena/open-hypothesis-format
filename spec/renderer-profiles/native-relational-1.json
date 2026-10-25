@@ -5,12 +5,12 @@
   "standard_release": "1.4.0",
   "target_projection": "ohf-target-projection/1",
   "checker_binding": "ohf-native-checker-binding/1",
-  "validation_scope": "complete selected schema and local native binding; no source truth or scientific acceptance",
+  "validation_scope": "Validation checks structure and bindings; it does not assess scientific content.",
   "dependencies": {
     "schema/hypothesis-1.schema.json": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c",
     "schema/native-renderer-selector-1.schema.json": "sha256:4ab7d39f8e9647d44ade4f2f63582951de43c48a674728db97a96398145095e0",
     "spec/field-catalogue.json": "sha256:69bda386b2ac3d2678846127dac905834ed609fc8c149e1ac6f80f5032b80d6b",
-    "tools/check_ledger.py": "sha256:f695d7e303aa2cd9bac75699d9572be1db0d212a75491a466d0bcc4e49b22a01",
+    "tools/check_ledger.py": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c",
     "tools/validate.py": "sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194",
     "tools/strict_dates.py": "sha256:a91b4513e3ec302403f00abbd2b15359af4f22c835defd33eb855a54fbb0531c",
     "tools/strict_json.py": "sha256:c5cf7dfac5aabf599ec1614610a59a8fea426168e4b254f5a2f6adbe1611ed9e",
@@ -128,5 +128,5 @@
   ],
   "history": "retain all history; choose worst eligible full-value/projection/passage result",
   "standard_bare_reader": "unsupported for four native complete encodings; shared target digest does not convert value hashes",
-  "implementation": "producer-owned; not included in the standard repository"
+  "implementation": "producer repository"
 }

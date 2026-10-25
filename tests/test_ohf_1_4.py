@@ -129,3 +129,21 @@ def test_predicate_clause_extends_without_weakening_vocabulary():
     predicates=json.loads((ROOT/'vocabularies/predicates-1.json').read_text())
     assert value['relation']['properties']['id']['enum']==[p['id'] for p in predicates['predicates']]
     assert value['qualifiers']['items']['properties']['type']['enum']==[q['id'] for q in predicates['qualifier_slots']]
+
+
+@pytest.mark.parametrize('version,release',[('1.2','1.2.0'),('1.3','1.3.1')])
+def test_schema_valid_legacy_card_with_released_style_direction_ledger(version,release):
+    from tests.test_target_projection import released_style_history
+    from tools import check_ledger
+    raw=card();raw['standard_version']=version
+    if version=='1.3':
+        raw['added']['by']['standard_release']={'version':release}
+    else:
+        raw['added']['by'].pop('standard_release',None)
+    history,expected=released_style_history(raw)
+    assert not validation_errors(SCHEMA,raw)
+    assert check_refs.check(raw)['valid']
+    assert check_ledger.check(raw,history)==[]
+    direction=next(i for i in check_ledger.value_items(raw) if i['pointer'].endswith('/direction') and '/evidence/' in i['pointer'])
+    assert direction['value']==expected
+    assert 'target_sha256' not in history['entries'][check_ledger.key_of(direction)][0]
