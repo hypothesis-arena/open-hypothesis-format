@@ -22,7 +22,7 @@ DOLLAR = re.compile(r'(?<!\\)(?:\\\\)*\$')
 # pattern needs a sample below and these counts raised, so a pattern added or left without its end cannot
 # pass unnoticed, even where another copy of the same pattern keeps its end.
 ANCHORED = 33
-ANCHORED_NODES = 107
+ANCHORED_NODES = 108
 # The patterns that are not anchored at the end, on purpose.
 UNANCHORED = {
     '\\S': 'any text with a non-blank character',

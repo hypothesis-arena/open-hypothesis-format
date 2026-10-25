@@ -2,7 +2,7 @@
 
 A hypothesis card keeps what its author said apart from what was added later. Both zones, `author` and `added`, use the same scientific layers: claim core, mechanism, predictions, evidence, provenance, profile and appendix. Layer 0, identity and versions, applies to the whole card. The pair-level record describes two cards together and is stored outside them.
 
-Every card states `standard_version`, the version of the card format: `"1.0"`, `"1.1"`, `"1.2"` or `"1.3"`; any other value is rejected. A release that does not change the format keeps this value. A card of an earlier version stays valid and is checked by the rules of its version, and it may not carry a member introduced in a later one. What each version adds is in [OHF 1.1](#ohf-11), [OHF 1.2](#ohf-12) and [OHF 1.3](#ohf-13). The terms used here are defined in the [glossary](glossary.md).
+Every card states `standard_version`, the version of the card format: `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"` or `"1.4"`; any other value is rejected. A release that does not change the format keeps this value. A card of an earlier version stays valid and is checked by the rules of its version, and it may not carry a member introduced in a later one. What each version adds is in [OHF 1.1](#ohf-11), [OHF 1.2](#ohf-12), [OHF 1.3](#ohf-13) and [OHF 1.4](#ohf-14). The terms used here are defined in the [glossary](glossary.md).
 
 ## Files
 
@@ -59,15 +59,15 @@ The disposition says why the value is missing:
 
 Every catalogue path has a class that says how a missing value is treated.
 
-- **`searchable`** (122 paths). The value can be looked for in sources. A gap records what was searched.
-- **`author_only`** (26 paths). Only the author, or for an assessment such as evidence strength, discrimination or indirectness the person who recorded it, can state the value: for example whether an assumption is fundamental or what threshold decides a prediction. Absence means "not declared". The gap disposition is `not_supplied`; `searched_not_found` and `budget_exhausted` are rejected, because a search cannot establish what the author did not declare.
-- **`system`** (32 paths). The record itself assigns the value: identifiers, registry links, version history, pair records, the evidence selection record. An empty value, such as no superseded versions, is a valid value and needs no gap. A search is rejected here too.
+- **`searchable`** (157 paths). The value can be looked for in sources. A gap records what was searched.
+- **`author_only`** (30 paths). Only the author, or for an assessment such as evidence strength, discrimination or indirectness the person who recorded it, can state the value: for example whether an assumption is fundamental or what threshold decides a prediction. Absence means "not declared". The gap disposition is `not_supplied`; `searched_not_found` and `budget_exhausted` are rejected, because a search cannot establish what the author did not declare.
+- **`system`** (33 paths). The record itself assigns the value: identifiers, registry links, version history, pair records, the evidence selection record. An empty value, such as no superseded versions, is a valid value and needs no gap. A search is rejected here too.
 
 ### When "not applicable" is allowed
 
 The [gap policy](gap-path-policy.json) limits when a gap may say the field is not applicable:
 
-- **162 paths, `never`.** A missing input, an unknown scope, an exhausted budget or a failed search is not scientific inapplicability.
+- **202 paths, `never`.** A missing input, an unknown scope, an exhausted budget or a failed search is not scientific inapplicability.
 - **13 paths, `contract`.** The path is stored outside the card: the assertion registry, the pair record and the pair relation. The disposition is `not_applicable_contract`.
 - **5 paths, `scope`.** The disposition is `not_applicable_scope`, with a `scope_ref` to filled card content, and only under the condition the policy names:
   - `source_verified_human_author` (`provenance.model`). The author-zone `provenance.author_type` is `human` with a locator.
@@ -85,7 +85,7 @@ Besides the layers, a card holds these members. All are required unless marked o
 | Member | Records |
 | --- | --- |
 | `schema`, `id`, `version`, `content_hash` | The card schema (`ohf:hypothesis@1`), the card identifier, the card version and the SHA-256 of the card's canonical form. |
-| `standard_version` | The version of the card format, `"1.0"`, `"1.1"`, `"1.2"` or `"1.3"`. |
+| `standard_version` | The version of the card format, `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"` or `"1.4"`. |
 | `identity` | The proposition identifier and version, superseded versions, retractions, duplicate-cluster and representative references, and the lifecycle state. |
 | `vocabularies` | The pinned vocabularies, by id and SHA-256: `ohf:heuristics@1` and `ohf:profiles@1` or `@2`. From OHF 1.1 also `ohf:terms@1`, required, and `ohf:hallmarks@1`, required with the aging profile and forbidden without it. From OHF 1.2 also `ohf:predicates@1`, required when an atom has a triple. From OHF 1.3 also `ohf:licence-refs@1`, required when `author.source.license` is a `LicenseRef-` id. |
 | `facets` | Search labels for the whole card: `topic[]`, `source_class` and, in the domain profile `ohf:intervention-pharmacology@1`, `intervention_type`. |
@@ -126,7 +126,6 @@ Completeness is structural:
 - `comparable`: `accepted`, plus a prediction that states, across both zones, its system, endpoint, form and epistemic status, and a direction when the form is `directional_contrast`.
 - `full`: `comparable`, plus a typed mechanism step, claim atoms, and evidence on both sides. If no disputing evidence is found, `added.challenge_search` records the search queries. `added.challenge_search` records the search for disputing evidence: its queries, the artifacts inspected, the outcome and the evidence lines found.
 
-Completeness says nothing about whether the claim or its reading is correct.
 
 `tools/check_refs.py` computes the level from these conditions and reports, for each condition that is not met, the reason. It reads them as follows:
 
@@ -267,7 +266,7 @@ The values checked by resolution are NCBI Taxonomy ids (`predictions[].system.ta
 - when the external record could not be retrieved, or did not match exactly one entry, no record is written. A value checked by resolution with no record is reported as not checked (`REF_NOT_RESOLVED`, a warning);
 - a source record in `added.sources` may give the `sha256` of the response it records.
 
-**What a line bears on.** In a 1.2 card `evidence.lines[].target_ref` and `evidence.excluded[].target_ref` are references without a `src`. Whether a line bears on its target is the question of its `direction`, which is checked with the target's statement: an atom's statement; a prediction's population, endpoint and direction; a mechanism step's subject, relation and object; an alternative explanation's claim; or the proposition's statement, named by a pointer or by the card's own versioned reference (`target_statement` in `tools/check_ledger.py`, which also reads the sourced `target_ref` of a 1.1 card). A versioned reference to another card is given as it stands. The ledger hash of a direction check covers that statement, so a line given another target, or whose target's statement changes, no longer matches its check.
+**What a line bears on.** In formats 1.2 and 1.3, evidence.lines[].target_ref and evidence.excluded[].target_ref are references without a src. A direction check uses the target statement: an atom's statement; a prediction's population, endpoint and direction; a mechanism step's subject, relation and object; an alternative's claim; or the proposition's statement (`target_statement` in `tools/check_ledger.py`, which also reads the sourced `target_ref` of a 1.1 card). A versioned reference to another card is given as it stands. The ledger hash of a direction check covers that statement, so a line given another target, or whose target's statement changes, no longer matches its check. In format 1.4, it uses the complete target projection and evidence conditions, including inherited atom context and prediction conditions. The direction entry binds the projection version and digest; missing or stale bindings refuse. See [direction-check target binding](target-projection.md).
 
 **Ledgers.** For a 1.2 card `tools/check_ledger.py` rebuilds and checks only the values checked against a passage, including each such member of a value checked member by member; records with basis `resolution` are not ledger entries.
 
@@ -292,3 +291,9 @@ OHF 1.3 is a minor version. Every new member is optional. 1.0, 1.1 and 1.2 cards
 **Licence ids that OHF defines.** SPDX has no id for some licences a source states, so OHF defines its own `LicenseRef-` ids in [`licence-refs-1.json`](../vocabularies/licence-refs-1.json) (`ohf:licence-refs@1`), each with its meaning and `since`, the release it is defined from: `LicenseRef-CC-BY-version-not-stated` from 1.1.4 and `LicenseRef-public-domain-term` from 1.2.0. A new id comes only with a release of the standard. A 1.3 card whose `author.source.license` is a `LicenseRef-` id pins `ohf:licence-refs@1`; a 1.0, 1.1 or 1.2 card may not pin it. `tools/check_refs.py` checks the licence of a card of any version. A `LicenseRef-` id, in any letter case, that is not in the vocabulary has no meaning a reader could take (`REF_LICENCE_REF_UNKNOWN`). A licence is recognised as a `LicenseRef-` id in any letter case, but ids are compared exactly, so a defined id written in another case is unknown. An id defined from a later release than the card can know is `REF_LICENCE_REF_RELEASE`: one whose `since` is of a later minor version than `standard_version`, and in a 1.3 card that names its release, one whose `since` is later than `standard_release.version`. Without a stated release a later patch of the card's own minor version cannot be told apart, and it is not reported: a 1.1 card with the id of 1.1.4 passes. Both are errors in a 1.3 card and warnings in a 1.0, 1.1 or 1.2 card, so a released card stays valid. Any other licence has the form of an SPDX id, letters, digits, `.`, `-` and `+`; a value of another form gets a warning (`REF_LICENCE_FORM`). The list of SPDX ids is not checked, and the format does not say which licences are open.
 
 **Names of the hypothesis.** `core.names[]` lists the names that the source itself gives the hypothesis, word for word, each with its own passage: `{value, locator}` in the author zone and `{value, src}` in the added zone. The list has no `src` of its own, and an element has no paraphrase. The card invents no label, and the order carries no meaning; the format has no member for the name a card is shown under. When the source gives no name, the list is absent or empty and needs no gap. A gap on `core.names` or `core.names[]` says that the source gives a name the card does not record, with the reason. A name is listed once in each zone: two values that differ only in letter case or in the amount of whitespace before, between or after words, such as a capitalised title and a lower-case sentence of the body, are one name (`REF_NAME_DUPLICATE`). Words are not joined or split: `ab` and `a b` are two names. Whether the passage gives the name word for word is not checked mechanically; the entailment pass reads it, as for any value checked against a passage. A 1.0, 1.1 or 1.2 card has no names and no gap on them.
+
+## OHF 1.4
+
+A card declaring `standard_version: "1.4"` follows the field and vocabulary rules selected by that format. Known `model_calls`, `http_requests`, `input_tokens` and `output_tokens` are nonnegative; token nulls stay null, and unavailable required call/request totals cannot be replaced with zero. JSON Schema treats integral numbers such as 1.0 as integers.
+
+[Direction target binding](target-projection.md) preserves complete scientific target conditions in the check input and requires each active format 1.4 direction history entry to bind that projection. [The native relational renderer profile](native-renderer-profile.md) defines an explicit external selector, supported roster and refusal contract. The standard validates its selector shape and fictional card and tests bare-reader refusal of the native complete-value encodings. Producer conformance to the selected profile is checked separately. Validation checks structure and bindings; it does not assess scientific content.
