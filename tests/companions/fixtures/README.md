@@ -36,3 +36,10 @@ comparison emits no numeric relation. Raw bytes live once in retained artifacts;
 quantity diagnostics contain exact byte references. Old coverage and execution
 fixture reports are explicitly rebound to the expanded registry/checker source
 identity, preserving their input card, declarations and policy meanings.
+
+The `dependence-*` files retain the original invented two-conflict graph in the
+common envelope, with explicit actual line bindings and registered invented
+provenance. Its snapshot is deliberately partial software metadata, with its card
+schema errors reported separately; it is not a scientific or whole-card example.
+Raw assertions retain their supplied order. The report exposes both conflicts
+and no independent-evidence count, weight, score or acceptance.
