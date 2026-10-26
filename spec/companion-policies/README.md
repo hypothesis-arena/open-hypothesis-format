@@ -2,10 +2,12 @@
 
 `context-1.json` selects immutable validation-source bytes and exact component
 policy files. `applicability-1.json` specifies the bounded 16-path documentary
-coverage policy. `execution-1.json` specifies the seven-unit execution-observation policy. The opt-in companion checker verifies both registries before
-using their contents. Its entrypoint and wire contract are described in
-[Companion documents](../companions.md).
+coverage policy, `execution-1.json` the seven-unit execution-observation policy,
+and `quantity-1.json` the six-path quantity-annotation policy. The opt-in checker
+verifies the selected context and policy bytes before using their contents.
+The entrypoint and wire contract are described in [Companion documents](../companions.md).
 
-Only explicitly listed component contracts are available. An applicability row,
-quantity annotation and dependence-scope declaration retain their distinct
-roles and denominators; the common binding index does not merge them.
+Only explicitly listed component contracts are available. Applicability,
+execution and quantity components keep their separate results and denominators;
+the common binding index does not merge them. Dependence and domain/intervention
+selection are not available through this registry.

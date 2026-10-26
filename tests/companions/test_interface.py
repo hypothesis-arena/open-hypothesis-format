@@ -114,7 +114,7 @@ def test_nominal_concentration_adds_no_coverage_obligation_or_dose_credit():
     assert any(i['code'] == 'EXTRA_COVERAGE' for i in result(after, artifacts, ctx)['coverage']['issues'])
 
 
-@pytest.mark.parametrize('profile', ['ohf-domain-intervention-selection/1', 'ohf-quantity-annotation/1',
+@pytest.mark.parametrize('profile', ['ohf-domain-intervention-selection/1', 'ohf-quantity-annotation/2',
                                     'ohf-data-dependence/1', 'ohf-execution-provenance/2'])
 def test_other_companion_roles_are_unsupported_without_denominator_union(profile):
     env, artifacts, ctx = bundle()

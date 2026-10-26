@@ -9,9 +9,10 @@ Validation checks structure and bindings; it does not assess scientific content.
 
 The envelope id is `ohf-companion-envelope/1`, the JSON encoding id is
 `ohf-companion-json/1`, and the limits id is `ohf-companion-limits/1`. The available
-component is `ohf-applicability-coverage/1`, with policy
-`ohf-applicability-policy/1`. A caller explicitly requests that profile. A missing
-requested component gives `REQUESTED_COMPANION_MISSING`; an unknown profile or
+components are `ohf-applicability-coverage/1`, `ohf-execution-provenance/1` and
+`ohf-quantity-annotation/1`, with policies `ohf-applicability-policy/1`,
+`ohf-execution-provenance-policy/1` and `ohf-quantity-policy/1` respectively.
+A caller explicitly requests a profile. A missing requested component gives `REQUESTED_COMPANION_MISSING`; an unknown profile or
 policy gives an unsupported-policy error. Input bytes remain available to their
 caller when evaluation refuses.
 
@@ -67,7 +68,7 @@ An address index can associate multiple components with a field, while each
 component retains its own denominator. For example, a normalization annotation
 at a prediction dose or horizon cannot supply a coverage disposition. Nominal
 concentration is distinct from dose. A dependence descriptor's scope endpoint is
-its own member, not a prediction endpoint. Those additional profiles are not
+its own member, not a prediction endpoint. Dependence and domain/intervention selection are not
 available through the present registry.
 
 Every component explicitly supplies `id`, `profile`, `policy_id`, `policy_sha256`,
@@ -334,3 +335,74 @@ Reports made with an earlier registry remain historical reports and cannot be
 carried by changing only their headers. The coverage policy and its 16-path
 meaning are unchanged; the supplied fictional coverage fixture is explicitly
 rebound and evaluated under the new registry.
+
+
+## Quantity annotation
+
+**Quantity annotation companion.** `ohf-quantity-annotation/1` annotates selected added-zone dose, nominal_concentration, horizon and confidence_interval source-text values through exact artifact/value bindings. Its six selected paths are the prediction/evidence intervention dose and nominal concentration, prediction horizon and evidence confidence interval. It retains original bytes/spelling, source wrapper, declared context, transformation provenance and any unverified target label. Source text and an existing numeric confidence-interval record are not interchangeable: the first admitted interval branch is a finite source-text range.
+
+The closed case-sensitive table is g, kg, mg, ug, µg, μg, mcg, L, mL, s, min, h and d; factors are exact, with kg=1000g and d=86400s. A signed finite decimal point or finite `NUMBER to NUMBER` range has an explicit unit; supported dose dimensions are mass, mass/mass, mass/time and mass/mass/time, nominal concentration is mass/volume, and horizon is fixed time. An explicit positive denominator magnitude is retained. Unsupported, approximate, censored, compound, nonlinear, activity, molar or calendar expressions refuse rather than acquire an inferred conversion. Mass/mass remains typed; denominator kind and referent cannot be cancelled away.
+
+Literal-value comparisons require declared equal substance, formulation, route, denominator kind/referent, time basis and quantity kind. Interval-bounds comparisons additionally require interval kind and actual boolean endpoint closures; uncertainty-summary comparisons additionally require uncertainty kind, level and method. Horizon also requires time_origin. Unknown context is unscorable. There is no default body mass, density, molecular weight, dosing schedule, uncertainty level or SD/SE transformation. The table grammar and these context populations are the selected bounded policy.
+
+Binding, conversion, dimension, context and uncertainty remain five separate result channels, without aggregate PASS. Numeric relations are emitted only for the requested eligible purpose. Raw recovery returns exact retained bytes; arithmetic inversion returns the exact reduced rational and does not reconstruct source wording. Every changed artifact, pointer, policy, table, context or provenance requires a fresh association. Coefficients have at most128 digits/exponent magnitude100, reduced components at most512 digits; bounds are checked before expansion.
+
+The closed unit table is:
+
+| Spellings | Dimension/base | Exact factor |
+| --- | --- | --- |
+| g | mass/g | 1/1 |
+| kg | mass/g | 1000/1 |
+| mg | mass/g | 1/1000 |
+| ug, µg, μg, mcg | mass/g | 1/1000000 each; raw spellings stay distinct |
+| L | volume/L | 1/1 |
+| mL | volume/L | 1/1000 |
+| s | time/s | 1/1 |
+| min | time/s | 60/1 |
+| h | time/s | 3600/1 |
+| d | time/s | 86400/1 |
+
+A context member is either a declared value or explicit unknown/null; no hidden default is supplied. Endpoint closures are actual booleans. A unit without a non-time denominator requires declared denominator_kind=none and denominator_referent=none; a non-time denominator requires a non-none kind and referent. The unit family fixes quantity_kind: amount, dose_per_mass, dose_rate, dose_rate_per_mass, concentration or duration. A rate unit s/min/h/d requires per_second/per_minute/per_hour/per_day respectively, and horizon requires elapsed_duration plus time_origin. A confidence-interval comparison requires declared confidence_interval meaning; an uncertainty summary additionally matches its interval and uncertainty kinds. The uncertainty level is a supplied label, not an inferred probability. Exact unit arithmetic does not make differing time-basis or denominator declarations equal.
+
+Grammar is signed finite decimal with optional exponent, ASCII space/tab, then a table unit with up to two slash denominators; each denominator is an optional positive decimal magnitude immediately followed by a table unit. A finite range has literal `to` with ASCII separators. No parentheses, internal unit whitespace, one-sided/censored bounds, approximation or implicit schedule is admitted. Kg, KG, l, ML, wk, mo, a, IU, %, mol and units outside the table refuse.
+
+### Quantity wire and interface
+
+The selected policy is `ohf-quantity-policy/1` in
+[quantity-1.json](companion-policies/quantity-1.json). Its component payload has
+`annotations` and `comparisons`. Each annotation has `id`, `value_binding`,
+`context`, `provenance` and a nullable `declared_target_digest`. The binding kind
+is `value`; its pointer resolves to the selected wrapper's `/value`, its logical
+path is one of the six listed members, and its instance equals that pointer.
+The full artifact digest also binds the wrapper and every other card byte.
+Transformation provenance has a registered `artifact`, explicit `selector` and
+`declared_by`. A source reference or target digest is retained as a supplied,
+unverified label.
+
+A comparison names `id`, `left`, `right` and one of `literal_value`,
+`interval_bounds` or `uncertainty_summary`. Both ids resolve to annotations in
+that component. The five channels remain inside each annotation/comparison.
+Separate `structural_shape` results use the selected card schema; quantity
+conversion does not repair an invalid card or create an admitted support record.
+
+Select `--require ohf-quantity-annotation/1` with the companion CLI or the same
+explicit profile in `tools.companions.api.evaluate`. Reports reference actual
+retained artifacts through their byte hashes instead of embedding a second copy
+of each whole card. Common `source_bytes`, `pack` and `check-bundle` verify and
+recover the exact raw bytes. The arithmetic helpers in
+`tools.companions.quantities` operate on explicit inputs; comparison and raw
+recovery require the supplied artifact-byte map, keyed by raw digest. They do
+not discover or fetch artifacts.
+
+The shared codec preserves decimal token kind: `1.0`, `-0.0` and `1e-20`
+canonicalize as `1.0e0`, `-0.0e0` and `1.0e-20`. These are deliberately different
+from the earlier standalone prototype's host-float encoding. Earlier report
+digests keep their historical identities. Migration constructs an actual value
+binding under the selected policy/context and recomputes the report; changing a
+header does not carry a report. The shared 32-depth, 20,000-node, 1,000-member,
+65,536-byte-per-string and 1-MiB aggregate bounds apply, including to metadata;
+no independent quantity serializer or wider string/depth domain is selected.
+Registering this profile changes the exact context-registry and checker-source
+identities. Existing coverage/execution policies and card/source bytes retain
+their meanings; supplied fictional reports are explicitly rebound and evaluated
+under the new registry.

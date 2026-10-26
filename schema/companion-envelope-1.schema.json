@@ -1195,6 +1195,438 @@
         },
         {
           "$ref": "#/$defs/execution_component"
+        },
+        {
+          "$ref": "#/$defs/quantity_component"
+        }
+      ]
+    },
+    "quantity_context": {
+      "type": "object",
+      "properties": {
+        "substance": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "formulation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "denominator_kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "denominator_referent": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "time_basis": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "interval_kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "lower_closed": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_closure_context"
+            }
+          ]
+        },
+        "upper_closed": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_closure_context"
+            }
+          ]
+        },
+        "uncertainty_kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "uncertainty_level": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "uncertainty_method": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        },
+        "time_origin": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/quantity_text_context"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "quantity_provenance": {
+      "type": "object",
+      "properties": {
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "declared_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "artifact",
+        "selector",
+        "declared_by"
+      ],
+      "additionalProperties": false
+    },
+    "quantity_annotation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "value_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "context": {
+          "$ref": "#/$defs/quantity_context"
+        },
+        "provenance": {
+          "$ref": "#/$defs/quantity_provenance"
+        },
+        "declared_target_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "value_binding",
+        "context",
+        "provenance",
+        "declared_target_digest"
+      ],
+      "additionalProperties": false
+    },
+    "quantity_comparison": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "left": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "right": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "purpose": {
+          "enum": [
+            "interval_bounds",
+            "literal_value",
+            "uncertainty_summary"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "left",
+        "right",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "quantity_payload": {
+      "type": "object",
+      "properties": {
+        "annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quantity_annotation"
+          },
+          "maxItems": 512,
+          "minItems": 1
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quantity_comparison"
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "annotations",
+        "comparisons"
+      ],
+      "additionalProperties": false
+    },
+    "quantity_component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "profile": {
+          "const": "ohf-quantity-annotation/1"
+        },
+        "policy_id": {
+          "const": "ohf-quantity-policy/1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "provenance": {
+          "$ref": "#/$defs/reference"
+        },
+        "payload": {
+          "$ref": "#/$defs/quantity_payload"
+        }
+      },
+      "required": [
+        "id",
+        "profile",
+        "policy_id",
+        "policy_sha256",
+        "binding_ids",
+        "provenance",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "quantity_text_context": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "declared",
+            "unknown"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            }
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "state",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 65536
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quantity_closure_context": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "declared",
+            "unknown"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "state",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       ]
     }

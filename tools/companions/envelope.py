@@ -8,7 +8,8 @@ from .errors import exact, require, text
 FORMAT = 'ohf-companion-envelope/1'
 PROFILE = 'ohf-applicability-coverage/1'
 EXECUTION_PROFILE = 'ohf-execution-provenance/1'
-PROFILES = (PROFILE, EXECUTION_PROFILE)
+QUANTITY_PROFILE = 'ohf-quantity-annotation/1'
+PROFILES = (PROFILE, EXECUTION_PROFILE, QUANTITY_PROFILE)
 SHA = re.compile(r'sha256:[0-9a-f]{64}\Z')
 
 
