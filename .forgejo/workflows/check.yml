@@ -76,7 +76,7 @@ jobs:
           repository: ol/ohf-extractor
           token: ${{ secrets.OHF_EXTRACTOR_READ_TOKEN }}
           github-server-url: ${{ github.server_url }}
-          ref: 3395add62bc64178f9b5154bbc17d7526eb70671
+          ref: 9d5c1078646a50ae50c58cd8755983f1d3355861
           path: extractor-pair
           persist-credentials: false
       - name: Verify the pair before importing producer code
@@ -101,7 +101,7 @@ jobs:
           for batch in driver schema-context proofs-history types-loader epoch2 io scenario; do
             timeout 240s nice -n 15 .pair-venv/bin/python -I -B extractor-pair/scripts/tests/native_profile_ci_driver.py \
               --pair pair-ci/heads.json --output "pair-ci/$batch" --batch "$batch" \
-              --expected-rules sha256:64e581c5dce3ea4fdacdd3dcd0aceafa2e027412ff9fde1f30e1f0d94911a7b2
+              --expected-rules sha256:5f2ff37720a1eca545f5350671676c6d8fbdfd2195e58251e14a4c647d66cb17
           done
       - name: Report paired evidence
         run: |
