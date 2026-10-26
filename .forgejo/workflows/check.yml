@@ -76,7 +76,7 @@ jobs:
           repository: ol/ohf-extractor
           token: ${{ secrets.OHF_EXTRACTOR_READ_TOKEN }}
           github-server-url: ${{ github.server_url }}
-          ref: 57ebe68afcbc35fb7b613ffd9a64fa7a516af066
+          ref: 3395add62bc64178f9b5154bbc17d7526eb70671
           path: extractor-pair
           persist-credentials: false
       - name: Verify the pair before importing producer code

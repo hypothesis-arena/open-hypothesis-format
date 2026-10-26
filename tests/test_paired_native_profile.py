@@ -323,3 +323,43 @@ def test_direct_file_reader_refuses_a_directory(tmp_path):
     (tmp_path / "record.json").mkdir()
     with pytest.raises(pair.PairError, match="directory where a file is required"):
         pair.read_file(tmp_path, "record.json")
+
+
+@pytest.mark.parametrize("change", ["legacy_digest", "working_bytes", "committed_bytes"])
+def test_ci_driver_pin_requires_matching_working_and_committed_bytes(tmp_path, monkeypatch, change):
+    """An invented recipe is checked as bytes, never imported or executed."""
+    recipe = "scripts/tests/native_profile_ci_driver.py"
+    manifest = json.loads((ROOT / pair.MANIFEST).read_text())
+    assert recipe in manifest["extractor"]["files"]
+    current = b"# Invented normalized-load CI recipe.\n"
+    legacy = b"# Invented fixed-load CI recipe.\n"
+    path = tmp_path / recipe
+    path.parent.mkdir(parents=True)
+    path.write_bytes(current)
+    commit = "d" * 40
+    committed = current
+    calls = []
+
+    def git_snapshot(root, *args):
+        assert root == tmp_path
+        assert args == ("show", commit + ":" + recipe)
+        calls.append(args)
+        return committed
+
+    def no_process(*args, **kwargs):
+        raise AssertionError("invented pin control must not dispatch a process")
+
+    monkeypatch.setattr(pair, "git", git_snapshot)
+    monkeypatch.setattr(pair.subprocess, "check_output", no_process)
+    pins = {recipe: pair.sha(current)}
+    pair.verify_files(tmp_path, commit, pins)
+    assert len(calls) == 1
+    if change == "legacy_digest":
+        pins = {recipe: pair.sha(legacy)}
+    elif change == "working_bytes":
+        path.write_bytes(current + b"# Invented edit.\n")
+    else:
+        committed = legacy
+    with pytest.raises(pair.PairError, match="dependency differs: " + recipe):
+        pair.verify_files(tmp_path, commit, pins)
+    assert len(calls) == (2 if change == "committed_bytes" else 1)
