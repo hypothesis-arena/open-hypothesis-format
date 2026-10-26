@@ -1,0 +1,59 @@
+{
+  "format": "ohf-companion-context/1",
+  "release": "1.4.0",
+  "commit": "0a9f5b47deff537b736b7e44d5e726d96b8f0df0",
+  "source_files": {
+    "schema": {
+      "path": "schema/hypothesis-1.schema.json",
+      "sha256": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c",
+      "bytes": 642919
+    },
+    "catalogue": {
+      "path": "spec/field-catalogue.json",
+      "sha256": "sha256:69bda386b2ac3d2678846127dac905834ed609fc8c149e1ac6f80f5032b80d6b",
+      "bytes": 106332
+    },
+    "mapping": {
+      "path": "spec/mapping.json",
+      "sha256": "sha256:8503fe385db0aea8af2f4993658e01d2950a4a820a14941f4adeda42948c1eba",
+      "bytes": 66164
+    },
+    "profiles": {
+      "path": "vocabularies/profiles-2.json",
+      "sha256": "sha256:e40ba488b995447a111acb8ac1c010f07cb16f8130f169d65f69b8d7d34ffd0c",
+      "bytes": 2790
+    },
+    "gap_policy": {
+      "path": "spec/gap-path-policy.json",
+      "sha256": "sha256:d9a30d04c9999de3434b35f41b93809bbcf30f16d69cd01c53025d68bf4aab11",
+      "bytes": 50763
+    },
+    "logical_types": {
+      "path": "spec/logical-types.md",
+      "sha256": "sha256:c9c87b0038ff06685659b74bb47e157f0506262c5c0ed5b7f6b36116e5279f24",
+      "bytes": 8390
+    },
+    "validator": {
+      "path": "tools/validate.py",
+      "sha256": "sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194",
+      "bytes": 2083
+    },
+    "strict_dates": {
+      "path": "tools/strict_dates.py",
+      "sha256": "sha256:a91b4513e3ec302403f00abbd2b15359af4f22c835defd33eb855a54fbb0531c",
+      "bytes": 2265
+    },
+    "strict_json": {
+      "path": "tools/strict_json.py",
+      "sha256": "sha256:c5cf7dfac5aabf599ec1614610a59a8fea426168e4b254f5a2f6adbe1611ed9e",
+      "bytes": 774
+    }
+  },
+  "profiles": {
+    "ohf-applicability-coverage/1": {
+      "policy_id": "ohf-applicability-policy/1",
+      "path": "spec/companion-policies/applicability-1.json",
+      "sha256": "sha256:9ee685735b458a910771a0318ea1399daf60d8f55a6c34dc38a0d907e602545e"
+    }
+  }
+}

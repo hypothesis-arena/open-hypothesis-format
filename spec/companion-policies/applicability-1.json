@@ -1,0 +1,213 @@
+{
+  "id": "ohf-applicability-policy/1",
+  "supported_card_versions": [
+    "1.1",
+    "1.3",
+    "1.4"
+  ],
+  "supported_kind_profiles": {
+    "association": [
+      "none"
+    ],
+    "mechanism": [
+      "none"
+    ],
+    "intervention_effect": [
+      "none",
+      "ohf:intervention-pharmacology@1"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "statement",
+      "path": "core.statement",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Common bounded claim-description subset; presence or explicit disposition, not a scientific completeness claim."
+    },
+    {
+      "id": "kind",
+      "path": "core.kind",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Common bounded claim-description subset; presence or explicit disposition, not a scientific completeness claim."
+    },
+    {
+      "id": "scope",
+      "path": "core.scope",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Common bounded claim-description subset; presence or explicit disposition, not a scientific completeness claim."
+    },
+    {
+      "id": "context",
+      "path": "core.context[]",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Common bounded claim-description subset; presence or explicit disposition, not a scientific completeness claim."
+    },
+    {
+      "id": "explanandum",
+      "path": "core.explanandum",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Common bounded claim-description subset; presence or explicit disposition, not a scientific completeness claim."
+    },
+    {
+      "id": "author_model",
+      "path": "provenance.model",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": "source_verified_human_author",
+      "rationale": "Recorded production provenance; explicit scope N/A only under the pinned human-author rule, not inferred from absence."
+    },
+    {
+      "id": "translation",
+      "path": "provenance.translation",
+      "types": [
+        "association",
+        "mechanism",
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": "no_translation_with_original_language",
+      "rationale": "Explicit translation disposition preserves the existing scope rule; missing information never establishes no translation."
+    },
+    {
+      "id": "mechanism_summary",
+      "path": "mechanism.summary",
+      "types": [
+        "mechanism"
+      ],
+      "profile": null,
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    },
+    {
+      "id": "step_subject_ref",
+      "path": "mechanism.steps[].subject_ref",
+      "types": [
+        "mechanism"
+      ],
+      "profile": null,
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Declared mechanism: each stated step requires its typed components/dispositions; no merging partial steps across zones."
+    },
+    {
+      "id": "step_relation",
+      "path": "mechanism.steps[].relation",
+      "types": [
+        "mechanism"
+      ],
+      "profile": null,
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Declared mechanism: each stated step requires its typed components/dispositions; no merging partial steps across zones."
+    },
+    {
+      "id": "step_object_ref",
+      "path": "mechanism.steps[].object_ref",
+      "types": [
+        "mechanism"
+      ],
+      "profile": null,
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Declared mechanism: each stated step requires its typed components/dispositions; no merging partial steps across zones."
+    },
+    {
+      "id": "effect_endpoint",
+      "path": "predictions[].endpoint",
+      "types": [
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    },
+    {
+      "id": "effect_horizon",
+      "path": "predictions[].horizon",
+      "types": [
+        "intervention_effect"
+      ],
+      "profile": null,
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    },
+    {
+      "id": "pharm_agent",
+      "path": "predictions[].intervention.agent",
+      "types": [
+        "intervention_effect"
+      ],
+      "profile": "ohf:intervention-pharmacology@1",
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    },
+    {
+      "id": "pharm_dose",
+      "path": "predictions[].intervention.dose",
+      "types": [
+        "intervention_effect"
+      ],
+      "profile": "ohf:intervention-pharmacology@1",
+      "mode": "per_item",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    },
+    {
+      "id": "pharm_harm",
+      "path": "profile.harm",
+      "types": [
+        "intervention_effect"
+      ],
+      "profile": "ohf:intervention-pharmacology@1",
+      "mode": "aggregate",
+      "na_rule": null,
+      "rationale": "Documentary requirement in this bounded profile; structural/source disposition only, not empirical/scientific adequacy."
+    }
+  ],
+  "meaning": "Bounded documented coverage only; unselected catalogue rows are outside this explicit subset."
+}

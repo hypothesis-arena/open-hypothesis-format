@@ -1,0 +1,275 @@
+# Companion documents
+
+An OHF companion is an explicitly selected document associated with exact card
+bytes. It has its own versioned contract and policy. Card shape, the Gap enum,
+completeness levels and the evidence-independence key keep their card meanings.
+Validation checks structure and bindings; it does not assess scientific content.
+
+## Selection and source context
+
+The envelope id is `ohf-companion-envelope/1`, the JSON encoding id is
+`ohf-companion-json/1`, and the limits id is `ohf-companion-limits/1`. The available
+component is `ohf-applicability-coverage/1`, with policy
+`ohf-applicability-policy/1`. A caller explicitly requests that profile. A missing
+requested component gives `REQUESTED_COMPANION_MISSING`; an unknown profile or
+policy gives an unsupported-policy error. Input bytes remain available to their
+caller when evaluation refuses.
+
+[The context registry](companion-policies/context-1.json) selects OHF 1.4.0 at
+`0a9f5b47deff537b736b7e44d5e726d96b8f0df0`. It lists the raw byte hashes and sizes
+of the schema, catalogue, mapping, profiles, gap policy, logical types and validator
+sources. These bytes are verified before use. A caller's hash label is insufficient.
+The selected context is distinct from the card's declared minor version, an
+explicit patch-release association, and the card's data version. A card retains
+its own version rules. The context excludes CHANGELOG.
+
+Validation-source documents occupy a separate authenticated namespace; the card
+schema is not embedded in a companion or passed through its metadata node limit.
+The checker accepts an explicitly supplied context directory whose bytes match the
+registry. It performs no discovery of a newer context or policy.
+
+## Envelope and typed bindings
+
+The closed envelope members are `format`, `canonicalization`, `limits`,
+`validation_context`, `artifacts`, `bindings` and `components`.
+
+An artifact has `id`, `role`, `sha256`, `bytes`, `retention`, `reason`,
+`declared_version` and `release`. Its role is card, declaration, history or source.
+Retained artifacts require actual matching bytes. The card declaration is read
+from those bytes; the patch release is the card's explicit
+`added.by.standard_release.version`, or null when absent. Non-card artifacts
+have null version and release. A reference-only declaration/history/source has
+an explicit hash, size and reason, with an incomplete-retention result. Artifact
+sizes are nonnegative integer tokens, bounded by 1 MiB; unknown sizes require a
+separate supplied declaration rather than a fabricated zero-byte artifact.
+
+Each binding contains `id`, `artifact`, `kind`, `pointer`, `token_sha256`,
+`logical_path`, `instance` and `slot`:
+
+* `record` and `value` bind an actual RFC6901 pointer and its exact original JSON
+  token bytes. The slot member is null. Wrapper records and their `/value` members
+  have different addresses and token digests.
+* `slot` binds an actual resolving parent, with `member`, `instance` and an
+  explicit boolean `empty_parent` marker. It represents a missing logical member
+  or a requirement retained when no list members exist. Its parent token is also
+  bound. A wildcard path or missing leaf is never a fictitious resolving pointer.
+
+The binding id hashes the complete typed descriptor excluding its id. Array
+indices use canonical ASCII decimal notation. A numeric object key is an object
+key, not an array index. Invalid selected containers remain explicit shape and
+coverage errors; they do not eliminate obligations. Author and added records are
+separate. Only a requirement whose policy mode is aggregate can collect actual
+zone bindings into one obligation.
+
+An address index can associate multiple components with a field, while each
+component retains its own denominator. For example, a normalization annotation
+at a prediction dose or horizon cannot supply a coverage disposition. Nominal
+concentration is distinct from dose. A dependence descriptor's scope endpoint is
+its own member, not a prediction endpoint. Those additional profiles are not
+available through the present registry.
+
+Every component explicitly supplies `id`, `profile`, `policy_id`, `policy_sha256`,
+`binding_ids`, `provenance` and a profile-owned `payload`. Provenance references
+use an artifact id and a nonblank selector. References record supplied assertions;
+they do not authenticate source truth. Unclaimed, missing or duplicate bindings
+and artifact bytes refuse.
+
+## JSON, numeric identity and limits
+
+JSON input uses strict UTF-8, unique object keys and finite values. Duplicate keys,
+invalid UTF-8, lone surrogates and host-language floats refuse. The API accepts
+wire bytes or lossless JSON values, including exact decimal values. Canonical
+objects sort keys by Unicode scalar value, with no whitespace separators or
+Unicode normalization. Ordinary Unicode, including U+2028/U+2029, supplementary
+characters and `/`, stays literal UTF-8.
+
+Canonical string output uses these byte sequences inside the quotes:
+
+| Character | Hex bytes |
+| --- | --- |
+| quote | `5c 22` |
+| backslash | `5c 5c` |
+| backspace, tab, newline, form feed, carriage return | `5c 62`, `5c 74`, `5c 6e`, `5c 66`, `5c 72` |
+| other U+0000..U+001F | lowercase `5c 75 30 30 xx xx`, the two hex digit bytes |
+
+Thus a scalar newline is `22 5c 6e 22`, a scalar backslash is `22 5c 5c 22`, and
+a scalar quote is `22 5c 22 22`.
+
+Integer tokens retain integer kind, with at most 128 written digits. Decimal or
+exponent tokens have at most 128 coefficient digits, written exponent magnitude
+at most 100, and normalized scientific exponent in −100..100. Bounds are checked
+before expansion. Canonical decimals have one leading digit, a decimal point,
+the remaining coefficient without redundant trailing zeroes but with at least
+one fractional zero, `e`, and an exponent without a plus sign or leading zeroes.
+Decimal `1.0` and `1e0` emit `1.0e0`; integer `1` emits `1`. Decimal zero emits
+`0.0e0` or `-0.0e0`, preserving its sign and kind. Accepted canonical output fits
+the same input domain. Original spellings remain in retained artifacts.
+
+Boolean, integer, decimal and string values have distinct canonical identities.
+The selected card schema separately applies mathematical integer rules: an exact
+integral card number such as 1.0 can satisfy an integer type. This does not change
+its raw token binding or make a boolean a numeric value.
+
+All companions share the following limits:
+
+| Limit | Value |
+| --- | --- |
+| Input envelope bytes; canonical envelope bytes; report bytes | 1,048,576 each |
+| Sum of distinct retained artifact bytes per envelope | 1,048,576 |
+| Depth, root at zero | 32 |
+| Visited nodes | 20,000 |
+| Members per object or array | 1,000 |
+| UTF-8 bytes per string or key | 65,536 |
+| Artifact entries; components; bindings | 32; 16; 512 |
+
+Every scalar, container and key occurrence counts as a node; keys and values are
+at their parent depth plus one. Repeated references count at every occurrence;
+cycles refuse. Input preflight precedes unbounded tree construction. Exact output
+byte preflight includes escapes, keys and punctuation before serialization.
+Retained files are deduplicated by verified actual identity, within one envelope.
+Unrelated envelopes are not summed. Limit errors never drop rows or assertions.
+Card artifacts must also fit the bounded JSON parser for pointer resolution; a
+companion limit refusal does not alter a card's own validity result.
+
+## Applicability and coverage
+
+[The selected policy](companion-policies/applicability-1.json) contains 16 catalogue
+paths. Its supported selections are association+none, mechanism+none,
+intervention_effect+none, and
+intervention_effect+`ohf:intervention-pharmacology@1`, for card versions 1.1, 1.3
+and 1.4. An unsupported selection remains unscorable, not empty coverage.
+
+Seven common paths are core statement, kind, scope, context, explanandum, model
+provenance and translation provenance. A mechanism adds its summary and each
+step's subject, relation and object. An intervention effect adds each prediction's
+endpoint and horizon. The pharmacology profile adds prediction agent and dose,
+and aggregate harm. Descriptive claims acquire no mechanism requirement. The
+remaining catalogue paths stay outside this bounded policy, not implicitly N/A.
+
+Aggregate requirements collect supplied zone records once. Per-item requirements
+bind each actual zone/index independently. When no members exist, one empty-parent
+obligation remains for each selected logical requirement, across the zones.
+
+Each obligation has exactly one supplied record: `requirement_id`, `path`,
+`binding_sha256`, `state`, `reason`, `evidence`, `query_ids`, `inspection`,
+`scope_ref`, `na_rule`, `assertion` and `upstream_ref`. The binding hash covers the
+whole raw card, context, policy, path, instance and complete typed bindings. A new
+header cannot carry old rows to changed inputs. Missing, extra, duplicated,
+contradictory or stale records prevent complete documentation accounting.
+
+The ten dispositions are present, unknown, unavailable, unprocessed,
+processing_incomplete, searched_not_found, source_absence, converter_loss,
+not_supplied and not_applicable. Present means structurally supplied, including
+zero, false and nonblank literal unknown. A supplied value can still have an
+invalid card type. Unavailable requires an access-limitation assertion; unprocessed
+and partial processing require their corresponding processing assertions.
+Searched_not_found requires bounded-search evidence and query ids; source_absence
+requires a bounded inspected-source assertion. Converter_loss requires an
+upstream reference plus a conversion-audit assertion.
+
+Not_applicable requires an explicit selected rule and populated scope, with its
+exclusions and independent review requirements shown separately. The two admitted
+rules are a source assertion of human authorship with an author locator, and an
+explicit no-translation assertion with the original language. Missing values or
+exhausted budgets establish neither rule. Rationale assertions remain unverified.
+
+The existing Gap dispositions are preserved with this explicit equivalence boundary:
+
+| Companion disposition | Card Gap equivalent |
+| --- | --- |
+| present | None; a supplied field is not a Gap. |
+| searched_not_found | Same-name equivalent only at the same bounded scope and instance. |
+| not_supplied | Same-name equivalent at the same input or aggregate/instance. |
+| not_applicable | Conditional not_applicable_scope for the two admitted scope rules. |
+| unknown | None; unknown_source_scope is narrower. |
+| unavailable | None; blocked/source_excluded need not mean inaccessible information. |
+| unprocessed | None. |
+| processing_incomplete | None; budget_exhausted alone does not give processing extent. |
+| source_absence | None; distinct from a searched_not_found conclusion. |
+| converter_loss | None; converter_error does not establish loss of an upstream value. |
+
+Not_applicable_contract has no admitted rule in this subset. That disposition,
+budget_exhausted, blocked, source_excluded, unknown_source_scope and converter_error
+have no automatic mapping here. A wildcard gap cannot assert each new instance's
+disposition. The checker provides no automatic importer or new Gap enum members.
+
+The result separates structural shape, documentation coverage, source-verification
+records, source-support acts, whole-card acceptance and operation. Legacy
+accepted/comparable/full labels retain their structural/history meaning. Supplied
+verification or acceptance records remain unverified; this checker admits zero
+new support records or whole-card acceptances. Empty or counted entailment records
+cannot change that result. Removing card gaps leaves companion obligations intact.
+
+`operation` is mandatory and explicitly supplies `reported_status` and `reason`.
+The statuses are complete, partial, unscorable, failed and not_started. There is
+no constructor default. It is a supplied operation assertion, independent of
+invalid shape, unscorable selection, coverage or retained source acts.
+
+## Companion assessor's non-assessment
+
+An optional `risk_of_bias_review` assertion with state `not_assessed` records only
+that the named companion assessor did not perform a risk-of-bias assessment of the
+bound added-zone evidence-line use, in its stated scope and time interval. The
+record supplies `assessor`, role `companion_assessor`, `line_binding`, `scope`,
+`interval`, `declaration_ref` and `operation_ref`. The line binding resolves one
+actual evidence-line object. Both references resolve retained JSON metadata.
+
+The declaration explicitly states the named assessor's non-assessment. Its
+assessor, scope and interval must match the assertion. The operation record has
+the same members, activity `risk_of_bias_assessment` and boolean `performed:false`.
+The interval is ordered strict RFC3339 start/end timestamps. These records are
+supplied-unverified. They make no assertion about study authors' assessment and
+do not supply, change or exempt the card's risk_of_bias field from passage support.
+Exhausted search and justified N/A refuse as non-assessment assertion states.
+
+## Reports, retention and export
+
+`ohf-companion-report/1` binds the complete canonical envelope, selected context
+and profile. `implementation_source` records the exact checker source-file hashes
+separately from policy and artifact identities. Its report id hashes all other
+report members. Verification compares
+the recomputed complete report with type-sensitive canonical equality; a status
+flag or refreshed header is insufficient. Changed card serialization, source
+metadata, selection, scope, policy, operation or provenance invalidates reuse.
+
+An export retains the exact envelope serialization, selected report, original
+card bytes and every declaration/history/source artifact it claims to retain.
+Reference-only provenance stays explicitly incomplete and unverified. A consumer
+requiring full retention refuses an incomplete bundle. Existing raw results and
+counter spellings remain unchanged. An opt-in new association requires retained
+original bytes and newly supplied assertions; a renamed prototype header is not
+a valid association.
+
+`ohf-companion-export/1` enumerates exact files with SHA256 and lengths. Object
+files have content-addressed relative names. Absolute paths, traversal, symlinks,
+directories in place of files, duplicates and missing/extra files refuse. Every
+required digest is checked. No file fetching or source checker invocation occurs.
+Expected malformed, unsupported, limit and file-kind failures have a structured
+code, address and detail; unexpected programming failures propagate.
+
+For explicit inputs, use:
+
+```sh
+python tools/check_companions.py --require ohf-applicability-coverage/1 check envelope.json --artifact card=card.json --artifact declarations=declarations.json
+python tools/check_companions.py --require ohf-applicability-coverage/1 pack envelope.json bundle --artifact card=card.json --artifact declarations=declarations.json
+python tools/check_companions.py --require ohf-applicability-coverage/1 check-bundle bundle
+```
+
+The Python API is `Context.from_repo`, `codec.parse/loads/canonical/digest`,
+`coverage.expected_requirements/empty_component/record_for`,
+`api.evaluate/verify_report/source_bytes` and
+`retention.export_bundle/import_bundle`. The JSON Schema checks envelope shape;
+the opt-in checker additionally verifies limits, authenticated inputs, exact
+policies, raw bindings, dispositions and complete retained-file inventories.
+CLI exit 0 means that a diagnostic was produced; the result members give its
+shape and coverage states. Exit 2 carries a structured refusal.
+
+## Versioning
+
+A wire or meaning change increments its contract id. A changed requirement,
+unit or relationship policy gets a separately reviewed identity and digest.
+Implementation patches record their own source identity. Capability selection
+is the exact envelope/encoding/profile/policy tuple; there is no latest fallback.
+Saved inputs, reports and their validation acts remain associated with their
+original contracts. Introducing another companion does not reinterpret an old
+card, old validation outcome or an existing renderer profile.
