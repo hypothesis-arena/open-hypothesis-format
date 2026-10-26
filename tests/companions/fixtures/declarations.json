@@ -1,0 +1,30 @@
+{
+  "declaration": {
+    "assessor": "invented-companion-assessor",
+    "scope": "No risk-of-bias assessment performed for this invented line.",
+    "interval": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-10-01T00:00:00Z"
+    },
+    "state": "not_assessed",
+    "declaration": "I did not perform this risk-of-bias assessment."
+  },
+  "operation": {
+    "assessor": "invented-companion-assessor",
+    "scope": "No risk-of-bias assessment performed for this invented line.",
+    "interval": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-10-01T00:00:00Z"
+    },
+    "activity": "risk_of_bias_assessment",
+    "performed": false
+  },
+  "coverage": {
+    "issuer": "invented operator",
+    "scope": "Structural fixture supply only; no source truth."
+  },
+  "history": {
+    "old_validation": "invented INVALID result retained verbatim; not regraded",
+    "raw_counter": "null"
+  }
+}

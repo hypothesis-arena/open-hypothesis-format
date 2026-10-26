@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ohf:companion-envelope@1",
+  "title": "OHF companion envelope 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "ohf-companion-envelope/1"
+    },
+    "canonicalization": {
+      "const": "ohf-companion-json/1"
+    },
+    "limits": {
+      "const": "ohf-companion-limits/1"
+    },
+    "validation_context": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "const": "1.4.0"
+        },
+        "commit": {
+          "const": "0a9f5b47deff537b736b7e44d5e726d96b8f0df0"
+        },
+        "registry_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "sources": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "catalogue": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "mapping": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "profiles": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "gap_policy": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "logical_types": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "validator": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "strict_dates": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "strict_json": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71
+            }
+          },
+          "required": [
+            "schema",
+            "catalogue",
+            "mapping",
+            "profiles",
+            "gap_policy",
+            "logical_types",
+            "validator",
+            "strict_dates",
+            "strict_json"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "release",
+        "commit",
+        "registry_sha256",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "format",
+    "canonicalization",
+    "limits",
+    "validation_context",
+    "artifacts",
+    "bindings",
+    "components"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "properties": {
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "artifact",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "role": {
+          "enum": [
+            "card",
+            "declaration",
+            "history",
+            "source"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retention": {
+          "enum": [
+            "retained",
+            "reference_only"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "declared_version": {},
+        "release": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "sha256",
+        "bytes",
+        "retention",
+        "reason",
+        "declared_version",
+        "release"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retention": {
+                "const": "retained"
+              }
+            },
+            "required": [
+              "retention"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bytes": {
+                "maximum": 1048576
+              }
+            }
+          }
+        }
+      ]
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "member": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "empty_parent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "member",
+        "instance",
+        "empty_parent"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "kind": {
+          "enum": [
+            "value",
+            "record",
+            "slot"
+          ]
+        },
+        "pointer": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "token_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "logical_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/slot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "artifact",
+        "kind",
+        "pointer",
+        "token_sha256",
+        "logical_path",
+        "instance",
+        "slot"
+      ],
+      "additionalProperties": false
+    },
+    "operation": {
+      "type": "object",
+      "properties": {
+        "reported_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unscorable",
+            "failed",
+            "not_started"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "reported_status",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "binding_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "state": {
+          "enum": [
+            "present",
+            "unknown",
+            "unavailable",
+            "unprocessed",
+            "processing_incomplete",
+            "searched_not_found",
+            "source_absence",
+            "converter_loss",
+            "not_supplied",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "query_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "inspection": {
+          "enum": [
+            "not_claimed",
+            "not_processed",
+            "partial_processing",
+            "bounded_search",
+            "bounded_source_inspected",
+            "access_unavailable",
+            "conversion_audit"
+          ]
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "na_rule": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assertion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upstream_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "requirement_id",
+        "path",
+        "binding_sha256",
+        "state",
+        "reason",
+        "evidence",
+        "query_ids",
+        "inspection",
+        "scope_ref",
+        "na_rule",
+        "assertion",
+        "upstream_ref"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "risk_of_bias_review"
+        },
+        "state": {
+          "const": "not_assessed"
+        },
+        "assessor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "role": {
+          "const": "companion_assessor"
+        },
+        "line_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "declaration_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "operation_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "kind",
+        "state",
+        "assessor",
+        "role",
+        "line_binding",
+        "scope",
+        "interval",
+        "declaration_ref",
+        "operation_ref"
+      ],
+      "additionalProperties": false
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "source_verification_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "entailment_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "whole_card_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "source_verification_refs",
+        "entailment_refs",
+        "whole_card_refs"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "card_artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "version": {},
+            "kind": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 65536
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "profiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 65536
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "problem": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 65536
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "version",
+            "kind",
+            "profiles",
+            "problem"
+          ],
+          "additionalProperties": false
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "operation": {
+          "$ref": "#/$defs/operation"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "assessment_assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "card_artifact",
+        "snapshot_sha256",
+        "selection",
+        "records",
+        "operation",
+        "claims",
+        "assessment_assertions"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "profile": {
+          "const": "ohf-applicability-coverage/1"
+        },
+        "policy_id": {
+          "const": "ohf-applicability-policy/1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "provenance": {
+          "$ref": "#/$defs/reference"
+        },
+        "payload": {
+          "$ref": "#/$defs/payload"
+        }
+      },
+      "required": [
+        "id",
+        "profile",
+        "policy_id",
+        "policy_sha256",
+        "binding_ids",
+        "provenance",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

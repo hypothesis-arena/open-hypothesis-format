@@ -1,0 +1,91 @@
+{
+  "format": "ohf-companion-size-inventory/1",
+  "method": "Git tree path/object/size metadata for public cards; stat for newly invented files. No public card payload reads.",
+  "cap_bytes": 1048576,
+  "public_cards": [
+    {
+      "path": "examples/cards/intermittent-rapamycin-mtorc2.json",
+      "source_release": "1.4.0",
+      "source_commit": "0a9f5b47deff537b736b7e44d5e726d96b8f0df0",
+      "git_blob_oid": "cf9eeed5f3f792007cd5d4cab329c3512748420a",
+      "bytes": 582571,
+      "card_payload_read": false
+    },
+    {
+      "path": "examples/cards/muller-sheltering.json",
+      "source_release": "1.4.0",
+      "source_commit": "0a9f5b47deff537b736b7e44d5e726d96b8f0df0",
+      "git_blob_oid": "5d01220d7299c913fe6fbb95b88ee3e197d7bb58",
+      "bytes": 82573,
+      "card_payload_read": false
+    },
+    {
+      "path": "examples/cards/peto-paradox-mammals.json",
+      "source_release": "1.4.0",
+      "source_commit": "0a9f5b47deff537b736b7e44d5e726d96b8f0df0",
+      "git_blob_oid": "b84eb564f5e13142f83c53e2ebe3f3cb5d44a0c1",
+      "bytes": 344206,
+      "card_payload_read": false
+    }
+  ],
+  "layouts": [
+    {
+      "id": "card-only-0",
+      "retained": [
+        {
+          "path": "examples/cards/intermittent-rapamycin-mtorc2.json",
+          "git_blob_oid": "cf9eeed5f3f792007cd5d4cab329c3512748420a",
+          "bytes": 582571
+        }
+      ],
+      "retained_declarations_history": [],
+      "distinct_retained_bytes": 582571,
+      "purpose": "Metadata capacity only; no public companion or conformance result is produced."
+    },
+    {
+      "id": "card-only-1",
+      "retained": [
+        {
+          "path": "examples/cards/muller-sheltering.json",
+          "git_blob_oid": "5d01220d7299c913fe6fbb95b88ee3e197d7bb58",
+          "bytes": 82573
+        }
+      ],
+      "retained_declarations_history": [],
+      "distinct_retained_bytes": 82573,
+      "purpose": "Metadata capacity only; no public companion or conformance result is produced."
+    },
+    {
+      "id": "card-only-2",
+      "retained": [
+        {
+          "path": "examples/cards/peto-paradox-mammals.json",
+          "git_blob_oid": "b84eb564f5e13142f83c53e2ebe3f3cb5d44a0c1",
+          "bytes": 344206
+        }
+      ],
+      "retained_declarations_history": [],
+      "distinct_retained_bytes": 344206,
+      "purpose": "Metadata capacity only; no public companion or conformance result is produced."
+    },
+    {
+      "id": "invented-coverage",
+      "retained": [
+        {
+          "path": "tests/companions/fixtures/card.json",
+          "bytes": 4675
+        },
+        {
+          "path": "tests/companions/fixtures/declarations.json",
+          "bytes": 908
+        }
+      ],
+      "envelope_bytes": 11185,
+      "report_bytes": 5076,
+      "distinct_retained_bytes": 5583
+    }
+  ],
+  "validation_sources": "Separately authenticated context, excluded from artifact sums.",
+  "deduplication": "No distinct public layouts are summed. Only already known exact identities may deduplicate; the invented files are conservatively distinct.",
+  "limits": "Capacity inventory only; card content, JSON node admissibility and source support are not measured."
+}
