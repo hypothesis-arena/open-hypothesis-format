@@ -282,3 +282,44 @@ def test_receipt_selection_flags_closed_inventory_and_proof_files_refuse(receipt
     write_json(p, value)
     with pytest.raises(pair.PairError):
         pair.summarize(receipts)
+
+
+def test_profile_contract_rules_comparison_has_an_isolated_negative_control(receipts):
+    folder = receipts / "scenario/scenario"
+    receipt_path = folder / "CI-RESULT.json"
+    receipt = json.loads(receipt_path.read_text())
+    ledger_path = folder / "ledger.json"
+    ledger = json.loads(ledger_path.read_text())
+    # Keep the receipt/ledger contract and saved-ledger digest consistent, so
+    # only the comparison with the association rules detects this contradiction.
+    wrong_rules = "sha256:" + "f" * 64
+    ledger["profile_contract"]["converter_rules_sha256"] = wrong_rules
+    receipt["validation"]["profile_contract"]["converter_rules_sha256"] = wrong_rules
+    write_json(ledger_path, ledger)
+    receipt["files"]["ledger.json"] = pair.sha(ledger_path.read_bytes())
+    write_json(receipt_path, receipt)
+    with pytest.raises(pair.PairError, match="profile contract differs"):
+        pair.summarize(receipts)
+
+
+@pytest.mark.parametrize("name", [
+    "scenario/RESULT.json", "epoch2/RESULT.json",
+    "scenario/scenario/CI-RESULT.json", "scenario/scenario/card.json",
+    "scenario/scenario/ledger.json", "scenario/scenario/selector.json",
+    "scenario/scenario/source.xml", "scenario/scenario/check.json",
+    "scenario/scenario/check.json.request", "scenario/scenario/check.json.binding.json",
+    "scenario/scenario/check-result.json", "scenario/scenario/check-result.json.binding.json",
+    "scenario/scenario/check.json.dispatch.json",
+])
+def test_directory_replacing_a_result_or_scenario_file_is_a_pair_error(receipts, name):
+    path = receipts / name
+    path.unlink()
+    path.mkdir()
+    with pytest.raises(pair.PairError):
+        pair.summarize(receipts)
+
+
+def test_direct_file_reader_refuses_a_directory(tmp_path):
+    (tmp_path / "record.json").mkdir()
+    with pytest.raises(pair.PairError, match="directory where a file is required"):
+        pair.read_file(tmp_path, "record.json")

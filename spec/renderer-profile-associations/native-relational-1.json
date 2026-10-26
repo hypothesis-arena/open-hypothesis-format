@@ -36,7 +36,7 @@
   },
   "extractor": {
     "repository": "ol/ohf-extractor",
-    "commit": "3d1e509a3f4a0e65babdc45564a77c1e997a6218",
+    "commit": "57ebe68afcbc35fb7b613ffd9a64fa7a516af066",
     "tree": "9a08bff799cd21440189fe4c95e8282f039c57f3",
     "rules_sha256": "sha256:64e581c5dce3ea4fdacdd3dcd0aceafa2e027412ff9fde1f30e1f0d94911a7b2",
     "files": {

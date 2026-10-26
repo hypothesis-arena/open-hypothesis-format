@@ -42,6 +42,8 @@ def read_file(root, name):
         target = target / part
         if target.is_symlink():
             raise PairError("symlink dependency: " + name)
+    if target.is_dir():
+        raise PairError("directory where a file is required: " + name)
     return target.read_bytes()
 
 
