@@ -680,7 +680,421 @@
       ],
       "additionalProperties": false
     },
-    "component": {
+    "execution_scope": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "run_id",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "execution_observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "unit": {
+          "enum": [
+            "logical_task",
+            "native_process",
+            "provider_generation",
+            "application_http",
+            "wire_attempt",
+            "input_token",
+            "output_token"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/execution_scope"
+        },
+        "state": {
+          "enum": [
+            "known",
+            "partial",
+            "unknown"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "measured",
+            "declared",
+            "derived",
+            "unavailable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "provenance_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "unit",
+        "scope",
+        "state",
+        "value",
+        "basis",
+        "reason",
+        "provenance_refs",
+        "inputs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "basis": {
+                "const": "unavailable"
+              },
+              "inputs": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "basis": {
+                "enum": [
+                  "measured",
+                  "declared",
+                  "derived"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "execution_attempt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "logical_task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "unit": {
+          "enum": [
+            "native_process",
+            "provider_generation",
+            "application_http",
+            "wire_attempt"
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "kind": {
+          "enum": [
+            "initial",
+            "retry",
+            "fallback"
+          ]
+        },
+        "retry_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "timed_out",
+            "unknown"
+          ]
+        },
+        "provenance_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "logical_task_id",
+        "unit",
+        "phase",
+        "kind",
+        "retry_of",
+        "outcome",
+        "provenance_refs"
+      ],
+      "additionalProperties": false
+    },
+    "execution_run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "phase_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        },
+        "outcome": {
+          "enum": [
+            "in_progress",
+            "completed",
+            "failed",
+            "timed_out",
+            "interrupted"
+          ]
+        },
+        "attempt_coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        },
+        "attestation_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_attempt"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "phase_ids",
+        "outcome",
+        "attempt_coverage",
+        "attestation_refs",
+        "attempts"
+      ],
+      "additionalProperties": false
+    },
+    "execution_source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "id",
+        "artifact",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "execution_old_validation": {
+      "type": "object",
+      "properties": {
+        "schema_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "result": {
+          "enum": [
+            "VALID",
+            "INVALID",
+            "NOT_RUN"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "schema_sha256",
+        "result",
+        "errors"
+      ],
+      "additionalProperties": false
+    },
+    "execution_raw_source": {
+      "type": "object",
+      "properties": {
+        "provenance_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "counter_fragment": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "fragment_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "old_validation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_old_validation"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "provenance_id",
+        "counter_fragment",
+        "fragment_sha256",
+        "old_validation"
+      ],
+      "additionalProperties": false
+    },
+    "execution_payload": {
+      "type": "object",
+      "properties": {
+        "card_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "run": {
+          "$ref": "#/$defs/execution_run"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_source"
+          },
+          "maxItems": 1000
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_observation"
+          },
+          "maxItems": 1000
+        },
+        "raw_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_raw_source"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "card_binding",
+        "run",
+        "provenance",
+        "observations",
+        "raw_sources"
+      ],
+      "additionalProperties": false
+    },
+    "coverage_component": {
       "type": "object",
       "properties": {
         "id": {
@@ -726,6 +1140,63 @@
         "payload"
       ],
       "additionalProperties": false
+    },
+    "execution_component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "profile": {
+          "const": "ohf-execution-provenance/1"
+        },
+        "policy_id": {
+          "const": "ohf-execution-provenance-policy/1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/reference"
+        },
+        "payload": {
+          "$ref": "#/$defs/execution_payload"
+        }
+      },
+      "required": [
+        "id",
+        "profile",
+        "policy_id",
+        "policy_sha256",
+        "binding_ids",
+        "provenance",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/coverage_component"
+        },
+        {
+          "$ref": "#/$defs/execution_component"
+        }
+      ]
     }
   }
 }

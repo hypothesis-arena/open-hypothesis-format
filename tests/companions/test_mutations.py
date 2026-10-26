@@ -68,7 +68,7 @@ def test_exact_policy_digest_removal_is_killed(monkeypatch):
     env['components'][0]['policy_sha256'] = 'sha256:' + '0' * 64
     operation = lambda: api.evaluate(codec.canonical(env), artifacts, ctx, required_profile=PROFILE)
     refusal_oracle(operation, 'COMPANION_POLICY')
-    mutant = variant(envelope, "and component['policy_sha256'] == context.policy_digest(PROFILE)", 'and True')
+    mutant = variant(envelope, "and component['policy_sha256'] == context.policy_digest(component['profile'])", 'and True')
     monkeypatch.setattr(api, 'validate', mutant.validate)
     with pytest.raises(AssertionError, match='required refusal'):
         refusal_oracle(operation, 'COMPANION_POLICY')

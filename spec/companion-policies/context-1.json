@@ -54,6 +54,11 @@
       "policy_id": "ohf-applicability-policy/1",
       "path": "spec/companion-policies/applicability-1.json",
       "sha256": "sha256:9ee685735b458a910771a0318ea1399daf60d8f55a6c34dc38a0d907e602545e"
+    },
+    "ohf-execution-provenance/1": {
+      "policy_id": "ohf-execution-provenance-policy/1",
+      "path": "spec/companion-policies/execution-1.json",
+      "sha256": "sha256:95f8fd7dc0ee84d4519e9a4c92928a087afd69d490f21bfc15b4672ceac5bfa3"
     }
   }
 }
