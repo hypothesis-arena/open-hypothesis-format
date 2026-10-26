@@ -201,6 +201,8 @@ def check_assessment(record, documents, bindings, artifacts, artifact_bytes, car
     require(type(ident) is str and ident in bindings, 'COMPANION_ASSESSMENT')
     bound = bindings[ident]
     require(bound['artifact'] == card_id and bound['kind'] == 'record'
+            and bound['logical_path'] == 'evidence.lines[].risk_of_bias'
+            and bound['instance'] == bound['pointer']
             and re.fullmatch('/added/layers/evidence/lines/(0|[1-9][0-9]*)', bound['pointer'])
             and type(documents[card_id].resolve(bound['pointer'])) is dict, 'COMPANION_ASSESSMENT')
     exact(record['interval'], 'start end')

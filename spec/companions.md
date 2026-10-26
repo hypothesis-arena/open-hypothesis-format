@@ -214,7 +214,10 @@ that the named companion assessor did not perform a risk-of-bias assessment of t
 bound added-zone evidence-line use, in its stated scope and time interval. The
 record supplies `assessor`, role `companion_assessor`, `line_binding`, `scope`,
 `interval`, `declaration_ref` and `operation_ref`. The line binding resolves one
-actual evidence-line object. Both references resolve retained JSON metadata.
+actual evidence-line object. It has kind `record`, logical path
+`evidence.lines[].risk_of_bias`, and an instance equal to its actual added-zone
+line pointer. The line must exist; the procedural annotation does not require a
+supplied card risk_of_bias value. Both references resolve retained JSON metadata.
 
 The declaration explicitly states the named assessor's non-assessment. Its
 assessor, scope and interval must match the assertion. The operation record has

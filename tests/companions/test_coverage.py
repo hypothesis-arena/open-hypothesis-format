@@ -302,10 +302,10 @@ def test_numeric_object_is_not_an_array_or_a_drop_in_obligations(path):
     assert r['coverage']['expected_count'] > 7
 
 
-def assessment_bundle():
-    env, artifacts, ctx = bundle()
+def assessment_bundle(c=None):
+    env, artifacts, ctx = bundle(c)
     doc = parse(artifacts['card']); pointer = '/added/layers/evidence/lines/0'
-    binding = make_binding(doc, 'card', 'record', pointer, 'evidence.lines[]', pointer)
+    binding = make_binding(doc, 'card', 'record', pointer, 'evidence.lines[].risk_of_bias', pointer)
     env['bindings'].append(binding); comp = env['components'][0]; comp['binding_ids'].append(binding['id'])
     declaration = json.loads(artifacts['declarations'])['declaration']
     assertion = {'kind': 'risk_of_bias_review', 'state': 'not_assessed', 'assessor': declaration['assessor'],
@@ -348,3 +348,79 @@ def test_assessment_report_stales_on_raw_declaration_change():
     env['artifacts'][1] = artifact('declarations', 'declaration', changed)
     with pytest.raises(ContractError, match='STALE'):
         verify_report(canonical(saved), canonical(env), artifacts, ctx, required_profile=PROFILE)
+
+
+# The six supplied descriptor stimuli. A generic-line control is outside the
+# member-specific assessment contract; its risk-member positive is tested below.
+ASSESSMENT_BINDING_CASES = [
+    ('positive', 'evidence.lines[]', None, 'record', None, False),
+    ('wrong_logical_field', 'predictions[].intervention.dose', None, 'record', None, False),
+    ('nonexistent_instance', 'evidence.lines[]', '/added/layers/evidence/lines/999', 'record', None, False),
+    ('wrong_kind', 'evidence.lines[]', None, 'value', None, False),
+    ('wrong_object', 'evidence.lines[]', None, 'record', '/added/layers/predictions/0', False),
+    ('stale_binding_id', 'predictions[].dose', None, 'record', None, True),
+]
+
+
+def replace_assessment_binding(env, artifacts, logical, instance=None, kind='record', pointer=None, stale=False):
+    old = env['bindings'][-1]
+    pointer = pointer or old['pointer']
+    instance = instance or pointer
+    replacement = make_binding(parse(artifacts['card']), 'card', kind, pointer, logical, instance)
+    if stale:
+        replacement['id'] = old['id']
+    env['bindings'][-1] = replacement
+    component = env['components'][0]
+    component['binding_ids'][-1] = replacement['id']
+    component['payload']['assessment_assertions'][0]['line_binding'] = replacement['id']
+
+
+@pytest.mark.parametrize('label,logical,instance,kind,pointer,stale', ASSESSMENT_BINDING_CASES,
+                         ids=[c[0] for c in ASSESSMENT_BINDING_CASES])
+def test_supplied_assessment_binding_cases_refuse_wrong_member_or_instance(label, logical, instance, kind, pointer, stale):
+    env, artifacts, ctx = assessment_bundle()
+    replace_assessment_binding(env, artifacts, logical, instance, kind, pointer, stale)
+    with pytest.raises(ContractError):
+        evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)
+
+
+@pytest.mark.parametrize('label,logical,instance,kind,pointer,stale', [
+    ('positive', 'evidence.lines[].risk_of_bias', None, 'record', None, False),
+    ('wrong_logical_field', 'predictions[].intervention.dose', None, 'record', None, False),
+    ('nonexistent_instance', 'evidence.lines[].risk_of_bias', '/added/layers/evidence/lines/999', 'record', None, False),
+    ('wrong_kind', 'evidence.lines[].risk_of_bias', None, 'value', None, False),
+    ('wrong_object', 'evidence.lines[].risk_of_bias', None, 'record', '/added/layers/predictions/0', False),
+    ('stale_binding_id', 'predictions[].dose', None, 'record', None, True),
+])
+def test_risk_member_binding_checks_each_axis_and_retains_roundtrip(label, logical, instance, kind, pointer, stale):
+    env, artifacts, ctx = assessment_bundle()
+    replace_assessment_binding(env, artifacts, logical, instance, kind, pointer, stale)
+    if label != 'positive':
+        with pytest.raises(ContractError):
+            evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)
+    else:
+        report = evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)
+        assert verify_report(canonical(report), canonical(env), artifacts, ctx, required_profile=PROFILE)
+        result = report['components'][0]
+        assert result['assessment_assertions'][0]['truth'] == 'SUPPLIED_UNVERIFIED'
+        assert result['entailment_support']['admitted_support_records'] == 0
+
+
+def test_assessment_rejects_another_existing_instance():
+    c = card()
+    c['added']['layers']['evidence']['lines'].append({'id': 'l_invented_second'})
+    env, artifacts, ctx = assessment_bundle(c)
+    replace_assessment_binding(env, artifacts, 'evidence.lines[].risk_of_bias',
+                               '/added/layers/evidence/lines/1')
+    with pytest.raises(ContractError, match='COMPANION_ASSESSMENT'):
+        evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)
+
+
+def test_assessment_accepts_exact_second_line_instance():
+    c = card()
+    c['added']['layers']['evidence']['lines'].append({'id': 'l_invented_second'})
+    env, artifacts, ctx = assessment_bundle(c)
+    pointer = '/added/layers/evidence/lines/1'
+    replace_assessment_binding(env, artifacts, 'evidence.lines[].risk_of_bias', pointer, pointer=pointer)
+    report = evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)
+    assert verify_report(canonical(report), canonical(env), artifacts, ctx, required_profile=PROFILE)

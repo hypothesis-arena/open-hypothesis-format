@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://open-hypothesis-format.org/schema/companion-envelope-1.schema.json",
+  "$id": "ohf:companion-envelope@1",
   "title": "OHF companion envelope 1",
   "type": "object",
   "properties": {
