@@ -1,0 +1,354 @@
+[
+  {
+    "name": "absent",
+    "envelope": {
+      "card_binding": "assigned-by-actual-card-binding",
+      "run": {
+        "id": "invented-run",
+        "phase_ids": [
+          "search",
+          "extract"
+        ],
+        "outcome": "completed",
+        "attempt_coverage": "unknown",
+        "attestation_refs": [
+          "invented-anchor"
+        ],
+        "attempts": []
+      },
+      "provenance": [
+        {
+          "id": "invented-anchor",
+          "artifact": "declarations",
+          "selector": "/invented/usage-or-unavailability-declaration"
+        }
+      ],
+      "observations": [],
+      "raw_sources": []
+    },
+    "accounting_complete": false
+  },
+  {
+    "name": "phase-unknown",
+    "envelope": {
+      "card_binding": "assigned-by-actual-card-binding",
+      "run": {
+        "id": "invented-run",
+        "phase_ids": [
+          "search",
+          "extract"
+        ],
+        "outcome": "completed",
+        "attempt_coverage": "unknown",
+        "attestation_refs": [
+          "invented-anchor"
+        ],
+        "attempts": []
+      },
+      "provenance": [
+        {
+          "id": "invented-anchor",
+          "artifact": "declarations",
+          "selector": "/invented/usage-or-unavailability-declaration"
+        }
+      ],
+      "observations": [
+        {
+          "id": "application_http:*",
+          "unit": "application_http",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "unknown",
+          "value": null,
+          "basis": "unavailable",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "application_http:search",
+          "unit": "application_http",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "search"
+          },
+          "state": "known",
+          "value": 6,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        }
+      ],
+      "raw_sources": []
+    },
+    "accounting_complete": false
+  },
+  {
+    "name": "measured-zero",
+    "envelope": {
+      "card_binding": "assigned-by-actual-card-binding",
+      "run": {
+        "id": "invented-run",
+        "phase_ids": [
+          "search",
+          "extract"
+        ],
+        "outcome": "completed",
+        "attempt_coverage": "complete",
+        "attestation_refs": [
+          "invented-anchor"
+        ],
+        "attempts": []
+      },
+      "provenance": [
+        {
+          "id": "invented-anchor",
+          "artifact": "declarations",
+          "selector": "/invented/usage-or-unavailability-declaration"
+        }
+      ],
+      "observations": [
+        {
+          "id": "logical_task:*",
+          "unit": "logical_task",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "native_process:*",
+          "unit": "native_process",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "provider_generation:*",
+          "unit": "provider_generation",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "application_http:*",
+          "unit": "application_http",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "wire_attempt:*",
+          "unit": "wire_attempt",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "input_token:*",
+          "unit": "input_token",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "output_token:*",
+          "unit": "output_token",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 0,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        }
+      ],
+      "raw_sources": []
+    },
+    "accounting_complete": true
+  },
+  {
+    "name": "failed-retry",
+    "envelope": {
+      "card_binding": "assigned-by-actual-card-binding",
+      "run": {
+        "id": "invented-run",
+        "phase_ids": [
+          "search",
+          "extract"
+        ],
+        "outcome": "failed",
+        "attempt_coverage": "complete",
+        "attestation_refs": [
+          "invented-anchor"
+        ],
+        "attempts": [
+          {
+            "id": "attempt1",
+            "logical_task_id": "task1",
+            "unit": "provider_generation",
+            "phase": "extract",
+            "kind": "initial",
+            "retry_of": null,
+            "outcome": "timed_out",
+            "provenance_refs": [
+              "invented-anchor"
+            ]
+          },
+          {
+            "id": "attempt2",
+            "logical_task_id": "task1",
+            "unit": "provider_generation",
+            "phase": "extract",
+            "kind": "retry",
+            "retry_of": "attempt1",
+            "outcome": "failed",
+            "provenance_refs": [
+              "invented-anchor"
+            ]
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "id": "invented-anchor",
+          "artifact": "declarations",
+          "selector": "/invented/usage-or-unavailability-declaration"
+        }
+      ],
+      "observations": [
+        {
+          "id": "logical_task:*",
+          "unit": "logical_task",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 1,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "provider_generation:*",
+          "unit": "provider_generation",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "known",
+          "value": 2,
+          "basis": "measured",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "native_process:*",
+          "unit": "native_process",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "unknown",
+          "value": null,
+          "basis": "unavailable",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        },
+        {
+          "id": "application_http:*",
+          "unit": "application_http",
+          "scope": {
+            "run_id": "invented-run",
+            "phase": "*"
+          },
+          "state": "unknown",
+          "value": null,
+          "basis": "unavailable",
+          "reason": "Invented fixture observation, not real accounting",
+          "provenance_refs": [
+            "invented-anchor"
+          ],
+          "inputs": []
+        }
+      ],
+      "raw_sources": []
+    },
+    "accounting_complete": false
+  }
+]

@@ -278,3 +278,59 @@ is the exact envelope/encoding/profile/policy tuple; there is no latest fallback
 Saved inputs, reports and their validation acts remain associated with their
 original contracts. Introducing another companion does not reinterpret an old
 card, old validation outcome or an existing renderer profile.
+
+
+## Execution provenance
+
+**Execution provenance companion.** `ohf-execution-provenance/1` binds supplied observations and immutable provenance to an exact card artifact and named execution. Units are logical_task, native_process, provider_generation, application_http, wire_attempt, input_token and output_token. A unit, whole-run or named-phase scope, availability, value, basis, reason and provenance are explicit. Known is an exact nonnegative integer count; partial is an observed lower bound; unknown has null with unavailable basis, reason and provenance. Omission is distinct from unknown. Count 1.0 is accepted only when exactly integral within 0..2**53−1; raw source literals remain retained.
+
+Measured, declared, derived and unavailable are distinct bases. This profile permits only the declared partial whole-run lower bound copied from one earlier same-unit phase observation. It does not sum overlapping phases or convert units. A phase with six GET requests does not establish a historical whole-run total. Known totals cannot contradict inventoried attempts or distinct logical task ids in their scope. Retries/fallbacks retain same-task/same-unit lineage; failed and timed-out attempts remain activity. A complete four-unit attempt inventory does not establish a complete logical-task inventory.
+
+Existing card budget semantics are unchanged. In a 1.4 card written without a language model, model="none", model_calls=0 and null token counts record not applicable. Importing those scalars alone creates no measured-zero execution observation. They remain raw legacy references; an independent companion unknown observation is null, with its own unit/scope/reason/provenance. Unavailable required card call/request totals cannot be replaced with zero, and a companion cannot repair a card that fails its selected schema.
+
+Portable observation validity, audited accounting completeness, run outcome and resource permission are separate results. The audited assertion profile requires measured known whole-run totals for every listed unit, a finalized run and complete asserted attempt inventory. A failed run may have complete accounting. Declared/partial/unknown or phase-only evidence does not become audited completeness. Assertions and measurement-source truth remain distinct. Continuations preserve previous artifacts, observations, provenance, raw fragments, attempts and old validation outcomes; same-scope refinement is unsupported until a separately versioned supersession rule is selected.
+
+A complete asserted attempt inventory exactly matches known native_process, provider_generation, application_http and wire_attempt totals. Logical-task totals use only the distinct inventoried-id lower bound, deduplicating retries, units and overlapping phases. Retry/fallback links point to earlier same-task/same-unit attempts; dangling, cross-unit or cyclic links refuse. Raw counter fragments and exact old validation outcomes are retained unchanged.
+
+### Execution wire and interface
+
+The selected policy is `ohf-execution-provenance-policy/1` in
+[execution-1.json](companion-policies/execution-1.json). An execution component
+supplies exactly one `record` binding to the complete card object: pointer `""`,
+logical path and instance `$card`. Its payload has `card_binding`, `run`,
+`provenance`, `observations` and `raw_sources`. Provenance entries have a unique
+`id`, registered `artifact` and explicit `selector`; observations and attempts
+refer to those ids. Registry entries bind the actual retained bytes or explicitly
+record reference-only provenance through the common retention rules.
+
+A run supplies `id`, `phase_ids`, `outcome`, `attempt_coverage`,
+`attestation_refs` and `attempts`. Observation scopes contain `run_id` and `phase`;
+`"*"` denotes the whole run. Each unit/scope has at most one observation. The
+closed payload shape is in the [envelope schema](../schema/companion-envelope-1.schema.json).
+Semantic checks additionally enforce lineage, logical-task floors, compatible
+phase totals and provenance references. Counts accept integer tokens and exact
+integral decimal tokens. Normalization to an integer occurs only in the derived
+observation count result; the shared envelope codec retains decimal kind, and
+original card bytes and `counter_fragment` text remain unchanged.
+
+Select `--require ohf-execution-provenance/1` with the existing companion CLI,
+or pass that exact `required_profile` to `tools.companions.api.evaluate`.
+`verify_report`, `source_bytes`, `pack` and `check-bundle` use the common binding
+and retention contract. The execution result separates `structural_shape`,
+`portable_observations`, `audited_accounting`, `run_outcome` and
+`resource_admission`. A supplied provenance reference is not verified source
+truth. Coverage and execution components may coexist without combining their
+results or denominators.
+
+`tools.companions.api.assert_execution_continuation` takes the previous and new
+envelope bytes, their actual artifact-byte maps and one explicit validation
+context. It validates both snapshots before checking append-only associations,
+observations and history. A changed card serialization requires a new association;
+existing scope observations cannot be refined or rewritten in place. Old proposal
+headers are unsupported; migration constructs a new envelope from retained bytes.
+
+Adding a profile changes the exact policy-registry and checker-source identity.
+Reports made with an earlier registry remain historical reports and cannot be
+carried by changing only their headers. The coverage policy and its 16-path
+meaning are unchanged; the supplied fictional coverage fixture is explicitly
+rebound and evaluated under the new registry.

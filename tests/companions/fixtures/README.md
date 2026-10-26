@@ -20,3 +20,11 @@ python tools/check_companions.py --require ohf-applicability-coverage/1 check te
 source tree and the distinct retained files for each proposed layout. Public-card
 content was not read for that inventory. Validation sources have their own
 authenticated namespace. Unrelated envelopes are not summed.
+
+The execution fixture reuses the same invented `card.json` bytes, with its own
+`execution-declarations.json`, `execution-envelope.json` and
+`execution-report.json`. `execution-cases.json` contains four additional invented
+observation snapshots; the test factory makes explicit new card associations.
+`execution-schema-controls.json` retains public historical budget schema
+fragments and their full-schema SHA256 identities. It contains no historical
+card or execution payload.

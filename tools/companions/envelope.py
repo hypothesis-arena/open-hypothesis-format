@@ -7,6 +7,8 @@ from .errors import exact, require, text
 
 FORMAT = 'ohf-companion-envelope/1'
 PROFILE = 'ohf-applicability-coverage/1'
+EXECUTION_PROFILE = 'ohf-execution-provenance/1'
+PROFILES = (PROFILE, EXECUTION_PROFILE)
 SHA = re.compile(r'sha256:[0-9a-f]{64}\Z')
 
 
@@ -75,9 +77,9 @@ def validate(envelope_bytes, artifact_bytes, context):
         exact(component, 'id profile policy_id policy_sha256 binding_ids provenance payload')
         require(text(component['id']) and component['id'] not in components, 'COMPANION_COMPONENT')
         components.add(component['id'])
-        require(component['profile'] == PROFILE, 'COMPANION_PROFILE_UNSUPPORTED', str(component['profile']))
-        require(component['policy_id'] == context.policy(PROFILE)['id']
-                and component['policy_sha256'] == context.policy_digest(PROFILE), 'COMPANION_POLICY')
+        require(type(component['profile']) is str and component['profile'] in PROFILES, 'COMPANION_PROFILE_UNSUPPORTED', str(component['profile']))
+        require(component['policy_id'] == context.policy(component['profile'])['id']
+                and component['policy_sha256'] == context.policy_digest(component['profile']), 'COMPANION_POLICY')
         ids = component['binding_ids']
         require(type(ids) is list and all(type(x) is str and x in bindings for x in ids)
                 and len(ids) == len(set(ids)), 'COMPANION_BINDING')

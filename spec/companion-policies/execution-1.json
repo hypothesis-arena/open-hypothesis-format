@@ -1,0 +1,35 @@
+{
+  "id": "ohf-execution-provenance-policy/1",
+  "profile": "ohf-execution-provenance/1",
+  "units": [
+    "logical_task",
+    "native_process",
+    "provider_generation",
+    "application_http",
+    "wire_attempt",
+    "input_token",
+    "output_token"
+  ],
+  "attempt_units": [
+    "native_process",
+    "provider_generation",
+    "application_http",
+    "wire_attempt"
+  ],
+  "count_maximum": 9007199254740991,
+  "count_rule": "exact nonnegative integer; exactly integral decimal accepted; bool and string refused",
+  "availability": [
+    "known",
+    "partial",
+    "unknown"
+  ],
+  "bases": [
+    "measured",
+    "declared",
+    "derived",
+    "unavailable"
+  ],
+  "derivation": "one earlier same-unit phase count to a partial whole-run lower bound only",
+  "audit": "measured known whole-run totals for all seven units, finalized run, complete asserted four-unit attempt inventory",
+  "continuation": "append-only raw observations/provenance/history; same-scope refinement unsupported"
+}
