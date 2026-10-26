@@ -36,11 +36,11 @@
   },
   "extractor": {
     "repository": "ol/ohf-extractor",
-    "commit": "57ebe68afcbc35fb7b613ffd9a64fa7a516af066",
-    "tree": "9a08bff799cd21440189fe4c95e8282f039c57f3",
+    "commit": "3395add62bc64178f9b5154bbc17d7526eb70671",
+    "tree": "324aaf51eb0f8e7918e39e3f6c12068834103a6f",
     "rules_sha256": "sha256:64e581c5dce3ea4fdacdd3dcd0aceafa2e027412ff9fde1f30e1f0d94911a7b2",
     "files": {
-      "scripts/tests/native_profile_ci_driver.py": "sha256:a92379a18a6c43a1d31e467b10637e0023342cad5afb8b1dd8afa79cfc24bc42",
+      "scripts/tests/native_profile_ci_driver.py": "sha256:65f47c42c978481b43ba45c1a456df671f2616b638ac27fa6247a440915b73d8",
       "scripts/tests/native_profile_ci.py": "sha256:6bb621e594cc3e6198b083eca41ff3a6b9003210c1e56c7bd50bdf70f2ceedb9",
       "requirements.txt": "sha256:5268c52ef28111ddb2a65f76ae2299655f40b2f753445e94efff01519da50a97",
       "references/native-profile-dependencies.json": "sha256:a4ca3178b58b737ddfc45b4cbcd1ea418ef07aabd79779db73820001024d172a"
