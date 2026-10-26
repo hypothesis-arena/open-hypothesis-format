@@ -83,20 +83,77 @@ def test_duplicate_manifest_refuses():
         pair.load(b'{"epoch":2,"epoch":2}')
 
 
+def write_json(path, value):
+    path.write_text(json.dumps(value, sort_keys=True) + "\n")
+
+
 @pytest.fixture
 def receipts(tmp_path):
-    association = {"pair": {"extractor_commit": "e" * 40}, "rules_sha256": "sha256:" + "a" * 64}
-    (tmp_path / "association.json").write_text(json.dumps(association))
+    # Complete invented report/IO serialization, not a scientific card or run.
+    manifest = json.loads((ROOT / pair.MANIFEST).read_text())
+    association = {"pair": {"extractor_commit": manifest["extractor"]["commit"],
+                             "extractor_tree": manifest["extractor"]["tree"],
+                             "standard_commit": "a" * 40, "standard_tree": "b" * 40},
+                   "rules_sha256": manifest["extractor"]["rules_sha256"],
+                   "selector": manifest["selector"], "normative_base": manifest["standard"]["normative_commit"],
+                   "normative_files": manifest["standard"]["files"],
+                   "validation_entrypoint": manifest["validation_entrypoint"]}
+    write_json(tmp_path / "association.json", association)
+    selected_pair = {**association["pair"], "rules_sha256": association["rules_sha256"]}
+    selector = association["selector"]
+    scenario_summary = {"status": "PASS_SYNTHETIC_NATIVE_PROFILE", "pair": selected_pair,
+                        "validation_entrypoint": manifest["validation_entrypoint"],
+                        "selector": selector, "schema_valid": True, "native_binding_valid": True,
+                        "bare_reader_status": "UNSUPPORTED_NATIVE_VALUES", "bare_error_count": 4,
+                        "scientific_acceptance": False}
     for name in pair.BATCHES:
         folder = tmp_path / name
         folder.mkdir()
-        result = {"pair": {**association["pair"], "rules_sha256": association["rules_sha256"]},
-                  "exit_code": 0, "source_pins_exact": True, "guard_violations": [],
-                  "seconds": 1, "scenario": None}
-        (folder / "RESULT.json").write_text(json.dumps(result))
+        result = {"pair": selected_pair, "exit_code": 0, "source_pins_exact": True,
+                  "guard_violations": [], "seconds": 1,
+                  "scenario": scenario_summary if name == "scenario" else None}
+        write_json(folder / "RESULT.json", result)
     folder = tmp_path / "scenario/scenario"
     folder.mkdir()
-    (folder / "CI-RESULT.json").write_text(json.dumps({"status": "PASS_SYNTHETIC_NATIVE_PROFILE"}))
+    (folder / "card.json").write_bytes(b'{"invented_report_control":true}')
+    (folder / "source.xml").write_bytes(b'<article><p>Invented report control.</p></article>')
+    write_json(folder / "selector.json", selector)
+    (folder / "check.json").write_bytes(b'invented frozen input')
+    (folder / "check.json.request").write_bytes(b'invented request')
+    (folder / "check-result.json").write_bytes(b'invented fake result')
+    input_binding = {"input_sha256": pair.sha((folder / "check.json").read_bytes()),
+                     "request_sha256": pair.sha((folder / "check.json.request").read_bytes()),
+                     "configuration": {"ci_pair": selected_pair, "renderer_profile": selector}}
+    write_json(folder / "check.json.binding.json", input_binding)
+    dispatch = {"input_binding_sha256": pair.sha((folder / "check.json.binding.json").read_bytes()),
+                "request_sha256": input_binding["request_sha256"]}
+    write_json(folder / "check.json.dispatch.json", dispatch)
+    result_binding = {**dispatch, "dispatch_sha256": pair.sha((folder / "check.json.dispatch.json").read_bytes()),
+                      "result_sha256": pair.sha((folder / "check-result.json").read_bytes())}
+    write_json(folder / "check-result.json.binding.json", result_binding)
+    contract = {"standard_commit": association["normative_base"], "converter_rules_sha256": association["rules_sha256"],
+                "definition_sha256": selector["definition_sha256"],
+                "schema_sha256": association["normative_files"]["schema/hypothesis-1.schema.json"]}
+    ledger = {"checker_io_proofs": {pair.sha((folder / "check-result.json.binding.json").read_bytes()):
+                                   {"input": input_binding, "dispatch": dispatch, "result": result_binding}},
+              "profile_contract": contract, "renderer_profile": selector}
+    write_json(folder / "ledger.json", ledger)
+    validation = {"entrypoint": "native_profile.validate_bundle/1", "status": "PASS", "schema_valid": True,
+                  "native_binding_valid": True, "scientific_truth_evaluated": False, "checker_evidence": "synthetic_fake_only",
+                  "errors": [], "warnings": [], "review_required": [], "completeness": {}, "profile": selector,
+                  "item_count": 1, "card_conditions": [], "profile_contract": contract}
+    receipt = {"format": "ohf-native-profile-ci-result/1", "status": "PASS_SYNTHETIC_NATIVE_PROFILE",
+               "pair": selected_pair, "pair_identity_source": "asserted by trusted CI after checkout verification",
+               "normative_base": association["normative_base"], "validation": validation,
+               "bare_reader_status": "UNSUPPORTED_NATIVE_VALUES",
+               "bare_errors": ["/added/layers/evidence/lines/0/" + field + "|src: invented mismatch"
+                               for field in ("direction", "indirectness", "sample_size", "endpoint_kind")],
+               "item_count": 1, "scientific_acceptance": False,
+               "accounting_scope": "invented source and injected fake checker only; no model or HTTP",
+               "model_calls": 0, "http_requests": 0,
+               "files": {name: pair.sha((folder / name).read_bytes())
+                         for name in ("card.json", "ledger.json", "selector.json", "source.xml")}}
+    write_json(folder / "CI-RESULT.json", receipt)
     return tmp_path
 
 
@@ -137,3 +194,91 @@ def test_selector_aliases_refuse_before_checkout(tmp_path, replacement):
     p.write_text(json.dumps(manifest))
     with pytest.raises(pair.PairError, match="selector"):
         pair.verify(tmp_path, tmp_path, "a" * 40)
+
+
+@pytest.mark.parametrize("change", ["foreign_E", "foreign_S", "false_schema", "false_native",
+                                    "mutated_card", "mutated_source", "missing_ledger", "minimal_status"])
+def test_original_eight_bad_scenario_admissions_refuse(receipts, change):
+    folder = receipts / "scenario/scenario"
+    p = folder / "CI-RESULT.json"
+    value = json.loads(p.read_text())
+    if change.startswith("foreign_"):
+        value["pair"]["extractor_commit" if change == "foreign_E" else "standard_commit"] = "f" * 40
+    elif change.startswith("false_"):
+        value["validation"]["schema_valid" if change == "false_schema" else "native_binding_valid"] = False
+    elif change in ("mutated_card", "mutated_source"):
+        (folder / ("card.json" if change == "mutated_card" else "source.xml")).write_bytes(b'invented mutation')
+    elif change == "missing_ledger":
+        (folder / "ledger.json").unlink()
+    else:
+        value = {"status": "PASS_SYNTHETIC_NATIVE_PROFILE"}
+    write_json(p, value)
+    with pytest.raises(pair.PairError):
+        pair.summarize(receipts)
+
+
+@pytest.mark.parametrize("change", ["wrong_selector", "selector_float", "selector_file", "schema_integer",
+                                    "native_integer", "batch_summary", "validation_status", "errors",
+                                    "wrong_rules", "wrong_epoch_base", "missing_validation_field",
+                                    "extra_file", "extra_directory", "missing_proof", "symlink", "directory_symlink",
+                                    "traversal_key", "absolute_key", "wrong_digest", "extra_digest", "missing_digest",
+                                    "mutated_input", "mutated_request", "mutated_result", "mutated_input_binding",
+                                    "mutated_result_binding", "mutated_dispatch"])
+def test_receipt_selection_flags_closed_inventory_and_proof_files_refuse(receipts, change, tmp_path):
+    folder = receipts / "scenario/scenario"
+    p = folder / "CI-RESULT.json"
+    value = json.loads(p.read_text())
+    if change == "wrong_selector":
+        value["validation"]["profile"]["id"] = "unknown"
+    elif change == "selector_float":
+        value["validation"]["profile"]["epoch"] = 2.0
+    elif change == "selector_file":
+        write_json(folder / "selector.json", {"id": "unknown"})
+        value["files"]["selector.json"] = pair.sha((folder / "selector.json").read_bytes())
+    elif change in ("schema_integer", "native_integer"):
+        value["validation"]["schema_valid" if change == "schema_integer" else "native_binding_valid"] = 1
+    elif change == "batch_summary":
+        bp = receipts / "scenario/RESULT.json"
+        batch = json.loads(bp.read_text())
+        batch["scenario"]["pair"]["standard_commit"] = "f" * 40
+        write_json(bp, batch)
+    elif change == "validation_status":
+        value["validation"]["status"] = "REFUSED"
+    elif change == "errors":
+        value["validation"]["errors"] = ["invented failure"]
+    elif change == "wrong_rules":
+        value["pair"]["rules_sha256"] = "sha256:" + "f" * 64
+    elif change == "wrong_epoch_base":
+        value["normative_base"] = "f" * 40
+    elif change == "missing_validation_field":
+        del value["validation"]["completeness"]
+    elif change == "extra_file":
+        (folder / "extra.json").write_bytes(b'{}')
+    elif change == "extra_directory":
+        (folder / "extra").mkdir()
+    elif change == "missing_proof":
+        (folder / "check.json.request").unlink()
+    elif change == "symlink":
+        (receipts / "outside").write_bytes((folder / "source.xml").read_bytes())
+        (folder / "source.xml").unlink()
+        (folder / "source.xml").symlink_to(receipts / "outside")
+    elif change == "directory_symlink":
+        folder.rename(receipts / "saved")
+        folder.symlink_to(receipts / "saved", target_is_directory=True)
+    elif change in ("traversal_key", "absolute_key"):
+        value["files"]["../source.xml" if change == "traversal_key" else "/source.xml"] = value["files"].pop("source.xml")
+    elif change == "wrong_digest":
+        value["files"]["source.xml"] = "sha256:" + "0" * 64
+    elif change == "extra_digest":
+        value["files"]["check.json"] = pair.sha((folder / "check.json").read_bytes())
+    elif change == "missing_digest":
+        del value["files"]["source.xml"]
+    else:
+        names = {"mutated_input": "check.json", "mutated_request": "check.json.request",
+                 "mutated_result": "check-result.json", "mutated_input_binding": "check.json.binding.json",
+                 "mutated_result_binding": "check-result.json.binding.json", "mutated_dispatch": "check.json.dispatch.json"}
+        target = folder / names[change]
+        target.write_bytes(target.read_bytes() + b" ")
+    write_json(p, value)
+    with pytest.raises(pair.PairError):
+        pair.summarize(receipts)
