@@ -1,7 +1,7 @@
 """Explicit-input companion checking with separate checker-source identity."""
 from pathlib import Path
 
-from . import coverage, execution, quantities
+from . import coverage, execution, quantities, dependence
 from .codec import canonical, digest, loads, raw_digest
 from .envelope import PROFILE, PROFILES, validate
 from .errors import require
@@ -12,7 +12,7 @@ def implementation_source():
     from .retention import read_regular
     root = Path(__file__).resolve().parents[2]
     paths = ['tools/check_companions.py'] + ['tools/companions/' + name + '.py' for name in (
-        '__init__', 'api', 'bindings', 'codec', 'context', 'coverage', 'execution', 'quantities', 'envelope', 'errors', 'retention')]
+        '__init__', 'api', 'bindings', 'codec', 'context', 'coverage', 'execution', 'quantities', 'dependence', 'envelope', 'errors', 'retention')]
     files = {path: raw_digest(read_regular(root / path)) for path in paths}
     return {'sha256': digest(files), 'files': files}
 
@@ -23,7 +23,7 @@ def evaluate(envelope_bytes, artifact_bytes, context, *, required_profile, requi
     require(any(c['profile'] == required_profile for c in envelope['components']), 'REQUESTED_COMPANION_MISSING')
     missing = sorted(k for k, r in artifacts.items() if r['retention'] == 'reference_only')
     require(not require_retention or not missing, 'COMPANION_RETENTION_INCOMPLETE')
-    results = [({PROFILE: coverage, execution.PROFILE: execution, quantities.PROFILE: quantities}[c['profile']]).evaluate(c, documents, bindings, artifacts, artifact_bytes, context)
+    results = [({PROFILE: coverage, execution.PROFILE: execution, quantities.PROFILE: quantities, dependence.PROFILE: dependence}[c['profile']]).evaluate(c, documents, bindings, artifacts, artifact_bytes, context)
                for c in envelope['components']]
     report = {'format': 'ohf-companion-report/1', 'envelope_sha256': digest(envelope),
               'validation_context': context.identity, 'required_profile': required_profile,

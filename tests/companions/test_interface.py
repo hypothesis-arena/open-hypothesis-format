@@ -115,7 +115,7 @@ def test_nominal_concentration_adds_no_coverage_obligation_or_dose_credit():
 
 
 @pytest.mark.parametrize('profile', ['ohf-domain-intervention-selection/1', 'ohf-quantity-annotation/2',
-                                    'ohf-data-dependence/1', 'ohf-execution-provenance/2'])
+                                    'ohf-data-dependence/2', 'ohf-execution-provenance/2'])
 def test_other_companion_roles_are_unsupported_without_denominator_union(profile):
     env, artifacts, ctx = bundle()
     env['components'][0]['profile'] = profile

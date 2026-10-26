@@ -9,9 +9,10 @@ Validation checks structure and bindings; it does not assess scientific content.
 
 The envelope id is `ohf-companion-envelope/1`, the JSON encoding id is
 `ohf-companion-json/1`, and the limits id is `ohf-companion-limits/1`. The available
-components are `ohf-applicability-coverage/1`, `ohf-execution-provenance/1` and
-`ohf-quantity-annotation/1`, with policies `ohf-applicability-policy/1`,
-`ohf-execution-provenance-policy/1` and `ohf-quantity-policy/1` respectively.
+components are `ohf-applicability-coverage/1`, `ohf-execution-provenance/1`,
+`ohf-quantity-annotation/1` and `ohf-data-dependence/1`, with policies `ohf-applicability-policy/1`,
+`ohf-execution-provenance-policy/1`, `ohf-quantity-policy/1` and
+`ohf-data-dependence-policy/1` respectively.
 A caller explicitly requests a profile. A missing requested component gives `REQUESTED_COMPANION_MISSING`; an unknown profile or
 policy gives an unsupported-policy error. Input bytes remain available to their
 caller when evaluation refuses.
@@ -68,7 +69,7 @@ An address index can associate multiple components with a field, while each
 component retains its own denominator. For example, a normalization annotation
 at a prediction dose or horizon cannot supply a coverage disposition. Nominal
 concentration is distinct from dose. A dependence descriptor's scope endpoint is
-its own member, not a prediction endpoint. Dependence and domain/intervention selection are not
+its own member, not a prediction endpoint. Domain/intervention selection is not
 available through the present registry.
 
 Every component explicitly supplies `id`, `profile`, `policy_id`, `policy_sha256`,
@@ -406,3 +407,63 @@ Registering this profile changes the exact context-registry and checker-source
 identities. Existing coverage/execution policies and card/source bytes retain
 their meanings; supplied fictional reports are explicitly rebound and evaluated
 under the new registry.
+
+
+## Data-use dependence
+
+**Data-use dependence companion.** `ohf-data-dependence/1` binds each supplied data use to one actual added-zone evidence-line object in retained card bytes. Publication and data_unit are distinct entity roles; dataset, cohort and experiment are the data-unit kinds. Identity is (kind, namespace, identifier, version). Local labels, publication ids and data-use identities are not interchangeable. Unknown versions supply potential identity, never arbitrary matching or disjointness. Origin inventories are known, partial or unknown; a review or meta-analysis publication does not create another primary sample.
+
+Supplied relations are same_unit, repeated_use, derived_from, overlap and disjoint. Symmetric application requires equal explicit version/population/unit/subset/window/endpoint scope and compatible known unit versions. Same-unit aliases remain within the same role/kind; publication aliases do not alias data units. Lineage is directed, with cycles refusing the descriptor; overlap and disjointness are not transitive. A shared ancestor is potential dependence, not an exact overlap measurement.
+
+The ten statuses are shared_declared_unit, alias_shared, potential_same_unit_version_unknown, shared_ancestor_potential, declared_overlap_full, declared_overlap_partial, declared_overlap_unknown, declared_disjoint_scoped, conflicting and no_basis_unknown. Conflicts retain every assertion. Mixed or partial origins keep aggregate overlap unknown. Scoped disjointness requires complete cross-pair coverage; common origin with incomparable scope remains potential. Equal recognized legacy keys retain a dependence warning; different keys give no independence credit. No independent-evidence count, weight or effective sample size is produced.
+
+All set/dictionary-derived output has a content-based total order; raw assertion arrays retain their supplied order. Saved diagnostics verify and recover the same bytes across fresh processes. Changes of artifact serialization, line index, identity, version, scope, provenance, relations or policy invalidate reuse. Provenance states who declared an assertion, when and from which immutable source reference; declaration and source verification remain separate.
+
+Same-unit equivalence cycles are permitted; both the raw directed lineage and its known-scope alias-collapsed graph must be acyclic. Full versus partial overlap conflicts at the same scope; unknown extent is retained without contradicting a known extent. Mixed or unknown versions cannot clear dependency into disjointness. Derived output arrays use a total order on the canonical encodings of their complete semantic keys, with explicit tie keys; raw assertion arrays are not sorted.
+
+### DOI identity and data-use wire
+
+Namespace case variants of `doi`, including `DOI`, refuse. The exact namespace
+`doi` case-folds identifier text for identity while retaining the supplied raw
+spelling. Other namespaces retain exact identifiers. Namespace folding is not
+selected. This rule belongs to the companion's entity identities; the card's
+single-key independence check retains its existing rule.
+
+The selected policy is `ohf-data-dependence-policy/1` in
+[data-dependence-1.json](companion-policies/data-dependence-1.json). The component
+payload has `descriptor`, `use_bindings` and `pairs`. The descriptor supplies
+`contract`, local `version`, `policy_sha256`, `artifacts`, `entities`, `uses` and
+`assertions`. Its artifact ids/digests must match actual retained card artifacts
+in the common registry. Every use has exactly one common `record` binding to its
+actual `/added/layers/evidence/lines/{i}` object, logical path `evidence.lines[]`
+and instance equal to that pointer. Missing, extra, mismatched or duplicate use
+bindings refuse. A pair supplies a unique `id` and two resolved use ids, `left`
+and `right`.
+
+Every entity, use and assertion retains the declared provenance fields. Its
+`source_sha256` must reference a registered immutable artifact. Reference-only
+provenance remains explicitly incomplete retention, never verified source truth.
+The descriptor's local version, a publication version, a data-unit version and
+the card's declared format are separate identities. `scope.endpoint` is an opaque
+supplied scope label, not a resolving card path or an automatic endpoint match.
+The closed wire shape is in the [envelope schema](../schema/companion-envelope-1.schema.json).
+
+Select `--require ohf-data-dependence/1` in the common companion CLI or
+`tools.companions.api.evaluate`. Diagnostics and actual card-schema shape are
+separate component fields; no independent count, weight, score or acceptance is
+produced. Common `verify_report`, `source_bytes`, `pack` and `check-bundle` bind
+and recover exact retained bytes. The pure helpers in
+`tools.companions.dependence` receive explicit descriptors and byte maps; raw
+recovery requires the supplied map and re-verifies the diagnostic. Reports carry
+artifact references rather than a second embedded copy of source cards.
+
+The narrower semantic collection bounds remain 32 card artifacts, 128 uses,
+256 entities, 512 assertions and lineage depth 32. All common metadata, string,
+member, node and byte bounds apply as well: a collection at its individual upper
+bound can still exceed the common 20,000-node cap and must refuse without
+truncation. Retained-byte accounting uses distinct raw artifact digests. Registering
+this capability changes the context-registry/checker-source identities. Existing
+coverage, execution and quantity policies retain their meanings; supplied
+fictional reports are explicitly rebound under the new registry. Earlier
+prototype reports and digests remain historical and cannot be carried by changing
+only their headers.
