@@ -59,6 +59,11 @@
       "policy_id": "ohf-execution-provenance-policy/1",
       "path": "spec/companion-policies/execution-1.json",
       "sha256": "sha256:95f8fd7dc0ee84d4519e9a4c92928a087afd69d490f21bfc15b4672ceac5bfa3"
+    },
+    "ohf-quantity-annotation/1": {
+      "policy_id": "ohf-quantity-policy/1",
+      "path": "spec/companion-policies/quantity-1.json",
+      "sha256": "sha256:307cbdaac2baf55da4c0a3da6d8a14694ec4bb3319206ed6222fad391b87c2e8"
     }
   }
 }

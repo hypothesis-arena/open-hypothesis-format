@@ -28,3 +28,11 @@ observation snapshots; the test factory makes explicit new card associations.
 `execution-schema-controls.json` retains public historical budget schema
 fragments and their full-schema SHA256 identities. It contains no historical
 card or execution payload.
+
+The `quantity-*` files contain an invented schema-valid 1.4 intervention-effect
+card, an explicit declaration, a selected envelope and its recomputed report.
+Its dose and nominal concentration stay different quantity families, so their
+comparison emits no numeric relation. Raw bytes live once in retained artifacts;
+quantity diagnostics contain exact byte references. Old coverage and execution
+fixture reports are explicitly rebound to the expanded registry/checker source
+identity, preserving their input card, declarations and policy meanings.
