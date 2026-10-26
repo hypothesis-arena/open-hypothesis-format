@@ -24,7 +24,7 @@ def audit(event,args):
     if event=='open' and isinstance(args[0],(str,bytes,os.PathLike)):
         p=Path(os.fsdecode(args[0])).resolve();mode,flags=args[1:3]
         writing=type(mode) is str and any(c in mode for c in 'wax+') or type(flags) is int and bool(flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC))
-        if writing or not any(p.is_relative_to(root) for root in allowed) or p.is_relative_to(ROOT) and '__pycache__' in p.parts:
+        if writing or not any(p.is_relative_to(root) for root in allowed) or any(p.is_relative_to(root) for root in allowed[:2]) and '__pycache__' in p.parts:
             guards['file']+=1;raise RuntimeError('source-only bounded worker read')
 sys.addaudithook(audit)
 loaded={}

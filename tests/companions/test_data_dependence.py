@@ -589,3 +589,68 @@ def test_saved_conflict_fixture_roundtrips_common_registry_and_raw_assertions():
     assert diag['pair_status']=='conflicting' and len(diag['signals']['conflicts'])==2
     assert diag['assertions']==codec.loads(wire)['components'][0]['payload']['descriptor']['assertions']
     assert component['admitted_support_records']==component['admitted_acceptances']==0
+
+
+def worker_read_guard(tmp_path,variant='current'):
+    """Exercise the production allowlist and audit AST without executing worker I/O."""
+    import ast
+    import os
+    from types import SimpleNamespace
+    workspace=(tmp_path/'workspace').resolve()
+    source=Path(__file__).with_name('dependence_seed_worker.py').read_text()
+    predicate="any(p.is_relative_to(root) for root in allowed[:2]) and '__pycache__' in p.parts"
+    assert source.count(predicate)==1
+    if variant=='old':source=source.replace(predicate,"p.is_relative_to(ROOT) and '__pycache__' in p.parts")
+    elif variant=='dropped':source=source.replace(predicate,'False')
+    else:assert variant=='current'
+    nodes=[n for n in ast.parse(source).body
+           if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('allowed','guards') for t in n.targets)
+           or isinstance(n,ast.FunctionDef) and n.name=='audit']
+    namespace={'ROOT':workspace,'Path':Path,'os':os,
+               'sys':SimpleNamespace(prefix=str(workspace/'.venv'),base_prefix='/usr')}
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),'<worker guard AST>','exec'),namespace)
+    # The predicate derives its roots from these same production allowlist entries.
+    assert namespace['allowed'][:2]==[workspace/'tools',workspace/'tests/companions']
+    return namespace
+
+
+def guard_admits(namespace,path):
+    try:namespace['audit']('open',(str(path),'rb',0))
+    except RuntimeError as error:raise AssertionError('permitted runtime cache was refused') from error
+
+
+def guard_refuses(namespace,path):
+    try:namespace['audit']('open',(str(path),'rb',0))
+    except RuntimeError:return
+    raise AssertionError('required file refusal was lost')
+
+
+def test_checkout_local_runtime_cache_is_admitted_by_the_existing_allowlist(tmp_path):
+    ns=worker_read_guard(tmp_path)
+    runtime=ns['ROOT']/'.venv/lib/python3.12/site-packages/jsonschema/__pycache__/__init__.pyc'
+    guard_admits(ns,runtime)
+    assert not any(ns['guards'].values())
+
+
+@pytest.mark.parametrize('relative',['tools/__pycache__/codec.pyc','tests/companions/__pycache__/fixtures.pyc'])
+def test_owned_code_cache_remains_refused(tmp_path,relative):
+    ns=worker_read_guard(tmp_path);guard_refuses(ns,ns['ROOT']/relative)
+    assert ns['guards']['file']==1
+
+
+def test_path_outside_the_production_allowlist_remains_refused(tmp_path):
+    ns=worker_read_guard(tmp_path);guard_refuses(ns,tmp_path/'outside/unlisted.pyc')
+    assert ns['guards']['file']==1
+
+
+def test_old_predicate_is_killed_by_checkout_local_runtime_cache_control(tmp_path):
+    ns=worker_read_guard(tmp_path,'old')
+    with pytest.raises(AssertionError,match='runtime cache was refused'):
+        guard_admits(ns,ns['ROOT']/'.venv/lib/python3.12/site-packages/jsonschema/__pycache__/__init__.pyc')
+
+
+@pytest.mark.parametrize('relative',['tools/__pycache__/codec.pyc','tests/companions/__pycache__/fixtures.pyc'])
+def test_dropped_cache_check_is_killed_by_each_owned_root_control(tmp_path,relative):
+    ns=worker_read_guard(tmp_path,'dropped')
+    with pytest.raises(AssertionError,match='required file refusal'):
+        guard_refuses(ns,ns['ROOT']/relative)
