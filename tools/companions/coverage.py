@@ -176,6 +176,8 @@ def check_record(record, entry, document, artifacts):
         require(record['upstream_ref'] is None, 'INVALID_DISPOSITION')
     if state == 'not_applicable':
         require(entry['na_rule'] is not None and record['na_rule'] == entry['na_rule'], 'INVALID_DISPOSITION')
+        require(type(record['scope_ref']) is str and record['scope_ref'].startswith('/'),
+                'INVALID_DISPOSITION', detail='N/A needs a non-root scope pointer')
         scope = document.resolve(record['scope_ref'])
         require(filled(scope), 'INVALID_DISPOSITION')
         if entry['na_rule'] == 'source_verified_human_author':

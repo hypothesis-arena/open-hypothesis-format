@@ -214,10 +214,11 @@ def test_actual_distinct_byte_sum_and_dedup_not_unrelated_envelope_sum():
         check(env, artifacts, ctx)
 
 
-def test_reference_only_is_unverified_and_never_complete_retention():
+@pytest.mark.parametrize('declared_bytes', [10, 2 * codec.BYTE_CAP])
+def test_reference_only_is_unverified_and_never_complete_retention(declared_bytes):
     env, artifacts, ctx = bundle()
     env['artifacts'].append({'id': 'unavailable_history', 'role': 'history', 'sha256': 'sha256:' + '3' * 64,
-                             'bytes': 10, 'retention': 'reference_only', 'reason': 'Not retained',
+                             'bytes': declared_bytes, 'retention': 'reference_only', 'reason': 'Not retained',
                              'declared_version': None, 'release': None})
     result = check(env, artifacts, ctx)
     assert result['retention'] == {'status': 'INCOMPLETE', 'reference_only': ['unavailable_history']}

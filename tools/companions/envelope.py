@@ -29,11 +29,12 @@ def validate(envelope_bytes, artifact_bytes, context):
         exact(record, 'id role sha256 bytes retention reason declared_version release')
         ident = record['id']
         require(text(ident) and ident not in artifacts and sha(record['sha256']), 'COMPANION_ARTIFACT')
-        require(type(record['bytes']) is int and 0 <= record['bytes'] <= BYTE_CAP,
-                'COMPANION_LIMIT_EXCEEDED', ident, 'explicit artifact size required')
+        require(type(record['bytes']) is int and record['bytes'] >= 0,
+                'COMPANION_ARTIFACT', ident, 'explicit nonnegative artifact size required')
         require(record['role'] in ('card', 'declaration', 'history', 'source'), 'COMPANION_ARTIFACT')
         require(record['release'] is None or text(record['release']), 'COMPANION_ARTIFACT')
         if record['retention'] == 'retained':
+            require(record['bytes'] <= BYTE_CAP, 'COMPANION_LIMIT_EXCEEDED', ident)
             require(record['reason'] is None and ident in artifact_bytes, 'COMPANION_ARTIFACT_REQUIRED', ident)
             raw = artifact_bytes[ident]
             require(type(raw) is bytes and len(raw) == record['bytes'] and raw_digest(raw) == record['sha256'],

@@ -40,8 +40,10 @@ from those bytes; the patch release is the card's explicit
 `added.by.standard_release.version`, or null when absent. Non-card artifacts
 have null version and release. A reference-only declaration/history/source has
 an explicit hash, size and reason, with an incomplete-retention result. Artifact
-sizes are nonnegative integer tokens, bounded by 1 MiB; unknown sizes require a
-separate supplied declaration rather than a fabricated zero-byte artifact.
+sizes are nonnegative integer tokens. The 1 MiB retained-byte cap applies to
+retained objects; a reference-only file's declared length is outside that sum.
+Unknown sizes require a separate supplied declaration rather than a fabricated
+zero-byte artifact.
 
 Each binding contains `id`, `artifact`, `kind`, `pointer`, `token_sha256`,
 `logical_path`, `instance` and `slot`:
@@ -167,7 +169,7 @@ Searched_not_found requires bounded-search evidence and query ids; source_absenc
 requires a bounded inspected-source assertion. Converter_loss requires an
 upstream reference plus a conversion-audit assertion.
 
-Not_applicable requires an explicit selected rule and populated scope, with its
+Not_applicable requires an explicit selected rule and a populated non-root scope, with its
 exclusions and independent review requirements shown separately. The two admitted
 rules are a source assertion of human authorship with an author locator, and an
 explicit no-translation assertion with the original language. Missing values or

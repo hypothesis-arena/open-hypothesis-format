@@ -88,6 +88,17 @@ def test_translation_na_remains_scoped_and_asserted():
     assert result(env, artifacts, ctx)['coverage']['asserted_NA'] == []
 
 
+@pytest.mark.parametrize('pointer', ['', None, 'not-a-pointer', '/author/source/language/00'])
+def test_na_requires_nonroot_resolving_scope(pointer):
+    env, artifacts, ctx = bundle()
+    row = next(r for r in env['components'][0]['payload']['records'] if r['path'] == 'provenance.translation')
+    row.update(state='not_applicable', scope_ref=pointer,
+               na_rule='no_translation_with_original_language', assertion='no_translation_performed')
+    r = result(env, artifacts, ctx)
+    assert r['coverage']['asserted_NA'] == []
+    assert row['requirement_id'] in r['coverage']['uncovered']
+
+
 def test_nominal_concentration_adds_no_coverage_obligation_or_dose_credit():
     c = card('intervention_effect', 'ohf:intervention-pharmacology@1')
     before, _, ctx = bundle(c)
