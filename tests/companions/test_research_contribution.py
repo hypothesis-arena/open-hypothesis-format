@@ -182,3 +182,111 @@ def test_existing_cli_checks_the_explicitly_selected_component_only(tmp_path):
     assert report['components'][0]['records'][0]['novelty']=='unknown'
     with pytest.raises(ContractError,match='REQUESTED_COMPANION_MISSING'):
         evaluate(codec.canonical(env),artifacts,ctx,required_profile='ohf-applicability-coverage/1')
+
+
+def expect_research_code(code,env,artifacts,ctx):
+    """A fresh evaluation must refuse for this reason, never for report staleness."""
+    with pytest.raises(ContractError) as caught:
+        result(env,artifacts,ctx)
+    assert caught.value.code==code
+    assert caught.value.code!='STALE_DIAGNOSTIC'
+    return caught.value
+
+
+def test_published_result_without_known_has_specific_and_redundant_refusals(monkeypatch):
+    env,artifacts,ctx=fx.example('published-result')
+    env['components'][0]['payload']['records'][0]['known_results']=[]
+    expect_research_code('RESEARCH_PUBLISHED_RESULT',env,artifacts,ctx)
+    # The published-result check fires first. The not_new guard independently
+    # refuses this very same input if that first guard is removed.
+    original=research.require
+    monkeypatch.setattr(research,'require',lambda condition,code,*a,**kw:
+                        None if code=='RESEARCH_PUBLISHED_RESULT' else original(condition,code,*a,**kw))
+    expect_research_code('RESEARCH_KNOWN_RESULTS',env,artifacts,ctx)
+
+
+def test_replication_prior_binding_must_be_one_of_the_known_results():
+    env,artifacts,ctx=fx.example('justified-replication')
+    valid_but_not_prior=env['components'][0]['payload']['records'][0]['proposal_binding']
+    fx.declaration_change(env,artifacts,lambda d:d['replication_justification'].update(prior_result_binding=valid_but_not_prior))
+    expect_research_code('RESEARCH_REPLICATION_JUSTIFICATION',env,artifacts,ctx)
+
+
+@pytest.mark.parametrize('version',['1.0','1.1','1.3','1.5'])
+def test_non_null_unsupported_card_version_is_not_supported(version):
+    env,artifacts,ctx=fx.example('unknown-coverage')
+    fx.card_change(env,artifacts,lambda c:c.update(standard_version=version))
+    expect_research_code('RESEARCH_VERSION_UNSUPPORTED',env,artifacts,ctx)
+
+
+def test_extra_resolving_binding_is_not_silently_unused():
+    env,artifacts,ctx=fx.example('unknown-coverage')
+    pointer='/added/layers/core/statement/value'
+    binding=make_binding(codec.parse(artifacts['card']),'card','value',pointer,'core.statement',pointer)
+    env['bindings'].append(binding);env['components'][0]['binding_ids'].append(binding['id'])
+    error=expect_research_code('RESEARCH_BINDING',env,artifacts,ctx)
+    assert error.detail=='unused/extra binding'
+
+
+@pytest.mark.parametrize('outcome',['positive','negative'])
+def test_supplied_outcome_addition_requires_its_prediction_binding(outcome):
+    env,artifacts,ctx=fx.example('informative-outcomes')
+    # The other outcome still uses this actual prediction, so no unused-binding
+    # guard can substitute for the missing outcome-target check.
+    env['components'][0]['payload']['records'][0][outcome+'_prediction_binding']=None
+    expect_research_code('RESEARCH_OUTCOME_BINDING',env,artifacts,ctx)
+
+
+def test_fresh_contribution_output_never_promotes_supplied_source_truth():
+    env,artifacts,ctx=fx.example('unknown-coverage')
+    rows=result(env,artifacts,ctx)['components'][0]['records']
+    assert rows and all(row['source_truth']=='SUPPLIED_UNVERIFIED' for row in rows)
+
+
+@pytest.mark.parametrize('include_text',[False,True])
+def test_reference_cheapest_test_refuses_even_with_literal_looking_text(include_text):
+    env,artifacts,ctx=fx.example('unknown-coverage')
+    referenced={'kind':'reference','ref':{'kind':'card','pointer':'/added/layers/predictions/0'}}
+    if include_text:referenced['text']='An invented description does not make a reference literal.'
+    fx.card_change(env,artifacts,lambda c:c['added']['layers']['core']['testability']['value'].update(cheapest_test=referenced))
+    expect_research_code('RESEARCH_NEXT_TEST',env,artifacts,ctx)
+
+
+@pytest.mark.parametrize('member',['result_binding','reference_binding'])
+def test_known_result_cannot_silently_select_another_card(member):
+    from tools.companions.envelope import artifact
+    env,artifacts,ctx=fx.example('published-result')
+    other=codec.loads(artifacts['card']);other['id']='h_other_invented_source'
+    other['added']['layers']['evidence']['lines'][0]['result_estimate']['value']['reported']='A different invented published result.'
+    raw=codec.canonical(other);artifacts['other-card']=raw
+    env['artifacts'].append(artifact('other-card','card',raw,'1.4'))
+    row=env['components'][0]['payload']['records'][0]
+    previous=row['known_results'][0][member]
+    selected=next(b for b in env['bindings'] if b['id']==previous)
+    replacement=make_binding(codec.parse(raw),'other-card',selected['kind'],selected['pointer'],selected['logical_path'],selected['instance'])
+    env['bindings']=[replacement if b['id']==previous else b for b in env['bindings']]
+    env['components'][0]['binding_ids']=[replacement['id'] if b==previous else b for b in env['components'][0]['binding_ids']]
+    row['known_results'][0][member]=replacement['id']
+    expect_research_code('RESEARCH_CARD_BINDING',env,artifacts,ctx)
+
+
+def test_duplicate_known_result_pair_is_an_explicit_error():
+    env,artifacts,ctx=fx.example('published-result')
+    known=env['components'][0]['payload']['records'][0]['known_results']
+    known.append(copy.deepcopy(known[0]))
+    expect_research_code('RESEARCH_KNOWN_RESULTS',env,artifacts,ctx)
+
+
+def test_not_new_without_known_is_rejected_without_published_result_branch():
+    env,artifacts,ctx=fx.example('unknown-coverage')
+    fx.declaration_change(env,artifacts,lambda d:d.update(novelty_claim='not_new'))
+    expect_research_code('RESEARCH_KNOWN_RESULTS',env,artifacts,ctx)
+
+
+@pytest.mark.parametrize('ident,code',[('declaration','RESEARCH_METADATA_REQUIRED'),('search','RESEARCH_SEARCH_BINDING')])
+def test_reference_only_assertion_or_search_is_not_retained_metadata(ident,code):
+    env,artifacts,ctx=fx.example('informative-outcomes')
+    record=next(r for r in env['artifacts'] if r['id']==ident)
+    record.update(retention='reference_only',reason='Invented metadata is unavailable.')
+    del artifacts[ident]
+    expect_research_code(code,env,artifacts,ctx)
