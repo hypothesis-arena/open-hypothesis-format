@@ -10,9 +10,9 @@ Validation checks structure and bindings; it does not assess scientific content.
 The envelope id is `ohf-companion-envelope/1`, the JSON encoding id is
 `ohf-companion-json/1`, and the limits id is `ohf-companion-limits/1`. The available
 components are `ohf-applicability-coverage/1`, `ohf-execution-provenance/1`,
-`ohf-quantity-annotation/1` and `ohf-data-dependence/1`, with policies `ohf-applicability-policy/1`,
+`ohf-quantity-annotation/1`, `ohf-data-dependence/1` and `ohf-research-contribution/1`, with policies `ohf-applicability-policy/1`,
 `ohf-execution-provenance-policy/1`, `ohf-quantity-policy/1` and
-`ohf-data-dependence-policy/1` respectively.
+`ohf-data-dependence-policy/1` and `ohf-research-contribution-policy/1` respectively.
 A caller explicitly requests a profile. A missing requested component gives `REQUESTED_COMPANION_MISSING`; an unknown profile or
 policy gives an unsupported-policy error. Input bytes remain available to their
 caller when evaluation refuses.
@@ -228,6 +228,92 @@ The interval is ordered strict RFC3339 start/end timestamps. These records are
 supplied-unverified. They make no assertion about study authors' assessment and
 do not supply, change or exempt the card's risk_of_bias field from passage support.
 Exhausted search and justified N/A refuse as non-assessment assertion states.
+
+## Research contribution
+
+`ohf-research-contribution/1` is an optional, explicitly selected documentary
+component, with policy `ohf-research-contribution-policy/1`. It associates an
+original proposal or an addition with prior published results, an unresolved
+question, a next test, a replication rationale and the knowledge each outcome
+would add. It adds no card fields or ranking criterion. The first profile supports
+cards declaring `1.4`, at most 32 contribution records and 32 known-result pairs
+per record, under the common byte, node, depth, binding and retention limits.
+
+The payload is `{records:[...]}`. Each closed record has `id`, `origin`,
+`proposal_binding`, `known_results`, `question_binding`, `next_test_binding`,
+`novelty_binding`, `positive_prediction_binding`, `negative_prediction_binding`
+and `assertion_ref`. All binding members name existing common `record` bindings,
+with a resolving pointer, exact token digest, logical member and `instance` equal
+to that pointer. Indexed members must belong to real arrays, not numeric-keyed
+objects. Bindings within a record select the same immutable card. An unused or
+extra component binding refuses.
+
+| Contribution item | Existing OHF member reused |
+| --- | --- |
+| Proposal | `core.statement` |
+| Published result and reference | `evidence.lines[].result_estimate` and `evidence.references[].identifier` |
+| Unresolved question | `core.uncertainties[]`, selecting its `question` |
+| Next test | `core.testability`, selecting its literal `cheapest_test` |
+| Shared/new content and search association | `core.novelty_assessment` |
+| Positive and negative outcome targets | `predictions[]` |
+
+A proposal, question, test, novelty assessment and outcome prediction for
+`origin:author_proposal` resolve in `/author/layers`. For `ai_addition` and
+`other_addition`, they resolve in `/added/layers`. Known-result context may select
+either zone but is labelled by its actual binding. The referenced retained
+assertion also supplies the same origin and a named actor. A relabelled AI binding
+cannot become author content. These checks preserve declared attribution; they
+do not authenticate who wrote a supplied source.
+
+`assertion_ref` resolves retained JSON declaration/source metadata, with exactly
+`origin`, `actor`, `contribution_type`, `novelty_claim`,
+`replication_justification` and `outcome_additions`. It stores only the new
+contribution annotations; proposal, prior result, question and test text remain
+in their existing card members. `contribution_type` is `published_result`,
+`new_test` or `replication`. `known_results` is a list of distinct
+`{result_binding,reference_binding}` pairs; the association is a supplied
+citation declaration, not a check that the reference establishes the result.
+
+A published result requires at least one such pair, `novelty_claim:not_new` and a
+bound `known_result` assessment. Its `prior_claim_refs` must name the selected
+result or reference members and it must not contain `new_content`. It is never
+reported as a new discovery. A new test or replication also requires a question
+and next-test binding. This profile supports literal cheapest tests; a referenced
+cheapest test is explicitly unsupported, rather than silently dereferenced.
+
+A replication requires `replication_justification` with nonblank `reason`,
+`changed_conditions` and `prior_result_binding`, selecting one of the known
+results. It records, for example, why a blinded repeat at another site would add
+information. The other contribution types have null justification. A positive
+or negative outcome has an explicit prediction binding and nonblank corresponding
+`outcome_additions.positive` or `.negative` text. An unrecorded outcome has both
+members null and is reported `not_supplied`; it is not zero information. Neither
+outcome is an observed experimental result.
+
+`novelty_claim` is a supplied interpretation (`unknown`, `not_new`, `novel`) of
+the selected existing assessment, not a second copy of its shared/new content.
+A `novel` assertion requires `new_test`, a bound `bounded_search` assessment with
+`new_content`, and its existing `search_scope_ref` must resolve exactly one
+retained JSON artifact. That record has `scope`, `as_of`, `queries`, `coverage`
+and `limitation`; its date must match the assessment, and its coverage must be
+`complete_within_scope` with at least one query. Coverage may instead be `partial`
+or `unknown`, but neither can support the `novel` assertion. A bounded supplied
+search is not exhaustive knowledge of all literature. The result is therefore
+`asserted_novel_within_scope`, never verified novelty. A missing search or
+assessment remains `unknown` when no novelty claim is made; requesting `novel`
+without the required retained record refuses. A prediction's temporal
+`epistemic_status:novel` supplies no novelty credit here.
+
+Results retain separate contribution records, actual zones and bindings,
+explicit unknowns, source-truth status `SUPPLIED_UNVERIFIED` and the unchanged
+card-shape result. They admit no support or whole-card acceptance. The canonical
+default checker, native renderer, card Gap meanings and completeness ladder are
+unchanged. The common report binds this profile's source and policy identity;
+previous saved reports must be explicitly re-associated, not carried by changing
+only a header. The four `research-*.json` fixtures under
+`tests/companions/fixtures` contain entirely invented card/declaration bytes for
+a published result, a justified replication, missing coverage and two informative
+outcomes.
 
 ## Reports, retention and export
 

@@ -81,8 +81,95 @@
         }
       ],
       "envelope_bytes": 11185,
-      "report_bytes": 5076,
+      "report_bytes": 6013,
       "distinct_retained_bytes": 5583
+    },
+    {
+      "id": "invented-research-published-result",
+      "fixture": "tests/companions/fixtures/research-published-result.json",
+      "envelope_bytes": 5849,
+      "retained": [
+        {
+          "id": "card",
+          "bytes": 4197,
+          "sha256": "sha256:01a9a3af31dd0bd1b90f68d1f0920b36ce250be392655e1daab1a05f756d3a2b"
+        },
+        {
+          "id": "declaration",
+          "bytes": 357,
+          "sha256": "sha256:96da78adb62e651c326a10d7fbff6b0f26979d92c92878c99d1bd621409120f7"
+        },
+        {
+          "id": "search",
+          "bytes": 227,
+          "sha256": "sha256:417c38a2791f8bcc4630e1fceb9400159e3ce5158e65e22f264f66e15cf28df5"
+        }
+      ],
+      "distinct_retained_bytes": 4781
+    },
+    {
+      "id": "invented-research-justified-replication",
+      "fixture": "tests/companions/fixtures/research-justified-replication.json",
+      "envelope_bytes": 5849,
+      "retained": [
+        {
+          "id": "card",
+          "bytes": 4181,
+          "sha256": "sha256:c9d1cdf0fb3310be54982d3ffde1c953534ee6419d64882ef36bf335f074f3ef"
+        },
+        {
+          "id": "declaration",
+          "bytes": 589,
+          "sha256": "sha256:f4c80e5962f4ffde2ccfe287d78fe80428e4df8ee89387e6ce5d28fa0daec053"
+        },
+        {
+          "id": "search",
+          "bytes": 227,
+          "sha256": "sha256:417c38a2791f8bcc4630e1fceb9400159e3ce5158e65e22f264f66e15cf28df5"
+        }
+      ],
+      "distinct_retained_bytes": 4997
+    },
+    {
+      "id": "invented-research-unknown-coverage",
+      "fixture": "tests/companions/fixtures/research-unknown-coverage.json",
+      "envelope_bytes": 4081,
+      "retained": [
+        {
+          "id": "card",
+          "bytes": 3874,
+          "sha256": "sha256:93bd461551d22136e36c2e78d10b126fd2ab341e02eb0e310e17dcbd3390dedb"
+        },
+        {
+          "id": "declaration",
+          "bytes": 349,
+          "sha256": "sha256:a85706517ee7d94b3ed0653847bdce2adccd363e6049a636942642a30ce66f6d"
+        }
+      ],
+      "distinct_retained_bytes": 4223
+    },
+    {
+      "id": "invented-research-informative-outcomes",
+      "fixture": "tests/companions/fixtures/research-informative-outcomes.json",
+      "envelope_bytes": 4775,
+      "retained": [
+        {
+          "id": "card",
+          "bytes": 4181,
+          "sha256": "sha256:c9d1cdf0fb3310be54982d3ffde1c953534ee6419d64882ef36bf335f074f3ef"
+        },
+        {
+          "id": "declaration",
+          "bytes": 347,
+          "sha256": "sha256:0e0e56201abeb41ba85c3ee3057cd213898d9e60d005211f5d15fa9363713473"
+        },
+        {
+          "id": "search",
+          "bytes": 227,
+          "sha256": "sha256:417c38a2791f8bcc4630e1fceb9400159e3ce5158e65e22f264f66e15cf28df5"
+        }
+      ],
+      "distinct_retained_bytes": 4755
     }
   ],
   "validation_sources": "Separately authenticated context, excluded from artifact sums.",

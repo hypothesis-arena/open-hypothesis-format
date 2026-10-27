@@ -10,7 +10,8 @@ PROFILE = 'ohf-applicability-coverage/1'
 EXECUTION_PROFILE = 'ohf-execution-provenance/1'
 QUANTITY_PROFILE = 'ohf-quantity-annotation/1'
 DEPENDENCE_PROFILE = 'ohf-data-dependence/1'
-PROFILES = (PROFILE, EXECUTION_PROFILE, QUANTITY_PROFILE, DEPENDENCE_PROFILE)
+RESEARCH_PROFILE = 'ohf-research-contribution/1'
+PROFILES = (PROFILE, EXECUTION_PROFILE, QUANTITY_PROFILE, DEPENDENCE_PROFILE, RESEARCH_PROFILE)
 SHA = re.compile(r'sha256:[0-9a-f]{64}\Z')
 
 

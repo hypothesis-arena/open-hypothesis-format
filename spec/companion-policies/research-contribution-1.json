@@ -1,0 +1,41 @@
+{
+  "id": "ohf-research-contribution-policy/1",
+  "profile": "ohf-research-contribution/1",
+  "supported_card_versions": [
+    "1.4"
+  ],
+  "max_records": 32,
+  "max_known_results": 32,
+  "origins": [
+    "author_proposal",
+    "ai_addition",
+    "other_addition"
+  ],
+  "contribution_types": [
+    "published_result",
+    "new_test",
+    "replication"
+  ],
+  "novelty_claims": [
+    "unknown",
+    "not_new",
+    "novel"
+  ],
+  "binding_map": {
+    "proposal": "core.statement",
+    "question": "core.uncertainties[]",
+    "next_test": "core.testability",
+    "novelty": "core.novelty_assessment",
+    "outcomes": "predictions[]",
+    "known_result": "evidence.lines[].result_estimate",
+    "reference": "evidence.references[].identifier"
+  },
+  "new_metadata": [
+    "contribution_type",
+    "replication_justification",
+    "outcome_additions"
+  ],
+  "novel_rule": "Novel is a supplied bounded assertion only: existing bounded_search assessment, matching retained JSON search artifact, scope/date/queries and complete_within_scope coverage; never verified discovery. Missing coverage remains unknown.",
+  "separation": "Author proposal bindings resolve author/layers; AI or other additions resolve added/layers. Attribution declarations remain supplied-unverified.",
+  "unsupported": "No taxonomy, score, ranking, scientific acceptance or universal novelty proof; literal cheapest_test only in this profile."
+}
