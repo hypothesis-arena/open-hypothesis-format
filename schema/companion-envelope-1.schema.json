@@ -1201,6 +1201,9 @@
         },
         {
           "$ref": "#/$defs/dependence_component"
+        },
+        {
+          "$ref": "#/$defs/research_component"
         }
       ]
     },
@@ -2165,6 +2168,195 @@
         },
         "payload": {
           "$ref": "#/$defs/dependence_payload"
+        }
+      },
+      "required": [
+        "id",
+        "profile",
+        "policy_id",
+        "policy_sha256",
+        "binding_ids",
+        "provenance",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "research_known_result": {
+      "type": "object",
+      "properties": {
+        "result_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "reference_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "result_binding",
+        "reference_binding"
+      ],
+      "additionalProperties": false
+    },
+    "research_record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "origin": {
+          "enum": [
+            "author_proposal",
+            "ai_addition",
+            "other_addition"
+          ]
+        },
+        "proposal_binding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "known_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/research_known_result"
+          },
+          "maxItems": 32
+        },
+        "question_binding": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_test_binding": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "novelty_binding": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positive_prediction_binding": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "negative_prediction_binding": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assertion_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "proposal_binding",
+        "known_results",
+        "question_binding",
+        "next_test_binding",
+        "novelty_binding",
+        "positive_prediction_binding",
+        "negative_prediction_binding",
+        "assertion_ref"
+      ],
+      "additionalProperties": false
+    },
+    "research_payload": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/research_record"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "records"
+      ],
+      "additionalProperties": false
+    },
+    "research_component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "profile": {
+          "const": "ohf-research-contribution/1"
+        },
+        "policy_id": {
+          "const": "ohf-research-contribution-policy/1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "binding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65536
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "provenance": {
+          "$ref": "#/$defs/reference"
+        },
+        "payload": {
+          "$ref": "#/$defs/research_payload"
         }
       },
       "required": [

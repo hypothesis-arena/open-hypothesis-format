@@ -42,7 +42,7 @@ def source(name,path):
     setattr(sys.modules[m.__package__],name.rsplit('.',1)[1],m)
     exec(compile(raw,str(ROOT/path),'exec'),m.__dict__);loaded[path]=sha
     return m
-for name in ('errors','codec','bindings','envelope','coverage','execution','quantities','dependence','context','api','retention'):
+for name in ('errors','codec','bindings','envelope','coverage','execution','quantities','dependence','context','research','api','retention'):
     source('tools.companions.'+name,'tools/companions/'+name+'.py')
 source('tests.companions.fixtures','tests/companions/fixtures.py')
 source('tests.companions.dependence_fixtures','tests/companions/dependence_fixtures.py')

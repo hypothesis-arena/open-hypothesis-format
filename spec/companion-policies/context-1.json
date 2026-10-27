@@ -69,6 +69,11 @@
       "policy_id": "ohf-data-dependence-policy/1",
       "path": "spec/companion-policies/data-dependence-1.json",
       "sha256": "sha256:c9c3741ef9c9e79e7ae70b4fdad3390868f744bfd1da685667002898a403f01d"
+    },
+    "ohf-research-contribution/1": {
+      "policy_id": "ohf-research-contribution-policy/1",
+      "path": "spec/companion-policies/research-contribution-1.json",
+      "sha256": "sha256:fc96b4b81a1ebccb497d4c0afd0e646e077979cd0cb800d2fe18ec3c5868bb0f"
     }
   }
 }

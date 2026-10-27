@@ -43,3 +43,9 @@ provenance. Its snapshot is deliberately partial software metadata, with its car
 schema errors reported separately; it is not a scientific or whole-card example.
 Raw assertions retain their supplied order. The report exposes both conflicts
 and no independent-evidence count, weight, score or acceptance.
+
+The four `research-*.json` files are invented self-contained envelope/artifact
+examples: an already-published result, a justified replication, unknown search
+coverage, and informative positive/negative outcomes. They contain no real paper
+or source retrieval. Their selected card fields, origin and declaration bytes
+are bound through the common envelope; example assertions are not scientific findings.

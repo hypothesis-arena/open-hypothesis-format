@@ -10,7 +10,7 @@ from .codec import raw_digest
 from .errors import require
 
 # Filled from the reviewed, versioned registry bytes; no latest-policy discovery.
-REGISTRY_SHA256 = 'sha256:34ea42eaf7149306e3d2bf0efc49517d85d61ab8ed4cb9560d28cc13fc059b67'
+REGISTRY_SHA256 = 'sha256:b28ff22d29d07454108232f7d1f10a7caa6017ecce2e6a747c2ec18c9eb128df'
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = 'spec/companion-policies/context-1.json'
 
