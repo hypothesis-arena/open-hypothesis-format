@@ -64,7 +64,14 @@ def schema_paths(node, prefix='', *, definitions=None, stack=(), include_constra
     return result
 
 
-def check(root=ROOT):
+def check(root=ROOT, *, profile=None):
+    if profile is not None:
+        if __package__:
+            from .public_inputs import selected_view
+        else:
+            from public_inputs import selected_view
+        with selected_view(root, profile) as view:
+            return check(view)
     catalogue = json.loads((root / 'spec/field-catalogue.json').read_text())['fields']
     mapping = json.loads((root / 'spec/mapping.json').read_text())
     rows = mapping['mappings']
@@ -204,4 +211,8 @@ def check_reverse(root, schema, branch, rows, mapping, zones=None):
 
 
 if __name__ == '__main__':
-    print(f'Standard mapping: {check()} paths checked')
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile', help='Explicit pinned public input manifest')
+    args = parser.parse_args()
+    print(f'Standard mapping: {check(profile=args.profile)} paths checked')

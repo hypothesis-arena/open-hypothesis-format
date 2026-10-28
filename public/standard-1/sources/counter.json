@@ -1,0 +1,7 @@
+{
+  "name": "counter",
+  "standard_version": "1.4",
+  "statement": "In the invented counter fixture, selecting blue advances counter Q.",
+  "kind": "association",
+  "scope": "Invented blue panels only."
+}

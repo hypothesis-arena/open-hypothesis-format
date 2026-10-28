@@ -10,7 +10,7 @@ def label(card):
     return 'fictional card ' + card if card.startswith('fx_') else 'card ' + card
 
 
-def render(catalogue):
+def render(catalogue, *, public=False):
     fields = catalogue['fields']
     paths = [field['path'] for field in fields]
     if not paths or len(set(paths)) != len(paths):
@@ -23,6 +23,13 @@ def render(catalogue):
         'The class says how a missing value is treated. `searchable`: the value can be looked for in sources, and a gap records the search. `author_only`: only the author can state it; absence means "not declared", and no search is made. `system`: the value is assigned by the record itself; an empty value is a valid value.',
         'The check says how an added value is checked in an OHF 1.2 card. `passage`: against the paragraph its `src` names, by an entailment checker. `resolution`: against an external record, by a tool. `card`: against the card itself, by `tools/check_refs.py`; no record is written. An object gives the check of each member.',
     ]
+    if public:
+        blocks[1] = (
+            f'This reference lists all {len(fields)} logical catalogue paths. '
+            'Definitions, types, profiles, mappings and version rules are normative. '
+            'Illustrations describe invented software systems, not scientific evidence. '
+            'A JSON pointer binds each card illustration to the supplied synthetic card. '
+            'An absent concept is illustrated by an explicit gap; missing values are not invented.')
     layer = None
     for field in fields:
         if field['layer'] != layer:
@@ -53,7 +60,16 @@ def render(catalogue):
     return '\n\n'.join(blocks) + '\n'
 
 
-def check(root=ROOT):
+def check(root=ROOT, *, profile=None):
+    if profile is not None:
+        if __package__:
+            from .public_inputs import selected_view
+        else:
+            from public_inputs import selected_view
+        with selected_view(root, profile) as view:
+            catalogue = json.loads((view / 'spec/field-reference.json').read_text())
+            return ([] if (view / 'spec/fields.md').read_text() == render(catalogue, public=True)
+                    else ['Public field reference is stale'])
     catalogue = json.loads((root / 'spec/field-reference.json').read_text())
     output = root / 'spec/fields.md'
     if output.read_text() != render(catalogue):
@@ -64,9 +80,12 @@ def check(root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--profile', help='Explicit pinned public input manifest; check only')
     args = parser.parse_args()
+    if args.profile and not args.check:
+        parser.error('A sealed public profile is check-only; regenerate before sealing')
     if args.check:
-        errors = check()
+        errors = check(profile=args.profile)
         if errors:
             raise SystemExit('\n'.join(errors))
         print('Field reference: current')

@@ -1,0 +1,7 @@
+{
+  "name": "switch",
+  "standard_version": "1.1",
+  "statement": "In the invented switch fixture, pressing square changes the display to circle.",
+  "kind": "association",
+  "scope": "Invented blue panels only."
+}
