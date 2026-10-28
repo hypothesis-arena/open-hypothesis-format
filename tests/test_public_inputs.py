@@ -159,6 +159,8 @@ def test_unchecked_cards_do_not_gain_ledger_acceptance_and_foreign_ledger_refuse
         'checker': {'kind': 'model', 'name': 'invented-negative-record-not-executed',
                     'version': '1.0.0', 'prompt_sha256': digest(b'invented fake checker; never executed')},
         'checked_at': '2026-01-02T00:00:00Z', 'note': 'Injected format control only; no checker ran.'}]}
+    if card['standard_version'] == '1.1':
+        del card['added']['integrity']['entailment'][0]['checker']['kind']
     card['content_hash'] = content_hash(card)
     assert validation_errors(json.loads(profile().read('schema/hypothesis-1.schema.json')), card) == []
     ledger = {'format': check_ledger.FORMAT, 'canonicalisation': check_ledger.CANONICALISATION,
