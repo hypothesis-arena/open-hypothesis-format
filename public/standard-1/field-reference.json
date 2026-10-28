@@ -205,7 +205,11 @@
       "example": "Invented illustration for core.explanandum (Text); the logical type definition governs valid values.",
       "basis": "ohf",
       "field_class": "searchable",
-      "check": "passage"
+      "check": "passage",
+      "card_example": {
+        "card": "fx_public_counter",
+        "gap": "`core.explanandum`: the invented source supplies no explanandum."
+      }
     },
     {
       "layer": "1 Claim core",
@@ -216,11 +220,7 @@
       "example": "Invented illustration for core.scope (Text); the logical type definition governs valid values.",
       "basis": "biolink",
       "field_class": "searchable",
-      "check": "passage",
-      "card_example": {
-        "card": "fx_public_counter",
-        "gap": "`core.scope`: the invented source supplies no scope."
-      }
+      "check": "passage"
     },
     {
       "layer": "1 Claim core",

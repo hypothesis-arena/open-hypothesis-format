@@ -2,11 +2,11 @@
   "toy-switch": {
     "id": "h_public-toy-switch",
     "version": 1,
-    "content_hash": "sha256:5cb4da981e1f4a1697b20f82264e76fee8bdab1c87b7df8c382a6fefb61fc08f"
+    "content_hash": "sha256:747318bb2ade079730253de2e9875ec1b3550a0c725cebde98406dbfd17d84b8"
   },
   "toy-counter": {
     "id": "h_public-toy-counter",
     "version": 1,
-    "content_hash": "sha256:b66b5257c98b5f4ee4cc2cb8c8c2e165bbe61d71887919d530b354bd0f340ae8"
+    "content_hash": "sha256:51a1490f572ca3756ab8f3c083bc11dd45ee708479a85ee5470b23a20f438d43"
   }
 }

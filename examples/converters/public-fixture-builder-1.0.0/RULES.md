@@ -1,8 +1,9 @@
 # Public fixture builder 1.0.0
 
 The producer constructs two invented software cards from the retained local JSON
-sources. It copies the statement into the author zone, records the absence of a
-scope, and supplies no scientific additions or entailment records. The sources
+sources. It copies the statement into the author zone and records the absence of
+an explanandum. Added atoms, a prediction and an evidence line are invented
+binding controls; they have no entailment records or scientific acceptance. The sources
 are authored CC0 test data. They are not published articles.
 
 The card's converter hash is the hash of this complete directory as defined by

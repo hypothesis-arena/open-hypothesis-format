@@ -17,8 +17,8 @@
     },
     "examples/cards/toy-counter.json": {
       "path": "public/standard-1/cards/toy-counter.json",
-      "sha256": "sha256:6d972be9432af6bb6c8317eb9d3f5f5333638c777b5054a4010ec924d0e529e9",
-      "bytes": 3615,
+      "sha256": "sha256:faee2ec1bb2b2abc786d6dec1b6972633c07aa332416b22a29ef6c6f3315e8f4",
+      "bytes": 6902,
       "role": "synthetic",
       "origin": {
         "kind": "authored_public_input",
@@ -27,8 +27,8 @@
     },
     "examples/cards/toy-switch.json": {
       "path": "public/standard-1/cards/toy-switch.json",
-      "sha256": "sha256:10ce69f51809487f831f46f144f8743a3cd130a039074d6d80bc04b5a8ed113b",
-      "bytes": 3600,
+      "sha256": "sha256:54baf9cf27150a02c94b0c1661e08b7c2bf43caf0e759d5cadf2357347702f5c",
+      "bytes": 6995,
       "role": "synthetic",
       "origin": {
         "kind": "authored_public_input",
@@ -37,29 +37,29 @@
     },
     "examples/converters/public-fixture-builder-1.0.0/RULES.md": {
       "path": "examples/converters/public-fixture-builder-1.0.0/RULES.md",
-      "sha256": "sha256:2b740fa6ff421a6c6fa442dce5e7ed749883b394c5e42636a9144db432036ea0",
-      "bytes": 803,
+      "sha256": "sha256:252eca76b3c064d1ca1ce2424deeb6ea73433ec900cd7d8fb3ee795cf745401e",
+      "bytes": 889,
       "role": "validator",
       "origin": {
         "kind": "byte_identical",
         "source_path": "examples/converters/public-fixture-builder-1.0.0/RULES.md",
-        "source_sha256": "sha256:2b740fa6ff421a6c6fa442dce5e7ed749883b394c5e42636a9144db432036ea0"
+        "source_sha256": "sha256:252eca76b3c064d1ca1ce2424deeb6ea73433ec900cd7d8fb3ee795cf745401e"
       }
     },
     "examples/converters/public-fixture-builder-1.0.0/produce.py": {
       "path": "examples/converters/public-fixture-builder-1.0.0/produce.py",
-      "sha256": "sha256:625af5c36dc9fd5efa0cdb8e3bc6e85824be0933fe86dcf8581a4116057fb56e",
-      "bytes": 3836,
+      "sha256": "sha256:46bb4a8acb21332f6f28ba845f41b118a87844c9484945447ce0ce75e7227a56",
+      "bytes": 5914,
       "role": "validator",
       "origin": {
         "kind": "byte_identical",
         "source_path": "examples/converters/public-fixture-builder-1.0.0/produce.py",
-        "source_sha256": "sha256:625af5c36dc9fd5efa0cdb8e3bc6e85824be0933fe86dcf8581a4116057fb56e"
+        "source_sha256": "sha256:46bb4a8acb21332f6f28ba845f41b118a87844c9484945447ce0ce75e7227a56"
       }
     },
     "examples/index.json": {
       "path": "public/standard-1/examples-index.json",
-      "sha256": "sha256:46fafb3d5403812f3ab74f78986f3e7a78b2437939d7da878242064ead3be5f9",
+      "sha256": "sha256:2b1e1a60e06f18bb9a333623148ab7139bdbaeeabcd582860f70cba270f65453",
       "bytes": 341,
       "role": "derived",
       "origin": {
@@ -79,8 +79,8 @@
     },
     "examples/sources/toy-counter.json": {
       "path": "public/standard-1/sources/counter.json",
-      "sha256": "sha256:2fc6d7d5fc1e4fb8670ffd703ec773a283c6532a811d3f4aea5b4aa2924f1eb0",
-      "bytes": 164,
+      "sha256": "sha256:809941795dcf0d05a11e80fb5c96d7bb9004d032a4d77610c079922f9ae25e28",
+      "bytes": 205,
       "role": "synthetic",
       "origin": {
         "kind": "authored_public_input",
@@ -89,8 +89,8 @@
     },
     "examples/sources/toy-switch.json": {
       "path": "public/standard-1/sources/switch.json",
-      "sha256": "sha256:c44864fa083626da0a9b94359c84240b36a01404a6b548925e47baaef7e3890b",
-      "bytes": 174,
+      "sha256": "sha256:291acf626872bba1db6299cdf1f675442e46c8afdcc4c9929b8a2c1f77aa08b7",
+      "bytes": 215,
       "role": "synthetic",
       "origin": {
         "kind": "authored_public_input",
@@ -273,8 +273,8 @@
     },
     "spec/field-reference.json": {
       "path": "public/standard-1/field-reference.json",
-      "sha256": "sha256:a2bf572117a4daad3596b89da060fb9a2e713b79d0a90a7abd79904a08783ae0",
-      "bytes": 126342,
+      "sha256": "sha256:6fe5f600d8cc127ecfd29af287d8d92475a715a994b3147ca57eed2b9901a85f",
+      "bytes": 126354,
       "role": "normative",
       "origin": {
         "kind": "authored_public_input",
@@ -283,8 +283,8 @@
     },
     "spec/fields.md": {
       "path": "public/standard-1/fields.md",
-      "sha256": "sha256:4efa3d1b4d627d209a966b2b3949f9bc7424025f4801aa4364388fa346d0c991",
-      "bytes": 96311,
+      "sha256": "sha256:5f8f6fac144e750aae5cbf40cab6e329636137e18998db5ef8ad2bc50534779e",
+      "bytes": 96323,
       "role": "derived",
       "origin": {
         "kind": "authored_public_input",

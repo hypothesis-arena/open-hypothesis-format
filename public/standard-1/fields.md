@@ -167,6 +167,8 @@ Type: `Text`. Vocabulary: Author wording. Basis: `ohf`. Class: `searchable`. Che
 
 Example value: Invented illustration for core.explanandum (Text); the logical type definition governs valid values.
 
+Example gap from fictional card fx_public_counter: `core.explanandum`: the invented source supplies no explanandum.
+
 ### `core.scope`
 
 Systems and conditions to which the claim applies, including explicit exclusions.
@@ -174,8 +176,6 @@ Systems and conditions to which the claim applies, including explicit exclusions
 Type: `Text`. Vocabulary: Author wording and domain qualifiers. Basis: `biolink`. Class: `searchable`. Check: `passage`.
 
 Example value: Invented illustration for core.scope (Text); the logical type definition governs valid values.
-
-Example gap from fictional card fx_public_counter: `core.scope`: the invented source supplies no scope.
 
 ### `core.context[]`
 

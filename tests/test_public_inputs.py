@@ -99,7 +99,7 @@ def test_truthful_producer_schema_hash_source_gap_and_no_scientific_claim(name):
         inputs.read('examples/sources/toy-' + name + '.json'))
     assert card['added']['source_verification']['status'] == 'not_refetchable'
     assert card['added']['budget']['model_calls'] == card['added']['budget']['http_requests'] == 0
-    assert card['added']['layers']['core'] == {}
+    assert card['author']['layers']['core']['statement']['value'] == card['added']['layers']['core']['statement']['value']
     assert not card['added'].get('integrity')
     directory = ROOT / 'examples/converters/public-fixture-builder-1.0.0'
     producer = types.ModuleType('public_toy_producer')
@@ -117,6 +117,58 @@ def test_converter_pin_is_portable_and_has_no_generated_rule_members(tmp_path):
     for path in source.iterdir():
         (other / path.name).write_bytes(path.read_bytes())
     assert converter_hash(other) == converter_hash(source)
+
+
+@pytest.mark.parametrize('name', ['switch', 'counter'])
+def test_public_cards_keep_quote_locator_target_and_cross_version_refusals(name):
+    from tools import check_ledger
+    card = json.loads(profile().read('examples/cards/toy-' + name + '.json'))
+    source = json.loads(profile().read('examples/sources/toy-' + name + '.json'))
+    line = card['added']['layers']['evidence']['lines'][0]
+    assert line['quote'] == source['statement']
+    assert card['added']['sources'][line['src']]['locator'] == 'JSON:/statement'
+    assert refs(card)['errors'] == []
+    target = check_ledger.target_statement(card, line)
+    assert target
+    if name == 'counter':
+        assert target['format'] == 'ohf-target-projection/1'
+        changed = copy.deepcopy(card)
+        changed['added']['layers']['core']['scope']['value'] = 'Different invented scope'
+        assert check_ledger.value_sha256(check_ledger.target_statement(changed, line)) != check_ledger.value_sha256(target)
+    changed = copy.deepcopy(card)
+    ref = changed['added']['layers']['evidence']['lines'][0]['target_ref']
+    if type(ref) is dict:
+        ref['value'] = 'missing_toy_prediction'
+    else:
+        changed['added']['layers']['evidence']['lines'][0]['target_ref'] = 'missing_toy_prediction'
+    assert refs(changed)['errors']
+    changed = copy.deepcopy(card)
+    changed['added']['layers']['evidence']['lines'][0]['direction']['value'] = []
+    assert validation_errors(json.loads(profile().read('schema/hypothesis-1.schema.json')), changed)
+
+
+@pytest.mark.parametrize('name', ['switch', 'counter'])
+def test_unchecked_cards_do_not_gain_ledger_acceptance_and_foreign_ledger_refuses(name):
+    from tools import check_ledger
+    card = json.loads(profile().read('examples/cards/toy-' + name + '.json'))
+    assert check_ledger.check(card, None)
+    # The low-level ledger reader expects a card with records. Inject one
+    # explicitly fake negative record in memory, never into the produced card.
+    card['added']['integrity'] = {'entailment': [{
+        'pointer': '/added/layers/core/statement', 'basis': 'src', 'verdict': 'no',
+        'checker': {'kind': 'model', 'name': 'invented-negative-record-not-executed',
+                    'version': '1.0.0', 'prompt_sha256': digest(b'invented fake checker; never executed')},
+        'checked_at': '2026-01-02T00:00:00Z', 'note': 'Injected format control only; no checker ran.'}]}
+    card['content_hash'] = content_hash(card)
+    assert validation_errors(json.loads(profile().read('schema/hypothesis-1.schema.json')), card) == []
+    ledger = {'format': check_ledger.FORMAT, 'canonicalisation': check_ledger.CANONICALISATION,
+              'card_id': card['id'], 'content_hash': card['content_hash'], 'entries': {}, 'notes': {}}
+    assert check_ledger.check(card, ledger)  # No checker ran; missing checks remain missing.
+    ledger['card_id'] = 'h_other_invented_card'
+    assert any('not' in error and 'card' in error for error in check_ledger.check(card, ledger))
+    ledger['card_id'] = card['id']
+    ledger['content_hash'] = 'sha256:' + '0' * 64
+    assert any('content_hash' in error for error in check_ledger.check(card, ledger))
 
 
 @pytest.mark.parametrize('mutation', ['statement', 'source', 'converter', 'gap', 'selector'])

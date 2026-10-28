@@ -50,8 +50,10 @@ for OHF 1.1 and 1.4. Their producer is
 `examples/converters/public-fixture-builder-1.0.0/produce.py`; the converter pin
 covers that complete rules directory. Their statements, source hashes and JSON
 locators bind the retained authored sources. No source is fetched or checked.
-The cards declare `not_refetchable`; completeness remains uncomputed pending
-source-byte review. Their zero model/HTTP counters describe this local producer.
+The cards include invented atoms, a prediction and an evidence line to exercise
+target, quotation, reference and ledger refusals. No entailment records are
+produced: missing checks remain missing. The cards declare `not_refetchable`;
+completeness remains uncomputed pending source-byte review. Their zero model/HTTP counters describe this local producer.
 
 The separate `paired-public-contract.json` test fixture uses invented checkout
 and recipe identities to test receipt validation. It is not producer evidence

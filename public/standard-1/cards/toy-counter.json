@@ -30,7 +30,7 @@
       "license": "CC0-1.0",
       "rights_basis": "Authored software fixture; no third-party text.",
       "retrieved_at": "2026-01-01T00:00:00Z",
-      "source_text_sha256": "sha256:2fc6d7d5fc1e4fb8670ffd703ec773a283c6532a811d3f4aea5b4aa2924f1eb0",
+      "source_text_sha256": "sha256:809941795dcf0d05a11e80fb5c96d7bb9004d032a4d77610c079922f9ae25e28",
       "language": "en"
     },
     "generator": {
@@ -69,7 +69,7 @@
     "by": {
       "converter": "public-fixture-builder",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:3d4cfebc9916a2e20a3ab841f7674264992b89799cbf709467faf4f26faac6c1",
+      "converter_hash": "sha256:2baaffee4e185c274a2e867cf80a05635703eee39d754ff427d1c7e5223bea4c",
       "model": "none"
     },
     "produced_by": {
@@ -86,10 +86,109 @@
     "at": "2026-01-01T00:00:00Z",
     "cutoff_date": null,
     "layers": {
-      "core": {},
+      "core": {
+        "statement": {
+          "value": "In the invented counter fixture, selecting blue advances counter Q.",
+          "src": "p1"
+        },
+        "kind": {
+          "value": "association",
+          "src": "p1"
+        },
+        "scope": {
+          "value": "Invented blue panels only.",
+          "src": "p2"
+        },
+        "atoms": [
+          {
+            "id": "a_toy",
+            "statement": {
+              "value": "In the invented counter fixture, selecting blue advances counter Q.",
+              "src": "p1"
+            },
+            "claim_type": {
+              "value": "association",
+              "src": "p1"
+            },
+            "modality": {
+              "value": "proposed",
+              "src": "p1",
+              "basis_quote": "In the invented counter fixture, selecting blue advances counter Q."
+            },
+            "role": {
+              "value": "core",
+              "src": "p1"
+            }
+          }
+        ]
+      },
       "mechanism": {},
-      "predictions": [],
-      "evidence": {},
+      "predictions": [
+        {
+          "id": "pr_toy",
+          "population": {
+            "value": "Invented blue panels",
+            "src": "p2"
+          },
+          "endpoint": {
+            "value": "display counter",
+            "src": "p2"
+          },
+          "direction": {
+            "value": "increase",
+            "src": "p2"
+          },
+          "horizon": {
+            "value": "one invented tick",
+            "src": "p2"
+          },
+          "derives_from_atom_refs": {
+            "value": [
+              "a_toy"
+            ],
+            "src": "p2"
+          }
+        }
+      ],
+      "evidence": {
+        "lines": [
+          {
+            "id": "e_toy",
+            "target_ref": "pr_toy",
+            "src": "p1",
+            "quote": "In the invented counter fixture, selecting blue advances counter Q.",
+            "direction": {
+              "value": "supports",
+              "src": "p1"
+            },
+            "study_type": {
+              "value": "invented format control",
+              "src": "p1"
+            },
+            "sample_size": {
+              "value": 2,
+              "src": "p1"
+            },
+            "indirectness": {
+              "value": {
+                "system": "some",
+                "endpoint": "none",
+                "intervention": "none",
+                "comparison": "none"
+              },
+              "src": "p1",
+              "assessment": {
+                "assessor": "Invented format control; not a scientific assessment",
+                "assessed_at": "2026-01-01T00:00:00Z",
+                "evidence_ref": {
+                  "kind": "artifact",
+                  "sha256": "sha256:809941795dcf0d05a11e80fb5c96d7bb9004d032a4d77610c079922f9ae25e28"
+                }
+              }
+            }
+          }
+        ]
+      },
       "provenance": {},
       "profile": {
         "domain": [
@@ -100,9 +199,9 @@
     },
     "gaps": [
       {
-        "path": "core.scope",
+        "path": "core.explanandum",
         "disposition": "not_supplied",
-        "reason": "The invented source supplies no scope.",
+        "reason": "The invented source supplies no explanandum.",
         "query_ids": [],
         "inspected_artifacts": []
       }
@@ -117,7 +216,20 @@
         "comparable prediction: the source supplies no prediction."
       ]
     },
-    "sources": {},
+    "sources": {
+      "p1": {
+        "source": "https://example.invalid/public-toy-counter.json",
+        "locator": "JSON:/statement",
+        "accessed_at": "2026-01-01T00:00:00Z",
+        "tool": "Local invented fixture binding; no source reader or HTTP"
+      },
+      "p2": {
+        "source": "https://example.invalid/public-toy-counter.json",
+        "locator": "JSON:/scope",
+        "accessed_at": "2026-01-01T00:00:00Z",
+        "tool": "Local invented fixture binding; no source reader or HTTP"
+      }
+    },
     "budget": {
       "model_calls": 0,
       "http_requests": 0,
@@ -131,5 +243,5 @@
     ],
     "source_class": "synthetic_software_fixture"
   },
-  "content_hash": "sha256:b66b5257c98b5f4ee4cc2cb8c8c2e165bbe61d71887919d530b354bd0f340ae8"
+  "content_hash": "sha256:51a1490f572ca3756ab8f3c083bc11dd45ee708479a85ee5470b23a20f438d43"
 }
