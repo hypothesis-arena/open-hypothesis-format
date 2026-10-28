@@ -1,0 +1,12 @@
+{
+  "toy-switch": {
+    "id": "h_public-toy-switch",
+    "version": 1,
+    "content_hash": "sha256:5cb4da981e1f4a1697b20f82264e76fee8bdab1c87b7df8c382a6fefb61fc08f"
+  },
+  "toy-counter": {
+    "id": "h_public-toy-counter",
+    "version": 1,
+    "content_hash": "sha256:b66b5257c98b5f4ee4cc2cb8c8c2e165bbe61d71887919d530b354bd0f340ae8"
+  }
+}

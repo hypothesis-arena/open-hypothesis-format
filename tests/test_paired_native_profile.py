@@ -7,10 +7,14 @@ import subprocess
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location(
-    "pair_verifier", ROOT / ".forgejo/scripts/verify_native_pair.py")
-pair = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(pair)
+from tools.native_pair_validation import Validator
+
+
+def local_git_snapshot(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args])
+
+
+pair = Validator(local_git_snapshot)
 
 
 @pytest.fixture
@@ -350,7 +354,7 @@ def test_ci_driver_pin_requires_matching_working_and_committed_bytes(tmp_path, m
         raise AssertionError("invented pin control must not dispatch a process")
 
     monkeypatch.setattr(pair, "git", git_snapshot)
-    monkeypatch.setattr(pair.subprocess, "check_output", no_process)
+    monkeypatch.setattr(subprocess, "check_output", no_process)
     pins = {recipe: pair.sha(current)}
     pair.verify_files(tmp_path, commit, pins)
     assert len(calls) == 1

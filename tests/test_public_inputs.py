@@ -1,0 +1,359 @@
+"""Invented public inputs retain the complete normative Standard contract."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import socket
+import sys
+import types
+
+import pytest
+
+from tools import build_field_reference, check_mapping
+from tools.content_hash import content_hash
+from tools.converter_hash import converter_hash, pin_errors
+from tools.public_inputs import InputProfile, ProfileError, PUBLIC_PROFILE, digest
+from tools.validate import validation_errors
+from tools.check_refs import check as refs
+from tools.check_gaps import check as check_gaps
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'public/standard-1'
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    def denied(*args, **kwargs):
+        pytest.fail('Public input tests attempted network access')
+    monkeypatch.setattr(socket.socket, 'connect', denied)
+    monkeypatch.setattr(socket, 'getaddrinfo', denied)
+
+
+def profile():
+    return InputProfile(ROOT, PUBLIC_PROFILE)
+
+
+def gaps(card):
+    inputs = profile()
+    read = lambda name: json.loads(inputs.read(name))
+    return check_gaps(card, read('spec/gap-path-policy.json'),
+                      read('spec/field-catalogue.json'), read('spec/mapping.json'),
+                      read('vocabularies/profiles-2.json'), read('schema/hypothesis-1.schema.json'))
+
+
+def test_all_normative_rows_and_metadata_are_retained():
+    old = json.loads((ROOT / 'spec/field-catalogue.json').read_bytes())
+    new = json.loads(profile().read('spec/field-catalogue.json'))
+    inventory = json.loads(profile().read('spec/normative-inventory.json'))
+    normative = lambda rows: [{k: v for k, v in row.items() if k != 'example'} for row in rows]
+    assert len(new['fields']) == inventory['field_count'] == 220
+    assert normative(new['fields']) == normative(old['fields']) == inventory['fields']
+    assert {k: v for k, v in new.items() if k != 'fields'} == inventory['catalogue_metadata']
+    assert len({row['path'] for row in new['fields']}) == 220
+    assert profile().manifest['normative_inventory_sha256'] == digest(
+        profile().read('spec/normative-inventory.json'))
+
+
+def test_mapping_and_reference_use_the_explicit_view():
+    assert check_mapping.check(profile=PUBLIC_PROFILE) == 220
+    assert build_field_reference.check(profile=PUBLIC_PROFILE) == []
+    # Ordinary callers retain the scientific/default input paths and bytes.
+    assert check_mapping.check() == 220
+    assert build_field_reference.check() == []
+
+
+def test_reference_preserves_every_normative_member():
+    cat = json.loads(profile().read('spec/field-catalogue.json'))['fields']
+    ref = json.loads(profile().read('spec/field-reference.json'))['fields']
+    old = json.loads((ROOT / 'spec/field-reference.json').read_bytes())['fields']
+    strip = lambda rows: [{k: v for k, v in row.items() if k not in ('example', 'card_example')} for row in rows]
+    assert strip(ref) == strip(old) == strip(cat)
+    assert [{k: v for k, v in row.items() if k != 'card_example'} for row in ref] == cat
+    cards = {'fx_public_switch': 'switch', 'fx_public_counter': 'counter'}
+    for row in ref:
+        example = row.get('card_example')
+        if not example:
+            continue
+        card = json.loads(profile().read('examples/cards/toy-' + cards[example['card']] + '.json'))
+        if 'pointer' in example:
+            value = card
+            for token in example['pointer'].split('/')[1:]:
+                value = value[token]
+            assert value == example['value']
+        else:
+            assert any(example['gap'].startswith('`' + gap['path'] + '`') for gap in card['added']['gaps'])
+
+
+@pytest.mark.parametrize('name', ['switch', 'counter'])
+def test_truthful_producer_schema_hash_source_gap_and_no_scientific_claim(name):
+    inputs = profile()
+    card = json.loads(inputs.read('examples/cards/toy-' + name + '.json'))
+    schema = json.loads(inputs.read('schema/hypothesis-1.schema.json'))
+    assert validation_errors(schema, card) == []
+    assert pin_errors(card) == []
+    assert card['content_hash'] == content_hash(card)
+    assert refs(card)['errors'] == []
+    assert refs(card)['completeness']['computed'] is None
+    assert gaps(card)['valid'] is True
+    assert card['author']['source']['source_text_sha256'] == digest(
+        inputs.read('examples/sources/toy-' + name + '.json'))
+    assert card['added']['source_verification']['status'] == 'not_refetchable'
+    assert card['added']['budget']['model_calls'] == card['added']['budget']['http_requests'] == 0
+    assert card['added']['layers']['core'] == {}
+    assert not card['added'].get('integrity')
+    directory = ROOT / 'examples/converters/public-fixture-builder-1.0.0'
+    producer = types.ModuleType('public_toy_producer')
+    exec(compile((directory / 'produce.py').read_bytes(), '<public fixture producer>', 'exec'), producer.__dict__)
+    assert producer.produce(inputs.read('examples/sources/toy-' + name + '.json'),
+                            converter_hash=converter_hash(directory),
+                            vocabularies=card['vocabularies'], content_hash=content_hash) == card
+
+
+def test_converter_pin_is_portable_and_has_no_generated_rule_members(tmp_path):
+    source = ROOT / 'examples/converters/public-fixture-builder-1.0.0'
+    assert sorted(p.name for p in source.iterdir()) == ['RULES.md', 'produce.py']
+    other = tmp_path / 'rules'
+    other.mkdir()
+    for path in source.iterdir():
+        (other / path.name).write_bytes(path.read_bytes())
+    assert converter_hash(other) == converter_hash(source)
+
+
+@pytest.mark.parametrize('mutation', ['statement', 'source', 'converter', 'gap', 'selector'])
+def test_cards_have_meaningful_mutation_controls(mutation):
+    inputs = profile()
+    card = json.loads(inputs.read('examples/cards/toy-counter.json'))
+    if mutation == 'statement':
+        card['author']['layers']['core']['statement']['value'] += ' changed'
+        assert content_hash(card) != card['content_hash']
+    elif mutation == 'source':
+        assert digest(inputs.read('examples/sources/toy-counter.json') + b' ') != card['author']['source']['source_text_sha256']
+    elif mutation == 'converter':
+        card['added']['by']['converter_hash'] = 'sha256:' + '0' * 64
+        assert pin_errors(card)
+    elif mutation == 'gap':
+        card['added']['gaps'][0]['path'] = 'nonexistent.field'
+        assert not gaps(card)['valid']
+    else:
+        card['standard_version'] = '99.0'
+        assert validation_errors(json.loads(inputs.read('schema/hypothesis-1.schema.json')), card)
+
+
+def test_public_renderer_dependency_pins_and_new_selector():
+    inputs = profile()
+    definition = json.loads(inputs.read('spec/renderer-profiles/native-relational-1.json'))
+    old = json.loads((ROOT / 'spec/renderer-profiles/native-relational-1.json').read_bytes())
+    assert {k: v for k, v in definition.items() if k != 'dependencies'} == {
+        k: v for k, v in old.items() if k != 'dependencies'}
+    for name, pin in definition['dependencies'].items():
+        assert digest(inputs.read(name)) == pin
+    selector = json.loads(inputs.read('examples/public-renderer-selector.json'))
+    assert selector == {'id': definition['id'], 'epoch': definition['epoch'],
+                        'definition_sha256': digest(json.dumps(definition, ensure_ascii=False,
+                            sort_keys=True, separators=(',', ':')).encode())}
+    assert selector['definition_sha256'] != digest(json.dumps(old, ensure_ascii=False,
+        sort_keys=True, separators=(',', ':')).encode())
+    assert 'spec/renderer-profile-associations/native-relational-1.json' not in inputs.artifacts
+
+
+def test_copied_validator_is_identical_and_reads_only_public_view(tmp_path, monkeypatch):
+    inputs = profile()
+    view = inputs.materialize(tmp_path / 'view')
+    for logical, record in inputs.artifacts.items():
+        if record['role'] == 'validator' and record['origin']['kind'] == 'byte_identical_copy':
+            assert inputs.read(logical) == (ROOT / record['origin']['source_path']).read_bytes()
+            assert digest(inputs.read(logical)) == record['origin']['source_sha256']
+    spec = importlib.util.spec_from_file_location('public_view_ledger', view / 'tools/check_ledger.py')
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    assert Path(checker._repo_root()) == view
+    card = {'standard_version': '1.4', 'added': {'layers': {'core': {'statement': {'value': 'Invented', 'src': 'p1'}}}}}
+    assert checker.check_class(card, '/added/layers/core/statement') == 'passage'
+    # An unavailable public catalogue cannot be rescued from the private root.
+    (view / 'spec/field-catalogue.json').unlink()
+    del checker._catalogue_checks.rows
+    with pytest.raises(FileNotFoundError):
+        checker.check_class(card, '/added/layers/core/statement')
+
+
+def test_companion_registry_is_rebound_but_default_context_is_not_changed():
+    inputs = profile()
+    registry = json.loads(inputs.read('spec/companion-policies/context-1.json'))
+    for record in registry['source_files'].values():
+        raw = inputs.read(record['path'])
+        assert (record['sha256'], record['bytes']) == (digest(raw), len(raw))
+    for record in registry['profiles'].values():
+        assert digest(inputs.read(record['path'])) == record['sha256']
+    from tools.companions.context import Context
+    from tools.companions.errors import ContractError
+    with pytest.raises(ContractError, match='COMPANION_CONTEXT'):
+        Context(inputs.read('spec/companion-policies/context-1.json'), {}, {})
+    assert Context.from_repo(ROOT).identity['registry_sha256'] != digest(
+        inputs.read('spec/companion-policies/context-1.json'))
+
+
+@pytest.fixture
+def public_companions(tmp_path):
+    view = profile().materialize(tmp_path / 'public-companions')
+    name = 'p3_selected_public_tools'
+    spec = importlib.util.spec_from_file_location(name, view / 'tools/__init__.py',
+                                                 submodule_search_locations=[str(view / 'tools')])
+    package = importlib.util.module_from_spec(spec)
+    sys.modules[name] = package
+    spec.loader.exec_module(package)
+    modules = {part: importlib.import_module(name + '.companions.' + part) for part in
+               ('context', 'api', 'coverage', 'codec', 'envelope')}
+    yield view, modules
+    for module in list(sys.modules):
+        if module == name or module.startswith(name + '.'):
+            del sys.modules[module]
+
+
+def test_companion_derivative_has_only_the_named_constant_change(public_companions):
+    view, modules = public_companions
+    inputs = profile()
+    for source in (ROOT / 'tools/companions').glob('*.py'):
+        logical = source.relative_to(ROOT).as_posix()
+        public = inputs.read(logical)
+        old = source.read_bytes()
+        if source.name == 'context.py':
+            replacements = inputs.artifacts[logical]['origin']['replacements']
+            assert replacements.keys() == {'REGISTRY_SHA256'}
+            before, after = (replacements['REGISTRY_SHA256'][key].encode() for key in ('from', 'to'))
+            assert old.count(before) == public.count(after) == 1
+            assert public.replace(after, before) == old
+        else:
+            assert public == old
+    identity = modules['api'].implementation_source()
+    from tools.companions.api import implementation_source
+    original = implementation_source()
+    assert identity['sha256'] != original['sha256']
+    assert {key for key in identity['files'] if identity['files'][key] != original['files'][key]} == {'tools/companions/context.py'}
+    assert all(digest(inputs.read(name)) == value for name, value in identity['files'].items())
+
+
+def test_public_companion_accepts_only_the_selected_registry_and_exact_bytes(public_companions):
+    view, modules = public_companions
+    Context = modules['context'].Context
+    context = Context.from_repo(view)
+    assert context.identity['registry_sha256'] == digest(profile().read('spec/companion-policies/context-1.json'))
+    assert len(context.source('catalogue')['fields']) == 220
+    with pytest.raises(ValueError, match='COMPANION_CONTEXT'):
+        Context((ROOT / 'spec/companion-policies/context-1.json').read_bytes(), {}, {})
+    (view / 'spec/field-catalogue.json').unlink()
+    with pytest.raises(ValueError, match='COMPANION'):
+        Context.from_repo(view)
+
+
+def test_public_companion_full_api_checks_an_invented_envelope_and_refuses_mutation(public_companions):
+    view, modules = public_companions
+    ctx = modules['context'].Context.from_repo(view)
+    coverage, codec, envelope, api = (modules[k] for k in ('coverage', 'codec', 'envelope', 'api'))
+    raw = profile().read('examples/cards/toy-counter.json')
+    doc = codec.parse(raw)
+    declaration = b'{"coverage":"Invented structural supply assertions; no scientific support."}'
+    evidence = {'artifact': 'declarations', 'selector': '/coverage'}
+    component, bindings = coverage.empty_component(doc, 'card', ctx,
+        operation={'reported_status': 'complete', 'reason': 'Invented serialization assertion'},
+        provenance=evidence)
+    expected = coverage.expected_requirements(doc, 'card', ctx)
+    for requirement in expected['expected']:
+        component['payload']['records'].append(coverage.record_for(requirement,
+            'present' if requirement['supplied'] else 'not_supplied',
+            'Invented structural assertion, not source truth.', [evidence]))
+    env = envelope.new(ctx, [envelope.artifact('card', 'card', raw, '1.4', None),
+                             envelope.artifact('declarations', 'declaration', declaration)],
+                       bindings, [component])
+    artifacts = {'card': raw, 'declarations': declaration}
+    result = api.evaluate(codec.canonical(env), artifacts, ctx, required_profile=envelope.PROFILE)
+    assert result['validation_context'] == ctx.identity
+    assert result['implementation_source'] == api.implementation_source()
+    assert result['components'][0]['scientific_status'] == 'NOT_ASSESSED'
+    with pytest.raises(ValueError, match='COMPANION_ARTIFACT'):
+        api.evaluate(codec.canonical(env), {**artifacts, 'card': raw + b' '}, ctx,
+                     required_profile=envelope.PROFILE)
+
+
+def mutated_profile(tmp_path, mutation):
+    data = copy.deepcopy(profile().manifest)
+    mutation(data)
+    # Absolute roots are deliberately explicit; only the temporary manifest is new.
+    name = 'manifest.json'
+    (tmp_path / name).write_text(json.dumps(data))
+    for record in data.get('artifacts', {}).values():
+        if type(record) is dict and type(record.get('path')) is str and '..' not in record['path']:
+            source = ROOT / record['path']
+            target = tmp_path / record['path']
+            if source.is_file() and not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+    return name
+
+
+@pytest.mark.parametrize('mutation', ['digest', 'missing', 'duplicate_path', 'unsafe', 'extra', 'count_type'])
+def test_profile_failure_is_closed_without_fallback(tmp_path, mutation):
+    def change(data):
+        row = data['artifacts']['spec/field-catalogue.json']
+        if mutation == 'digest':
+            row['sha256'] = 'sha256:' + '0' * 64
+        elif mutation == 'missing':
+            row['path'] = 'missing.json'
+        elif mutation == 'duplicate_path':
+            data['artifacts']['alias.json'] = dict(row)
+        elif mutation == 'unsafe':
+            row['path'] = '../escape'
+        elif mutation == 'extra':
+            row['unknown'] = True
+        else:
+            row['bytes'] = True
+    name = mutated_profile(tmp_path, change)
+    with pytest.raises(ProfileError):
+        InputProfile(tmp_path, name)
+
+
+def test_undeclared_input_symlink_existing_destination_and_tampering_refuse(tmp_path):
+    inputs = profile()
+    with pytest.raises(ProfileError, match='Undeclared'):
+        inputs.read('examples/cards/intermittent-rapamycin-mtorc2.json')
+    with pytest.raises(ProfileError, match='already exists'):
+        inputs.materialize(tmp_path)
+    name = mutated_profile(tmp_path, lambda data: None)
+    row = inputs.artifacts['spec/field-catalogue.json']
+    target = tmp_path / row['path']
+    target.write_bytes(target.read_bytes() + b' ')
+    with pytest.raises(ProfileError, match='pin differs'):
+        InputProfile(tmp_path, name)
+    target.unlink()
+    target.symlink_to(ROOT / row['path'])
+    with pytest.raises(ProfileError, match='Symlink'):
+        InputProfile(tmp_path, name)
+
+
+@pytest.mark.parametrize('consumer', ['mapping', 'reference'])
+def test_explicit_consumer_cannot_silently_read_valid_default_inputs(tmp_path, consumer):
+    name = mutated_profile(tmp_path, lambda data: None)
+    manifest = json.loads((tmp_path / name).read_bytes())
+    # Supply a valid default beside a deliberately invalid, correctly re-pinned
+    # public input. A caller that ignores the selection would incorrectly pass.
+    for relative in ('spec/field-catalogue.json', 'spec/field-reference.json', 'spec/fields.md'):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    logical = 'spec/field-catalogue.json' if consumer == 'mapping' else 'spec/fields.md'
+    record = manifest['artifacts'][logical]
+    target = tmp_path / record['path']
+    if consumer == 'mapping':
+        value = json.loads(target.read_bytes())
+        value['fields'].pop()
+        target.write_text(json.dumps(value))
+    else:
+        target.write_bytes(target.read_bytes() + b'Stale invented documentation.\n')
+    record['sha256'], record['bytes'] = digest(target.read_bytes()), target.stat().st_size
+    (tmp_path / name).write_text(json.dumps(manifest))
+    if consumer == 'mapping':
+        with pytest.raises(ValueError, match='cover every catalogue path'):
+            check_mapping.check(tmp_path, profile=name)
+        assert check_mapping.check(tmp_path) == 220
+    else:
+        assert build_field_reference.check(tmp_path, profile=name) == ['Public field reference is stale']
+        assert build_field_reference.check(tmp_path) == []

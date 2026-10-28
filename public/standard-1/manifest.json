@@ -1,0 +1,800 @@
+{
+  "format": "ohf-public-input-profile/1",
+  "id": "ohf-public-standard@1",
+  "standard_version": "1.4",
+  "normative_inventory_sha256": "sha256:8f79c6d88fc3780f16e902260b22460c55110e357d03acf6fe6016c3544caccb",
+  "artifacts": {
+    "VERSION": {
+      "path": "VERSION",
+      "sha256": "sha256:78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+      "bytes": 6,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "VERSION",
+        "source_sha256": "sha256:78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7"
+      }
+    },
+    "examples/cards/toy-counter.json": {
+      "path": "public/standard-1/cards/toy-counter.json",
+      "sha256": "sha256:6d972be9432af6bb6c8317eb9d3f5f5333638c777b5054a4010ec924d0e529e9",
+      "bytes": 3615,
+      "role": "synthetic",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "examples/cards/toy-switch.json": {
+      "path": "public/standard-1/cards/toy-switch.json",
+      "sha256": "sha256:10ce69f51809487f831f46f144f8743a3cd130a039074d6d80bc04b5a8ed113b",
+      "bytes": 3600,
+      "role": "synthetic",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "examples/converters/public-fixture-builder-1.0.0/RULES.md": {
+      "path": "examples/converters/public-fixture-builder-1.0.0/RULES.md",
+      "sha256": "sha256:2b740fa6ff421a6c6fa442dce5e7ed749883b394c5e42636a9144db432036ea0",
+      "bytes": 803,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "examples/converters/public-fixture-builder-1.0.0/RULES.md",
+        "source_sha256": "sha256:2b740fa6ff421a6c6fa442dce5e7ed749883b394c5e42636a9144db432036ea0"
+      }
+    },
+    "examples/converters/public-fixture-builder-1.0.0/produce.py": {
+      "path": "examples/converters/public-fixture-builder-1.0.0/produce.py",
+      "sha256": "sha256:625af5c36dc9fd5efa0cdb8e3bc6e85824be0933fe86dcf8581a4116057fb56e",
+      "bytes": 3836,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "examples/converters/public-fixture-builder-1.0.0/produce.py",
+        "source_sha256": "sha256:625af5c36dc9fd5efa0cdb8e3bc6e85824be0933fe86dcf8581a4116057fb56e"
+      }
+    },
+    "examples/index.json": {
+      "path": "public/standard-1/examples-index.json",
+      "sha256": "sha256:46fafb3d5403812f3ab74f78986f3e7a78b2437939d7da878242064ead3be5f9",
+      "bytes": 341,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "examples/public-renderer-selector.json": {
+      "path": "public/standard-1/selector.json",
+      "sha256": "sha256:fd9841733980f2bbfff06418146115a865d94099aaef6b36cdbae6d9c4073c5d",
+      "bytes": 150,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "examples/sources/toy-counter.json": {
+      "path": "public/standard-1/sources/counter.json",
+      "sha256": "sha256:2fc6d7d5fc1e4fb8670ffd703ec773a283c6532a811d3f4aea5b4aa2924f1eb0",
+      "bytes": 164,
+      "role": "synthetic",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "examples/sources/toy-switch.json": {
+      "path": "public/standard-1/sources/switch.json",
+      "sha256": "sha256:c44864fa083626da0a9b94359c84240b36a01404a6b548925e47baaef7e3890b",
+      "bytes": 174,
+      "role": "synthetic",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "requirements.txt": {
+      "path": "requirements.txt",
+      "sha256": "sha256:02f81f6e5efad2f600d34f1d7d5713279af533b94f9a722ddd1f59679bbac35e",
+      "bytes": 226,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "requirements.txt",
+        "source_sha256": "sha256:02f81f6e5efad2f600d34f1d7d5713279af533b94f9a722ddd1f59679bbac35e"
+      }
+    },
+    "schema/companion-envelope-1.schema.json": {
+      "path": "schema/companion-envelope-1.schema.json",
+      "sha256": "sha256:fcc664a0459d3d3da3cda825f80edb11c76c604565289cadf920b673fef7a0a1",
+      "bytes": 52054,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/companion-envelope-1.schema.json",
+        "source_sha256": "sha256:fcc664a0459d3d3da3cda825f80edb11c76c604565289cadf920b673fef7a0a1"
+      }
+    },
+    "schema/gap-path-policy-1.schema.json": {
+      "path": "schema/gap-path-policy-1.schema.json",
+      "sha256": "sha256:3241ea278c7258f9c828b8fd4c4a9ef7699fa120a86d4d3ce9585c28ba08d98d",
+      "bytes": 2060,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/gap-path-policy-1.schema.json",
+        "source_sha256": "sha256:3241ea278c7258f9c828b8fd4c4a9ef7699fa120a86d4d3ce9585c28ba08d98d"
+      }
+    },
+    "schema/hypothesis-1.schema.json": {
+      "path": "schema/hypothesis-1.schema.json",
+      "sha256": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c",
+      "bytes": 642919,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/hypothesis-1.schema.json",
+        "source_sha256": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c"
+      }
+    },
+    "schema/hypothesis-relations-1.schema.json": {
+      "path": "schema/hypothesis-relations-1.schema.json",
+      "sha256": "sha256:072671cb1d9fbf6128dc736bd96fd127387339db8cae26a3daf78c62b7c81f9c",
+      "bytes": 10313,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/hypothesis-relations-1.schema.json",
+        "source_sha256": "sha256:072671cb1d9fbf6128dc736bd96fd127387339db8cae26a3daf78c62b7c81f9c"
+      }
+    },
+    "schema/native-renderer-selector-1.schema.json": {
+      "path": "schema/native-renderer-selector-1.schema.json",
+      "sha256": "sha256:4ab7d39f8e9647d44ade4f2f63582951de43c48a674728db97a96398145095e0",
+      "bytes": 627,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/native-renderer-selector-1.schema.json",
+        "source_sha256": "sha256:4ab7d39f8e9647d44ade4f2f63582951de43c48a674728db97a96398145095e0"
+      }
+    },
+    "schema/pair-brief-1.schema.json": {
+      "path": "schema/pair-brief-1.schema.json",
+      "sha256": "sha256:4327b383c24d13b214fdc029c167739da3099ec6bc7c53ad0bfffdfbbd9bba16",
+      "bytes": 11261,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/pair-brief-1.schema.json",
+        "source_sha256": "sha256:4327b383c24d13b214fdc029c167739da3099ec6bc7c53ad0bfffdfbbd9bba16"
+      }
+    },
+    "schema/scientific-field-extensions.schema.json": {
+      "path": "schema/scientific-field-extensions.schema.json",
+      "sha256": "sha256:403bfd1b48e68df10c1a48a330672cbb5d08dca3eb4100a9c1577bc0d447e994",
+      "bytes": 47186,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "schema/scientific-field-extensions.schema.json",
+        "source_sha256": "sha256:403bfd1b48e68df10c1a48a330672cbb5d08dca3eb4100a9c1577bc0d447e994"
+      }
+    },
+    "spec/README.md": {
+      "path": "spec/README.md",
+      "sha256": "sha256:ea61e71827d17abbf3c687aa729e5f7ca1b28bf8ede212cef53d51b13b85522b",
+      "bytes": 49044,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/README.md",
+        "source_sha256": "sha256:ea61e71827d17abbf3c687aa729e5f7ca1b28bf8ede212cef53d51b13b85522b"
+      }
+    },
+    "spec/companion-policies/applicability-1.json": {
+      "path": "spec/companion-policies/applicability-1.json",
+      "sha256": "sha256:9ee685735b458a910771a0318ea1399daf60d8f55a6c34dc38a0d907e602545e",
+      "bytes": 6389,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/companion-policies/applicability-1.json",
+        "source_sha256": "sha256:9ee685735b458a910771a0318ea1399daf60d8f55a6c34dc38a0d907e602545e"
+      }
+    },
+    "spec/companion-policies/context-1.json": {
+      "path": "public/standard-1/companion-context.json",
+      "sha256": "sha256:5a4882f1360e9818420374a8711c0f2825cf57dca4dfbca13e90415c31ffa4ab",
+      "bytes": 2975,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/companion-policies/data-dependence-1.json": {
+      "path": "spec/companion-policies/data-dependence-1.json",
+      "sha256": "sha256:c9c3741ef9c9e79e7ae70b4fdad3390868f744bfd1da685667002898a403f01d",
+      "bytes": 1910,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/companion-policies/data-dependence-1.json",
+        "source_sha256": "sha256:c9c3741ef9c9e79e7ae70b4fdad3390868f744bfd1da685667002898a403f01d"
+      }
+    },
+    "spec/companion-policies/execution-1.json": {
+      "path": "spec/companion-policies/execution-1.json",
+      "sha256": "sha256:95f8fd7dc0ee84d4519e9a4c92928a087afd69d490f21bfc15b4672ceac5bfa3",
+      "bytes": 995,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/companion-policies/execution-1.json",
+        "source_sha256": "sha256:95f8fd7dc0ee84d4519e9a4c92928a087afd69d490f21bfc15b4672ceac5bfa3"
+      }
+    },
+    "spec/companion-policies/quantity-1.json": {
+      "path": "spec/companion-policies/quantity-1.json",
+      "sha256": "sha256:307cbdaac2baf55da4c0a3da6d8a14694ec4bb3319206ed6222fad391b87c2e8",
+      "bytes": 4900,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/companion-policies/quantity-1.json",
+        "source_sha256": "sha256:307cbdaac2baf55da4c0a3da6d8a14694ec4bb3319206ed6222fad391b87c2e8"
+      }
+    },
+    "spec/companion-policies/research-contribution-1.json": {
+      "path": "spec/companion-policies/research-contribution-1.json",
+      "sha256": "sha256:fc96b4b81a1ebccb497d4c0afd0e646e077979cd0cb800d2fe18ec3c5868bb0f",
+      "bytes": 1414,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/companion-policies/research-contribution-1.json",
+        "source_sha256": "sha256:fc96b4b81a1ebccb497d4c0afd0e646e077979cd0cb800d2fe18ec3c5868bb0f"
+      }
+    },
+    "spec/field-catalogue.json": {
+      "path": "public/standard-1/field-catalogue.json",
+      "sha256": "sha256:06aa042b5399929ca596143d2ae29cacbae4c53101770093a08b288a89a7190f",
+      "bytes": 126040,
+      "role": "normative",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/field-reference.json": {
+      "path": "public/standard-1/field-reference.json",
+      "sha256": "sha256:a2bf572117a4daad3596b89da060fb9a2e713b79d0a90a7abd79904a08783ae0",
+      "bytes": 126342,
+      "role": "normative",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/fields.md": {
+      "path": "public/standard-1/fields.md",
+      "sha256": "sha256:4efa3d1b4d627d209a966b2b3949f9bc7424025f4801aa4364388fa346d0c991",
+      "bytes": 96311,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/gap-path-policy.json": {
+      "path": "spec/gap-path-policy.json",
+      "sha256": "sha256:d9a30d04c9999de3434b35f41b93809bbcf30f16d69cd01c53025d68bf4aab11",
+      "bytes": 50763,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/gap-path-policy.json",
+        "source_sha256": "sha256:d9a30d04c9999de3434b35f41b93809bbcf30f16d69cd01c53025d68bf4aab11"
+      }
+    },
+    "spec/glossary.md": {
+      "path": "spec/glossary.md",
+      "sha256": "sha256:c096f78f3c2ecc8e6e4a7c8b69cacc16addc226e834fdef9614106145c852b3d",
+      "bytes": 24642,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/glossary.md",
+        "source_sha256": "sha256:c096f78f3c2ecc8e6e4a7c8b69cacc16addc226e834fdef9614106145c852b3d"
+      }
+    },
+    "spec/logical-types.md": {
+      "path": "spec/logical-types.md",
+      "sha256": "sha256:c9c87b0038ff06685659b74bb47e157f0506262c5c0ed5b7f6b36116e5279f24",
+      "bytes": 8390,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/logical-types.md",
+        "source_sha256": "sha256:c9c87b0038ff06685659b74bb47e157f0506262c5c0ed5b7f6b36116e5279f24"
+      }
+    },
+    "spec/mapping.json": {
+      "path": "spec/mapping.json",
+      "sha256": "sha256:8503fe385db0aea8af2f4993658e01d2950a4a820a14941f4adeda42948c1eba",
+      "bytes": 66164,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/mapping.json",
+        "source_sha256": "sha256:8503fe385db0aea8af2f4993658e01d2950a4a820a14941f4adeda42948c1eba"
+      }
+    },
+    "spec/mapping.md": {
+      "path": "spec/mapping.md",
+      "sha256": "sha256:6293533138ca8c769726d1484ec43828f20139f2b5adcff19710226d7f5b5fe8",
+      "bytes": 33170,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/mapping.md",
+        "source_sha256": "sha256:6293533138ca8c769726d1484ec43828f20139f2b5adcff19710226d7f5b5fe8"
+      }
+    },
+    "spec/normative-inventory.json": {
+      "path": "public/standard-1/normative-inventory.json",
+      "sha256": "sha256:8f79c6d88fc3780f16e902260b22460c55110e357d03acf6fe6016c3544caccb",
+      "bytes": 95695,
+      "role": "normative",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/renderer-profiles/native-relational-1.json": {
+      "path": "public/standard-1/renderer-profile.json",
+      "sha256": "sha256:b3b4b492430919f629546877b3a37ec9fff32c66d868bd8b4f10e8fba722598d",
+      "bytes": 3932,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "tools/__init__.py": {
+      "path": "public/standard-1/validator/tools/__init__.py",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/__init__.py",
+        "source_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "tools/build_field_reference.py": {
+      "path": "public/standard-1/validator/tools/build_field_reference.py",
+      "sha256": "sha256:b0318171aeccf3db056da97bb069c1d92ec30da37fe73571292ce9428118bb63",
+      "bytes": 5641,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/build_field_reference.py",
+        "source_sha256": "sha256:b0318171aeccf3db056da97bb069c1d92ec30da37fe73571292ce9428118bb63"
+      }
+    },
+    "tools/build_related_standards.py": {
+      "path": "public/standard-1/validator/tools/build_related_standards.py",
+      "sha256": "sha256:47f8e841e9c848ebdcf537560038b9f0feb825a4c827257fe0ed463ec300391d",
+      "bytes": 2573,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/build_related_standards.py",
+        "source_sha256": "sha256:47f8e841e9c848ebdcf537560038b9f0feb825a4c827257fe0ed463ec300391d"
+      }
+    },
+    "tools/build_summary_counts.py": {
+      "path": "public/standard-1/validator/tools/build_summary_counts.py",
+      "sha256": "sha256:694dba7eba9f90b5e893489768b8a69d08423a0d87d0f5b47f8544441fd64469",
+      "bytes": 2069,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/build_summary_counts.py",
+        "source_sha256": "sha256:694dba7eba9f90b5e893489768b8a69d08423a0d87d0f5b47f8544441fd64469"
+      }
+    },
+    "tools/check_companions.py": {
+      "path": "public/standard-1/validator/tools/check_companions.py",
+      "sha256": "sha256:cdb55ad5918ff945c2faf580bf0f3e8ed6f057e8956bfc3ec5ce4707acf53a54",
+      "bytes": 2422,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_companions.py",
+        "source_sha256": "sha256:cdb55ad5918ff945c2faf580bf0f3e8ed6f057e8956bfc3ec5ce4707acf53a54"
+      }
+    },
+    "tools/check_completeness.py": {
+      "path": "public/standard-1/validator/tools/check_completeness.py",
+      "sha256": "sha256:45abf67dfe0db86275694f4625403a6a40ebf0b2f07e67e3dd537049d747c4a9",
+      "bytes": 13463,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_completeness.py",
+        "source_sha256": "sha256:45abf67dfe0db86275694f4625403a6a40ebf0b2f07e67e3dd537049d747c4a9"
+      }
+    },
+    "tools/check_gaps.py": {
+      "path": "public/standard-1/validator/tools/check_gaps.py",
+      "sha256": "sha256:a0f1767fbb34e2fb3d55c20a468856515a91084786aef989b6c1c61ed3a40905",
+      "bytes": 12976,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_gaps.py",
+        "source_sha256": "sha256:a0f1767fbb34e2fb3d55c20a468856515a91084786aef989b6c1c61ed3a40905"
+      }
+    },
+    "tools/check_ledger.py": {
+      "path": "public/standard-1/validator/tools/check_ledger.py",
+      "sha256": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c",
+      "bytes": 41690,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_ledger.py",
+        "source_sha256": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c"
+      }
+    },
+    "tools/check_mapping.py": {
+      "path": "public/standard-1/validator/tools/check_mapping.py",
+      "sha256": "sha256:a0d06c551eccdbf823746f470f23de9036f4cb5e1059f1e9f7f84fbfc71cbaa8",
+      "bytes": 11770,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_mapping.py",
+        "source_sha256": "sha256:a0d06c551eccdbf823746f470f23de9036f4cb5e1059f1e9f7f84fbfc71cbaa8"
+      }
+    },
+    "tools/check_refs.py": {
+      "path": "public/standard-1/validator/tools/check_refs.py",
+      "sha256": "sha256:4d92bbe809a6179fc65b372af762cd8408b8e51e2d6293c6bc9c3fb0d3f3143b",
+      "bytes": 48262,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_refs.py",
+        "source_sha256": "sha256:4d92bbe809a6179fc65b372af762cd8408b8e51e2d6293c6bc9c3fb0d3f3143b"
+      }
+    },
+    "tools/check_relations.py": {
+      "path": "public/standard-1/validator/tools/check_relations.py",
+      "sha256": "sha256:51ec563202c869ac124ccc2593a9b0af5d3fd684cdc0861bea5e29bb9197ac85",
+      "bytes": 6063,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_relations.py",
+        "source_sha256": "sha256:51ec563202c869ac124ccc2593a9b0af5d3fd684cdc0861bea5e29bb9197ac85"
+      }
+    },
+    "tools/companions/__init__.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/__init__.py",
+      "sha256": "sha256:2b7faece27065cc2da5681802572fdbca41b5d3eafd3ca738283ad8c81a20aee",
+      "bytes": 81,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/__init__.py",
+        "source_sha256": "sha256:2b7faece27065cc2da5681802572fdbca41b5d3eafd3ca738283ad8c81a20aee"
+      }
+    },
+    "tools/companions/api.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/api.py",
+      "sha256": "sha256:b3e2cb9ef6e31c93d596abc74c60f98cf14a58c22ed5378e835cbf3a12409b56",
+      "bytes": 4298,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/api.py",
+        "source_sha256": "sha256:b3e2cb9ef6e31c93d596abc74c60f98cf14a58c22ed5378e835cbf3a12409b56"
+      }
+    },
+    "tools/companions/bindings.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/bindings.py",
+      "sha256": "sha256:9fd8e4666fe77c8ea069db3749feecaf3d67446b57225f9d735e5dee5a974520",
+      "bytes": 1780,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/bindings.py",
+        "source_sha256": "sha256:9fd8e4666fe77c8ea069db3749feecaf3d67446b57225f9d735e5dee5a974520"
+      }
+    },
+    "tools/companions/codec.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/codec.py",
+      "sha256": "sha256:7ff538728242558edfedc7016dac99af6212a83050a391eb32353f7676812574",
+      "bytes": 11007,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/codec.py",
+        "source_sha256": "sha256:7ff538728242558edfedc7016dac99af6212a83050a391eb32353f7676812574"
+      }
+    },
+    "tools/companions/context.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/context.py",
+      "sha256": "sha256:76af9963e48a7408f1763b860abd39699ba134e7090b3dc35c56cca177d0263e",
+      "bytes": 4149,
+      "role": "validator",
+      "origin": {
+        "kind": "public_derived_constants",
+        "source_path": "tools/companions/context.py",
+        "source_sha256": "sha256:d9f0a62ea3d1fe574ccf64503996918c7109f3b513fca50f4144bb62981f6252",
+        "replacements": {
+          "REGISTRY_SHA256": {
+            "from": "REGISTRY_SHA256 = 'sha256:b28ff22d29d07454108232f7d1f10a7caa6017ecce2e6a747c2ec18c9eb128df'",
+            "to": "REGISTRY_SHA256 = 'sha256:5a4882f1360e9818420374a8711c0f2825cf57dca4dfbca13e90415c31ffa4ab'"
+          }
+        }
+      }
+    },
+    "tools/companions/coverage.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/coverage.py",
+      "sha256": "sha256:53f0797c54065b7ec578f1aa24afd0b7a96f070867a73c6d9ea6784121e8afb5",
+      "bytes": 19916,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/coverage.py",
+        "source_sha256": "sha256:53f0797c54065b7ec578f1aa24afd0b7a96f070867a73c6d9ea6784121e8afb5"
+      }
+    },
+    "tools/companions/dependence.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/dependence.py",
+      "sha256": "sha256:195c80c6b1b92513832b68a3d8829b6803b81e18d8a84df5c712b85cdbeb3e7b",
+      "bytes": 25353,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/dependence.py",
+        "source_sha256": "sha256:195c80c6b1b92513832b68a3d8829b6803b81e18d8a84df5c712b85cdbeb3e7b"
+      }
+    },
+    "tools/companions/envelope.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/envelope.py",
+      "sha256": "sha256:e49054a7809435107188534dab4ba9316946ac9ffdc31467000587e282c0fe6c",
+      "bytes": 6758,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/envelope.py",
+        "source_sha256": "sha256:e49054a7809435107188534dab4ba9316946ac9ffdc31467000587e282c0fe6c"
+      }
+    },
+    "tools/companions/errors.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/errors.py",
+      "sha256": "sha256:94f3c59b4d3e3d5aec94153a5bdd10c182d1025ebfdc60f6541a44e9ec900665",
+      "bytes": 762,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/errors.py",
+        "source_sha256": "sha256:94f3c59b4d3e3d5aec94153a5bdd10c182d1025ebfdc60f6541a44e9ec900665"
+      }
+    },
+    "tools/companions/execution.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/execution.py",
+      "sha256": "sha256:6262f60d0b338969b9e53d60da9e3c38706bae30c9931788d07230a41644311c",
+      "bytes": 14322,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/execution.py",
+        "source_sha256": "sha256:6262f60d0b338969b9e53d60da9e3c38706bae30c9931788d07230a41644311c"
+      }
+    },
+    "tools/companions/quantities.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/quantities.py",
+      "sha256": "sha256:48754c8b3e63106965d46507dea5d13621bf1c686114e4764f09b8d7edc9c1f0",
+      "bytes": 25693,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/quantities.py",
+        "source_sha256": "sha256:48754c8b3e63106965d46507dea5d13621bf1c686114e4764f09b8d7edc9c1f0"
+      }
+    },
+    "tools/companions/research.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/research.py",
+      "sha256": "sha256:4b6b68718101a4a4cce30bf31e15e57fdb548c1fc059ce716f95b4301aae8e58",
+      "bytes": 11625,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/research.py",
+        "source_sha256": "sha256:4b6b68718101a4a4cce30bf31e15e57fdb548c1fc059ce716f95b4301aae8e58"
+      }
+    },
+    "tools/companions/retention.py": {
+      "path": "public/standard-1/companions-derived/tools/companions/retention.py",
+      "sha256": "sha256:ab1099c7d962605076aacb8c0fc4880c7d3718a58fa2c7f52c785e2e015f288d",
+      "bytes": 6610,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/companions/retention.py",
+        "source_sha256": "sha256:ab1099c7d962605076aacb8c0fc4880c7d3718a58fa2c7f52c785e2e015f288d"
+      }
+    },
+    "tools/content_hash.py": {
+      "path": "public/standard-1/validator/tools/content_hash.py",
+      "sha256": "sha256:5e6b2924afba21fcb4200e0e347c930d5c5b7f855475e20fa27b4db862efe91c",
+      "bytes": 1233,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/content_hash.py",
+        "source_sha256": "sha256:5e6b2924afba21fcb4200e0e347c930d5c5b7f855475e20fa27b4db862efe91c"
+      }
+    },
+    "tools/converter_hash.py": {
+      "path": "public/standard-1/validator/tools/converter_hash.py",
+      "sha256": "sha256:a1a5ec9044d6cf7fd39952da55badab18af7ce3b84c59ccb4bf11c0b252a8422",
+      "bytes": 3561,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/converter_hash.py",
+        "source_sha256": "sha256:a1a5ec9044d6cf7fd39952da55badab18af7ce3b84c59ccb4bf11c0b252a8422"
+      }
+    },
+    "tools/native_pair_validation.py": {
+      "path": "public/standard-1/validator/tools/native_pair_validation.py",
+      "sha256": "sha256:ba3fcfffd05e7d5d098a120d8bd303fd455fe84adce5cdbeed560515c391f7a5",
+      "bytes": 16129,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/native_pair_validation.py",
+        "source_sha256": "sha256:ba3fcfffd05e7d5d098a120d8bd303fd455fe84adce5cdbeed560515c391f7a5"
+      }
+    },
+    "tools/public_inputs.py": {
+      "path": "public/standard-1/validator/tools/public_inputs.py",
+      "sha256": "sha256:10a915642f245e1d5b1f8f13d04fec300961d76aa4ef774c6af453e6979a3904",
+      "bytes": 4956,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/public_inputs.py",
+        "source_sha256": "sha256:10a915642f245e1d5b1f8f13d04fec300961d76aa4ef774c6af453e6979a3904"
+      }
+    },
+    "tools/strict_dates.py": {
+      "path": "public/standard-1/validator/tools/strict_dates.py",
+      "sha256": "sha256:a91b4513e3ec302403f00abbd2b15359af4f22c835defd33eb855a54fbb0531c",
+      "bytes": 2265,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/strict_dates.py",
+        "source_sha256": "sha256:a91b4513e3ec302403f00abbd2b15359af4f22c835defd33eb855a54fbb0531c"
+      }
+    },
+    "tools/strict_json.py": {
+      "path": "public/standard-1/validator/tools/strict_json.py",
+      "sha256": "sha256:c5cf7dfac5aabf599ec1614610a59a8fea426168e4b254f5a2f6adbe1611ed9e",
+      "bytes": 774,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/strict_json.py",
+        "source_sha256": "sha256:c5cf7dfac5aabf599ec1614610a59a8fea426168e4b254f5a2f6adbe1611ed9e"
+      }
+    },
+    "tools/validate.py": {
+      "path": "public/standard-1/validator/tools/validate.py",
+      "sha256": "sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194",
+      "bytes": 2083,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/validate.py",
+        "source_sha256": "sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194"
+      }
+    },
+    "vocabularies/hallmarks-1.json": {
+      "path": "vocabularies/hallmarks-1.json",
+      "sha256": "sha256:798eddf6505f312ba3cdb900c7a935f9a2aca92d6f0226d961998e1ede1e79f9",
+      "bytes": 1125,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/hallmarks-1.json",
+        "source_sha256": "sha256:798eddf6505f312ba3cdb900c7a935f9a2aca92d6f0226d961998e1ede1e79f9"
+      }
+    },
+    "vocabularies/heuristics-1.json": {
+      "path": "vocabularies/heuristics-1.json",
+      "sha256": "sha256:ef18bd7539c4cf06878be8720cbab9e541d5d41f0c0e369a0274bd1b07e7f5ef",
+      "bytes": 2289,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/heuristics-1.json",
+        "source_sha256": "sha256:ef18bd7539c4cf06878be8720cbab9e541d5d41f0c0e369a0274bd1b07e7f5ef"
+      }
+    },
+    "vocabularies/licence-refs-1.json": {
+      "path": "vocabularies/licence-refs-1.json",
+      "sha256": "sha256:6f2fa6a9082e505fca4235709c16d76ec98d5efe4aa00b6ae4334c22960e0e99",
+      "bytes": 566,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/licence-refs-1.json",
+        "source_sha256": "sha256:6f2fa6a9082e505fca4235709c16d76ec98d5efe4aa00b6ae4334c22960e0e99"
+      }
+    },
+    "vocabularies/predicates-1.json": {
+      "path": "vocabularies/predicates-1.json",
+      "sha256": "sha256:1f4ea70f6f0ed53e79ee08b0e1ad6f8a1f13016ad7df0a7b75d43acd10b7c22a",
+      "bytes": 1342,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/predicates-1.json",
+        "source_sha256": "sha256:1f4ea70f6f0ed53e79ee08b0e1ad6f8a1f13016ad7df0a7b75d43acd10b7c22a"
+      }
+    },
+    "vocabularies/profiles-1.json": {
+      "path": "vocabularies/profiles-1.json",
+      "sha256": "sha256:5c7f2b59712a38c9c03ecfed9ceebe782b0c43b6ac60485ab44396b6e1e681cc",
+      "bytes": 1486,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/profiles-1.json",
+        "source_sha256": "sha256:5c7f2b59712a38c9c03ecfed9ceebe782b0c43b6ac60485ab44396b6e1e681cc"
+      }
+    },
+    "vocabularies/profiles-2.json": {
+      "path": "vocabularies/profiles-2.json",
+      "sha256": "sha256:e40ba488b995447a111acb8ac1c010f07cb16f8130f169d65f69b8d7d34ffd0c",
+      "bytes": 2790,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/profiles-2.json",
+        "source_sha256": "sha256:e40ba488b995447a111acb8ac1c010f07cb16f8130f169d65f69b8d7d34ffd0c"
+      }
+    },
+    "vocabularies/terms-1.json": {
+      "path": "vocabularies/terms-1.json",
+      "sha256": "sha256:ae1fa7117cfe453baabbb4d6e646d47f4b7b9e533b5f0186a4e02c2b0a487dab",
+      "bytes": 5607,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "vocabularies/terms-1.json",
+        "source_sha256": "sha256:ae1fa7117cfe453baabbb4d6e646d47f4b7b9e533b5f0186a4e02c2b0a487dab"
+      }
+    }
+  },
+  "limits": [
+    "Invented examples only; no source verification or scientific acceptance.",
+    "The renderer definition and selector are public-input identities, not the accepted private pair association. Old ledger/proof identities are not carried.",
+    "The public-derived companion tree accepts only the public registry. Its implementation identity includes the new expected-registry constant; the original default is unchanged.",
+    "This manifest selects inputs, not a filtered test-discovery or publication policy. No implicit fallback or post-seal changes."
+  ]
+}
