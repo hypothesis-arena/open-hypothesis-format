@@ -411,3 +411,80 @@ def test_explicit_consumer_cannot_silently_read_valid_default_inputs(tmp_path, c
     else:
         assert build_field_reference.check(tmp_path, profile=name) == ['Public field reference is stale']
         assert build_field_reference.check(tmp_path) == []
+
+
+def test_logical_file_directory_alias_refuses_after_valid_input_reads(tmp_path):
+    first, second = b'{"invented":1}', b'{"invented":2}'
+    def change(data):
+        for logical, physical, raw in (
+                ('X', 'alias-source-one.json', first),
+                ('X/Y', 'alias-source-two.json', second)):
+            data['artifacts'][logical] = {
+                'path': physical, 'sha256': digest(raw), 'bytes': len(raw),
+                'role': 'synthetic', 'origin': {'kind': 'invented_alias_control'}}
+    name = mutated_profile(tmp_path, change)
+    (tmp_path / 'alias-source-one.json').write_bytes(first)
+    (tmp_path / 'alias-source-two.json').write_bytes(second)
+    # Identical valid bytes and distinct physical files pass when the logical
+    # names are siblings. Only X + X/Y introduces the directory alias.
+    sibling = json.loads((tmp_path / name).read_bytes())
+    sibling['artifacts']['Y'] = sibling['artifacts'].pop('X/Y')
+    (tmp_path / 'siblings.json').write_text(json.dumps(sibling))
+    control = InputProfile(tmp_path, 'siblings.json')
+    assert control.read('X') == first and control.read('Y') == second
+    with pytest.raises(ProfileError, match='File/directory alias'):
+        InputProfile(tmp_path, name)
+
+
+def complete_registry_inputs(registry_bytes, root):
+    registry = json.loads(registry_bytes)
+    sources = {key: (root / record['path']).read_bytes()
+               for key, record in registry['source_files'].items()}
+    policies = {key: (root / record['path']).read_bytes()
+                for key, record in registry['profiles'].items()}
+    return sources, policies
+
+
+@pytest.mark.parametrize('entrypoint', ['constructor', 'from_repo'])
+@pytest.mark.parametrize('foreign', ['private', 'tampered_public'])
+def test_derived_context_digest_refusal_has_complete_matching_inputs(
+        public_companions, entrypoint, foreign):
+    view, modules = public_companions
+    Context = modules['context'].Context
+    public = (view / 'spec/companion-policies/context-1.json').read_bytes()
+    sources, policies = complete_registry_inputs(public, view)
+    accepted = Context(public, sources, policies)
+    assert accepted.identity['registry_sha256'] == digest(public)
+    assert Context.from_repo(view).identity == accepted.identity
+    if foreign == 'private':
+        wrong_root = ROOT
+        wrong = (ROOT / 'spec/companion-policies/context-1.json').read_bytes()
+    else:
+        wrong_root = view
+        changed = json.loads(public)
+        changed['release'] = 'invented-tampered-release'
+        wrong = json.dumps(changed).encode()
+        (view / 'spec/companion-policies/context-1.json').write_bytes(wrong)
+    # Every remaining source/policy digest matches this registry. Empty maps or
+    # mismatched public/private catalogues must not mask a missing digest gate.
+    sources, policies = complete_registry_inputs(wrong, wrong_root)
+    assert digest(wrong) != digest(public)
+    with pytest.raises(ValueError, match='COMPANION_CONTEXT') as failure:
+        if entrypoint == 'constructor':
+            Context(wrong, sources, policies)
+        else:
+            Context.from_repo(wrong_root)
+    assert failure.value.code == 'COMPANION_CONTEXT'
+
+
+def test_original_context_rejects_public_registry_with_complete_inputs(public_companions):
+    from tools.companions.context import Context
+    view, _ = public_companions
+    private = (ROOT / 'spec/companion-policies/context-1.json').read_bytes()
+    sources, policies = complete_registry_inputs(private, ROOT)
+    assert Context(private, sources, policies).identity == Context.from_repo(ROOT).identity
+    public = (view / 'spec/companion-policies/context-1.json').read_bytes()
+    sources, policies = complete_registry_inputs(public, view)
+    with pytest.raises(ValueError, match='COMPANION_CONTEXT') as failure:
+        Context(public, sources, policies)
+    assert failure.value.code == 'COMPANION_CONTEXT'
