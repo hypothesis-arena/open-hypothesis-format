@@ -139,31 +139,31 @@ def run():
     check('I07','same-unit-chain-equivalence',lambda:expect(status(d,a)=='alias_shared'))
     ent(d,'c2')['kind']='dataset';refuse('B08','cross-kind-alias',lambda:api.validate(d,a,policy),'cross_kind_alias')
     d,a=fx.case(policy,'shared');add(d,'repeated_use','u1','u2')
-    check('D01','explicit-reanalysis-repeated-use',lambda:expect(status(d,a)=='shared_declared_unit'))
+    check('case_a','explicit-reanalysis-repeated-use',lambda:expect(status(d,a)=='shared_declared_unit'))
     d,a=fx.case(policy);add(d,'repeated_use','u1','u2');refuse('B08','repeated-use-needs-common-unit',lambda:api.validate(d,a,policy),'repeated_use')
     d,a=fx.case(policy);d['entities'].append(fx.entity('root'));add(d,'derived_from','c1','root');add(d,'derived_from','c2','root')
     lineage=report(d,a);check('O03','common-ancestor-only-potential',lambda:expect(lineage['pair_status']=='shared_ancestor_potential'))
     for kind in ('dataset','experiment'):
         d,a=fx.case(policy);ent(d,'c1')['kind']=kind;ent(d,'c2')['kind']=kind;d['entities'].append(fx.entity('root'));add(d,'derived_from','c1','root');add(d,'derived_from','c2','root')
-        check('D08','shared-controls-or-repeated-data-'+kind,lambda d=d,a=a:expect(status(d,a)=='shared_ancestor_potential'))
+        check('case_b','shared-controls-or-repeated-data-'+kind,lambda d=d,a=a:expect(status(d,a)=='shared_ancestor_potential'))
     d,a=fx.case(policy);ent(d,'c1').update(identifier='D',version='v1');ent(d,'c2').update(identifier='D',version='v2');add(d,'derived_from','c2','c1')
-    check('D02','new-dataset-release-is-lineage-not-independence',lambda:expect(status(d,a)=='shared_ancestor_potential'))
+    check('case_c','new-dataset-release-is-lineage-not-independence',lambda:expect(status(d,a)=='shared_ancestor_potential'))
     d,a=fx.case(policy);ent(d,'c1').update(namespace='trial',identifier='T/arm-A');ent(d,'c2').update(namespace='trial',identifier='T/arm-B')
-    check('D06','different-arms-no-inference',lambda:expect(status(d,a)=='no_basis_unknown'))
+    check('case_d','different-arms-no-inference',lambda:expect(status(d,a)=='no_basis_unknown'))
     d,a=fx.case(policy);d['uses'][1]['publications']=copy.deepcopy(d['uses'][0]['publications'])
-    check('D07','common-publication-lab-does-not-create-cohort',lambda:expect(status(d,a)=='no_basis_unknown'))
+    check('case_e','common-publication-lab-does-not-create-cohort',lambda:expect(status(d,a)=='no_basis_unknown'))
     d,a=fx.case(policy);d['entities'].append(fx.entity('common'));d['uses'][0]['data_units'].append('common');d['uses'][1]['data_units'].append('common');d['uses'][1]['origin_state']='partial'
-    check('D03','mixed-origins-known-reuse-retained',lambda:expect(status(d,a)=='shared_declared_unit' and report(d,a)['coverage']['right']=='partial'))
+    check('case_f','mixed-origins-known-reuse-retained',lambda:expect(status(d,a)=='shared_declared_unit' and report(d,a)['coverage']['right']=='partial'))
     check('U03','partial-unknown-remainder-not-cleared',lambda:expect(report(d,a)['coverage']['right']=='partial'))
     d,a=fx.case(policy,'unknown');ent(d,'p1')['provenance']['raw_statement']='Invented meta-analysis of partially known studies.'
-    check('D04','meta-publication-not-primary-unit',lambda:expect(status(d,a)=='no_basis_unknown'))
+    check('case_g','meta-publication-not-primary-unit',lambda:expect(status(d,a)=='no_basis_unknown'))
     d['uses'][0]['origin_state']='partial';d['uses'][0]['data_units']=['c1'];d['uses'][0]['publications'][0]['role']='cites';d['uses'][1]['origin_state']='known';d['uses'][1]['data_units']=['c1']
-    check('D05','review-cites-same-observations',lambda:expect(status(d,a)=='shared_declared_unit'))
+    check('case_h','review-cites-same-observations',lambda:expect(status(d,a)=='shared_declared_unit'))
     for extent in ('full','partial','unknown'):
         d,a=fx.case(policy);add(d,'overlap',extent=extent)
         check('O01','explicit-overlap-'+extent,lambda d=d,a=a,extent=extent:expect(status(d,a)=='declared_overlap_'+extent))
         d['uses'][0]['origin_state']='partial'
-        check('D03','partial-inventory-overlap-aggregate-unknown-'+extent,lambda d=d,a=a:expect(status(d,a)=='declared_overlap_unknown'))
+        check('case_f','partial-inventory-overlap-aggregate-unknown-'+extent,lambda d=d,a=a:expect(status(d,a)=='declared_overlap_unknown'))
     d,a=fx.case(policy);add(d,'overlap',extent='full');add(d,'overlap',extent='unknown')
     check('O01','unknown-extent-not-contradictory-known-extent',lambda:expect(status(d,a)=='declared_overlap_full'))
     for relation in ('overlap','disjoint'):

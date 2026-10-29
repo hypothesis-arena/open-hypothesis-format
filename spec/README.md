@@ -278,7 +278,7 @@ The values checked by resolution are NCBI Taxonomy ids (`predictions[].system.ta
 
 **Data availability.** In a 1.2 card an evidence line may have `data_availability`: whether the data on which the line rests can be obtained, as the source states it. `availability` is `public`, `on_request` or `not_available`; `restriction` says what limits access, and `route`, required for `on_request`, says how the data are obtained. It is checked against its passage.
 
-**An entry of the reference list.** A source record may name an entry of the source's own reference list, for example `XML .//ref[@id='r7']` in a JATS document, as it may name a paragraph. A value whose basis is the cited work, such as the independence group of a line that cites observations of that work, then has that entry as its `src`, so it is checked against the entry and not against the paragraph that carries only the citation marker. The locator is a string; the format does not parse it.
+**An entry of the reference list.** A source record may name an entry of the source's own reference list, for example `XML .//ref[@id='link_alpha']` in a JATS document, as it may name a paragraph. A value whose basis is the cited work, such as the independence group of a line that cites observations of that work, then has that entry as its `src`, so it is checked against the entry and not against the paragraph that carries only the citation marker. The locator is a string; the format does not parse it.
 
 A 1.0 or 1.1 card has neither `claim_author_coi` nor `data_availability`, and no gap on them.
 
