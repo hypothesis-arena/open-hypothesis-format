@@ -337,13 +337,13 @@ def check_contracts(schema,text,index,relation_schema):
     for key in expected:
         if key not in entries or entries[key].get('role')!='field':raise CoverageGap('UNDOCUMENTED_REQUIRED_FIELD '+key)
     root_entry=entries.get('type:card')
-    if root_entry is None or root_entry.get('shape')!=card_shape(schema):raise CoverageGap('ROOT_RECORD_CONTRACT_CHANGED')
+    if root_entry is None or canonical(root_entry.get('shape'))!=canonical(card_shape(schema)):raise CoverageGap('ROOT_RECORD_CONTRACT_CHANGED')
     for key,variants in expected.items():
-        if entries[key].get('variants')!=variants:raise CoverageGap('FIELD_APPLICABILITY_OR_SHAPE_CHANGED '+key)
+        if canonical(entries[key].get('variants'))!=canonical(variants):raise CoverageGap('FIELD_APPLICABILITY_OR_SHAPE_CHANGED '+key)
     for pointer_,node in inventory.references.items():
         key='type:'+('root' if pointer_=='#' else pointer_[2:])
         if key not in entries or entries[key].get('role')!='type':raise CoverageGap('UNDOCUMENTED_REACHABLE_TYPE '+key)
-        if entries[key].get('shape')!=shape(node):raise CoverageGap('TYPE_REPRESENTATION_CHANGED '+key)
+        if canonical(entries[key].get('shape'))!=canonical(shape(node)):raise CoverageGap('TYPE_REPRESENTATION_CHANGED '+key)
     for cycle in inventory.cycles:
         key='type:'+('root' if cycle['ref']=='#' else cycle['ref'][2:])
         if entries.get(key,{}).get('recursive') is not True:raise CoverageGap('UNDOCUMENTED_RECURSION '+key)

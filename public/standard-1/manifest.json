@@ -511,13 +511,13 @@
     },
     "tools/check_spec_coverage.py": {
       "path": "public/standard-1/validator/tools/check_spec_coverage.py",
-      "sha256": "sha256:0f43ef50249159613b66e9a1f9bcd3f410e1f9388560f1de80c55fa44f6fddbb",
-      "bytes": 23933,
+      "sha256": "sha256:960b9e5356bbc2d0a2ae7f20bfb557980f9f2fd1924681632ca0a2588ac46a01",
+      "bytes": 23999,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/check_spec_coverage.py",
-        "source_sha256": "sha256:0f43ef50249159613b66e9a1f9bcd3f410e1f9388560f1de80c55fa44f6fddbb"
+        "source_sha256": "sha256:960b9e5356bbc2d0a2ae7f20bfb557980f9f2fd1924681632ca0a2588ac46a01"
       }
     },
     "tools/companions/__init__.py": {

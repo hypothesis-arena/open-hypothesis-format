@@ -559,6 +559,16 @@ def test_source_objects_in_array_items_have_their_own_reusable_form(contract):
     assert any(path in contract['index']['entries'][owner]['using_fields'] for owner in owners)
 
 
+def test_boolean_cannot_replace_a_numeric_type_constraint_even_with_reworded_prose(contract):
+    key = 'type:$defs/Logical:SourceText'
+    entry = contract['index']['entries'][key]
+    assert type(entry['shape']['minLength']) is int and entry['shape']['minLength'] == 1
+    entry['shape']['minLength'] = True
+    rewrite_paragraph(contract, key, 'Representation', lambda _: reuse.representation(key, entry))
+    with pytest.raises(coverage.CoverageGap, match=r'^TYPE_REPRESENTATION_CHANGED '):
+        check(contract)
+
+
 @pytest.mark.parametrize('link', coverage.PROSE_FILES + ['serialized-field-contracts.json'])
 def test_each_contract_source_must_be_named_in_normative_readme(contract, tmp_path, link):
     (tmp_path / 'spec').mkdir()
