@@ -805,7 +805,7 @@ def test_a_1_1_card_has_neither(path, card):  # M1b, M2b
 
 def test_a_source_record_may_name_an_entry_of_the_reference_list():  # P5
     card = as_1_2(PETO)
-    card['added']['sources']['ref_r7'] = dict(card['added']['sources']['peto'], locator="XML .//ref[@id='r7']")
+    card['added']['sources']['ref_r7'] = dict(card['added']['sources']['peto'], locator="XML .//ref[@id='link_alpha']")
     card['added']['layers']['evidence']['lines'][ZIMS]['data_availability'] = {
         'value': {'availability': 'public'}, 'src': 'ref_r7'}
     assert not validation_errors(SCHEMA, card)

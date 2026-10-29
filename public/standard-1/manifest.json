@@ -187,13 +187,13 @@
     },
     "spec/README.md": {
       "path": "spec/README.md",
-      "sha256": "sha256:ea61e71827d17abbf3c687aa729e5f7ca1b28bf8ede212cef53d51b13b85522b",
-      "bytes": 49044,
+      "sha256": "sha256:96ded2c902a26a562ca2ce82cbd24310f0cf1cd635103609da947b0f7ed9e867",
+      "bytes": 49052,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/README.md",
-        "source_sha256": "sha256:ea61e71827d17abbf3c687aa729e5f7ca1b28bf8ede212cef53d51b13b85522b"
+        "source_sha256": "sha256:96ded2c902a26a562ca2ce82cbd24310f0cf1cd635103609da947b0f7ed9e867"
       }
     },
     "spec/companion-policies/applicability-1.json": {
