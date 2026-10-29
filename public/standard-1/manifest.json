@@ -368,24 +368,24 @@
     },
     "spec/serialized-field-contracts.json": {
       "path": "spec/serialized-field-contracts.json",
-      "sha256": "sha256:fed60c8b04ee0890f3ab4d7eec6412d00908f54c86b94437298849217fca30f1",
-      "bytes": 803652,
+      "sha256": "sha256:ec29ba3da3e9797300afa5ad5a82da7a7a52b940037d6780b0e284a6970d0fa5",
+      "bytes": 5010552,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-field-contracts.json",
-        "source_sha256": "sha256:fed60c8b04ee0890f3ab4d7eec6412d00908f54c86b94437298849217fca30f1"
+        "source_sha256": "sha256:ec29ba3da3e9797300afa5ad5a82da7a7a52b940037d6780b0e284a6970d0fa5"
       }
     },
     "spec/serialized-fields.md": {
       "path": "spec/serialized-fields.md",
-      "sha256": "sha256:ce72c5456628d0007fd9408160863443cca61488d98d7d13134c725f208a93e6",
-      "bytes": 349823,
+      "sha256": "sha256:55044383f9608031eb265205e97e591afd150cb9a105062c289b1c773d11257f",
+      "bytes": 4472338,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-fields.md",
-        "source_sha256": "sha256:ce72c5456628d0007fd9408160863443cca61488d98d7d13134c725f208a93e6"
+        "source_sha256": "sha256:55044383f9608031eb265205e97e591afd150cb9a105062c289b1c773d11257f"
       }
     },
     "tools/__init__.py": {
@@ -511,13 +511,13 @@
     },
     "tools/check_spec_coverage.py": {
       "path": "public/standard-1/validator/tools/check_spec_coverage.py",
-      "sha256": "sha256:459bbea09e0dc46be22fae8ba96193b18c4ac8b9bdda444952ce5274d4eacf76",
-      "bytes": 21811,
+      "sha256": "sha256:fb0a3d4ca6c46cd9e0dbb01389cff356a70e9b0760ed42f06b405ff9287914b2",
+      "bytes": 22555,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/check_spec_coverage.py",
-        "source_sha256": "sha256:459bbea09e0dc46be22fae8ba96193b18c4ac8b9bdda444952ce5274d4eacf76"
+        "source_sha256": "sha256:fb0a3d4ca6c46cd9e0dbb01389cff356a70e9b0760ed42f06b405ff9287914b2"
       }
     },
     "tools/companions/__init__.py": {
@@ -821,6 +821,17 @@
         "kind": "byte_identical",
         "source_path": "vocabularies/terms-1.json",
         "source_sha256": "sha256:ae1fa7117cfe453baabbb4d6e646d47f4b7b9e533b5f0186a4e02c2b0a487dab"
+      }
+    },
+    "tools/spec_applicability.py": {
+      "path": "public/standard-1/validator/tools/spec_applicability.py",
+      "sha256": "sha256:4fe03d71a6dc507c956add856fd0c8c74bd1e14b94c0500e2cc010ef219cd71f",
+      "bytes": 14110,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/spec_applicability.py",
+        "source_sha256": "sha256:4fe03d71a6dc507c956add856fd0c8c74bd1e14b94c0500e2cc010ef219cd71f"
       }
     }
   },

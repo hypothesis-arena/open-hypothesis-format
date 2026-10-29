@@ -6,6 +6,7 @@ import pytest
 
 from tools import check_spec_coverage as coverage
 from tools.public_inputs import PUBLIC_PROFILE, selected_view
+from tools.spec_applicability import build_applicability, render_applicability, predicate_text
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -259,10 +260,23 @@ def test_recursion_requires_an_explicit_documented_type_contract():
         text += '\n## ' + entry['role'].title() + ' `' + key + '`\n\n' + '\n\n'.join(
             k + ': ' + v for k, v in paragraphs.items()) + '\n'
     relation = {'$id': 'ohf:hypothesis-relations@1', 'properties': {'edges': {'type': 'array'}}}
-    index = {'format': 'ohf-spec-field-contracts/1', 'entries': entries}
+    index = {'format': 'ohf-spec-field-contracts/1', 'entries': entries, 'applicability': {}}
     with pytest.raises(coverage.CoverageGap, match=r'^UNDOCUMENTED_RECURSION type:\$defs/Node$'):
         coverage.check_contracts(schema, text, index, relation)
     entries['type:$defs/Node']['recursive'] = True
+    inventory = coverage.Inventory(schema).run()
+    facts, paths = build_applicability(inventory)
+    index['applicability'] = facts
+    for key, selected in paths.items():
+        entry = entries[key]
+        old = 'Applicability: ' + entry.get('test_old_applicability', 'Only a supplied object selects this recursive form.')
+        new = render_applicability(selected, facts, entry['role'])
+        start = text.index('## ' + entry['role'].title() + ' `' + key + '`')
+        end = text.find('\n## ', start + 5)
+        end = len(text) if end < 0 else end
+        text = text[:start] + text[start:end].replace(old, 'Applicability: ' + new) + text[end:]
+        entry['applicability_paths'] = selected
+        entry['content_sha256']['Applicability'] = coverage.digest(new)
     assert coverage.check_contracts(schema, text, index, relation).cycles
 
 
@@ -284,6 +298,117 @@ def test_allof_and_reference_sibling_requirements_are_both_retained():
 def test_unhandled_nested_negation_refuses_instead_of_silently_losing_context():
     with pytest.raises(coverage.CoverageGap, match=r'^UNSUPPORTED_NESTED_NEGATION #/not$'):
         coverage.Inventory({'not': {'not': {'required': ['value']}}}).run()
+
+
+def replace_applicability(contract, key, transform):
+    """A paired poison updates the hash, so a hash pin cannot kill it."""
+    import re
+    start = contract['text'].index('## Field `' + key + '`')
+    end = contract['text'].find('\n## ', start + 5)
+    end = len(contract['text']) if end < 0 else end
+    block = contract['text'][start:end]
+    match = re.search(r'^Applicability: ([^\n]*(?:\n[^\n]+)*)', block, re.M)
+    assert match
+    new = transform(match.group(1))
+    assert new != match.group(1)
+    contract['text'] = contract['text'][:start] + block[:match.start(1)] + new + block[match.end(1):] + contract['text'][end:]
+    contract['index']['entries'][key]['content_sha256']['Applicability'] = coverage.digest(new)
+
+
+@pytest.mark.parametrize('property_', ['Formats', 'Containment', 'Requiredness', 'Prohibitions'])
+def test_wrong_applicability_property_refuses_even_with_updated_paragraph_hash(contract, property_):
+    import re
+    key = 'record:author.generator/kind'
+    replace_applicability(contract, key, lambda text: re.sub(
+        r'^- ' + property_ + r': .+$', '- ' + property_ + ': Incorrect declared property.', text, flags=re.M))
+    with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_APPLICABILITY_PROPERTY_CHANGED .* ' + property_ + '$'):
+        check(contract)
+
+
+def test_old_generic_applicability_with_new_hash_is_not_a_description(contract):
+    replace_applicability(contract, 'record:author.generator/kind', lambda _: (
+        'Required only for a supplied object in a matching indexed form. An optional parent is not made mandatory by its children.'))
+    with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_APPLICABILITY_PROPERTY_SYNTAX '):
+        check(contract)
+
+
+@pytest.mark.parametrize('property_', ['formats', 'containment', 'requiredness', 'prohibitions'])
+def test_changed_index_property_cannot_redeclare_schema_applicability(contract, property_):
+    path = 'author.generator.kind'
+    contract['index']['applicability'][path][property_] = ['incorrect property']
+    with pytest.raises(coverage.CoverageGap, match=r'^APPLICABILITY_PROPERTY_CHANGED ' + path + ' ' + property_ + '$'):
+        check(contract)
+
+
+def test_generator_kind_reader_can_follow_required_parents_and_formats(contract):
+    facts = contract['index']['applicability']['author.generator.kind']
+    assert facts['formats'] == ['1.0', '1.1', '1.2', '1.3', '1.4']
+    assert [v['path'] for v in facts['containment']] == ['$', 'author', 'author.generator']
+    assert [v['presence']['kind'] for v in facts['containment']] == ['root', 'required_by_forms', 'required_by_forms']
+    assert facts['requiredness']['kind'] == 'required_by_forms'
+    assert all(not item['conditions'] and not item['choices'] and not item['dependencies']
+               for item in facts['requiredness']['rules'])
+    assert not facts['prohibitions']
+    key = 'record:author.generator/kind'
+    start = contract['text'].index('## Field `' + key + '`')
+    end = contract['text'].find('\n## ', start + 5)
+    text = contract['text'][start:end]
+    assert '`author` is required' in text and '`author.generator` is required' in text
+    assert '`author.generator.kind` is required' in text
+
+
+def test_concrete_formats_account_for_ancestor_prohibitions_and_forced_types():
+    schema = {'properties': {'standard_version': {'enum': ['1.0', '1.4']},
+        'record': {'type': 'object', 'properties': {'value': {'type': ['object', 'string'],
+            'properties': {'number': {'type': 'string'}}, 'required': ['number']},
+            'extra': {'type': 'object', 'properties': {'id': {}}, 'required': ['id']}}}},
+        'if': {'properties': {'standard_version': {'const': '1.0'}}, 'required': ['standard_version']},
+        'then': {'properties': {'record': {'not': {'required': ['extra']},
+                    'properties': {'value': {'type': 'string'}}}}}}
+    facts, _ = build_applicability(coverage.Inventory(schema).run())
+    assert facts['record.value.number']['formats'] == ['1.4']
+    assert facts['record.extra.id']['formats'] == ['1.4']
+    assert facts['record.extra.id']['containment'][1]['presence']['kind'] == 'optional'
+    assert facts['record.extra.id']['prohibitions'][0]['at'] == 'record'
+
+
+def test_conditional_requiredness_names_then_else_and_dependency_triggers():
+    schema = {'properties': {'standard_version': {'enum': ['1.4']}},
+              'if': {'required': ['selector']}, 'then': {'required': ['on']},
+              'else': {'required': ['off']}, 'dependentRequired': {'trigger': ['linked']}}
+    facts, _ = build_applicability(coverage.Inventory(schema).run())
+    on = facts['on']['requiredness']['rules'][0]['conditions'][0]
+    off = facts['off']['requiredness']['rules'][0]['conditions'][0]
+    assert on == {'at': '$', 'predicate': {'required': ['selector']}, 'branch': 'then'}
+    assert off == {**on, 'branch': 'else'}
+    assert facts['linked']['requiredness']['rules'][0]['dependencies'] == [{'at': '$', 'member': 'trigger'}]
+
+
+def test_not_required_conjunction_does_not_falsely_prohibit_each_member():
+    schema = {'properties': {'standard_version': {'enum': ['1.4']}}, 'required': ['a'],
+              'not': {'required': ['a', 'b']}}
+    facts, _ = build_applicability(coverage.Inventory(schema).run())
+    assert facts['a']['formats'] == ['1.4']
+    assert facts['a']['prohibitions'][0]['predicate'] == {'required': ['a', 'b']}
+
+
+def test_predicate_wording_is_stable_after_canonical_index_roundtrip():
+    node = {'properties': {'z': {'const': 'last'}, 'a': {'const': 'first'}},
+            'selectors': {'y': {'const': 'right'}, 'b': {'const': 'left'}}}
+    retained = json.loads(coverage.canonical(node))
+    assert predicate_text(node, 'record') == predicate_text(retained, 'record')
+
+
+def test_boolean_cannot_alias_a_numeric_applicability_branch(contract):
+    for path, fact in contract['index']['applicability'].items():
+        for rule in fact['requiredness']['rules']:
+            for choice in rule['choices']:
+                if type(choice['option']) is int and choice['option'] in (0, 1):
+                    choice['option'] = bool(choice['option'])
+                    with pytest.raises(coverage.CoverageGap, match=r'^APPLICABILITY_PROPERTY_CHANGED .* requiredness$'):
+                        check(contract)
+                    return
+    pytest.fail('No actual branch selector was exercised')
 
 
 @pytest.mark.parametrize('link', ['serialized-fields.md', 'serialized-field-contracts.json'])

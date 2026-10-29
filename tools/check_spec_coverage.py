@@ -47,6 +47,9 @@ class Inventory:
         self.references={}
         self.versions=tuple(schema.get('properties',{}).get('standard_version',{}).get('enum',[]))
         self.version_clauses=[]
+        self.instances=[]
+        self.reference_uses=[]
+        self.prohibitions=[]
 
     def resolve(self,ref):
         if ref=='#':return self.schema,()
@@ -78,6 +81,8 @@ class Inventory:
         return 'record:'+path_text(normalized),path
 
     def walk(self,node,path=(),location=(),context=Context()):
+        if context.mode=='positive':
+            self.instances.append({'path':path_text(path),'node':node,'context':context})
         if isinstance(node,bool):return
         if not isinstance(node,dict):raise CoverageGap('SCHEMA_NODE_NOT_OBJECT '+pointer(location))
         unknown=set(node)-KNOWN
@@ -86,6 +91,8 @@ class Inventory:
         if '$ref' in node:
             ref=node['$ref'];target,parts=self.resolve(ref)
             identity=pointer(parts);self.references[identity]=target
+            if context.mode=='positive':
+                self.reference_uses.append({'path':path_text(path),'ref':identity,'context':context})
             if identity in context.refs:
                 self.cycles.append({'path':path_text(path),'ref':identity,'context':context})
             else:
@@ -158,6 +165,8 @@ class Inventory:
             raise CoverageGap('CONDITIONAL_WITHOUT_IF '+pointer(location))
         if 'not' in node:
             if context.mode=='prohibition':raise CoverageGap('UNSUPPORTED_NESTED_NEGATION '+pointer(location))
+            if context.mode=='positive':
+                self.prohibitions.append({'path':path_text(path),'node':node['not'],'context':context})
             self.walk(node['not'],path,location+('not',),replace(context,mode='prohibition'))
         if 'propertyNames' in node:
             self.walk(node['propertyNames'],path+('{name}',),location+('propertyNames',),replace(context,mode='predicate'))
@@ -271,7 +280,7 @@ def expected_fields(inventory):
 
 BLOCK=re.compile(r'^## (Field|Type|Relation) `([^`]+)`\s*\n(.*?)(?=^## |\Z)',re.M|re.S)
 def parse_entries(text,index):
-    if not isinstance(index,dict) or set(index)!={'format','entries'} or index['format']!='ohf-spec-field-contracts/1':
+    if not isinstance(index,dict) or set(index)!={'format','entries','applicability'} or index['format']!='ohf-spec-field-contracts/1':
         raise CoverageGap('ENTRY_INDEX_FORMAT')
     if not isinstance(index['entries'],dict):raise CoverageGap('ENTRY_INDEX_NOT_OBJECT')
     result={}
@@ -333,6 +342,11 @@ def check_contracts(schema,text,index,relation_schema):
     for cycle in inventory.cycles:
         key='type:'+('root' if cycle['ref']=='#' else cycle['ref'][2:])
         if entries.get(key,{}).get('recursive') is not True:raise CoverageGap('UNDOCUMENTED_RECURSION '+key)
+    if __package__:
+        from .spec_applicability import check_applicability
+    else:
+        from spec_applicability import check_applicability
+    check_applicability(inventory,entries,index['applicability'],CoverageGap)
     return inventory
 
 def check_root(root):
