@@ -187,13 +187,13 @@
     },
     "spec/README.md": {
       "path": "spec/README.md",
-      "sha256": "sha256:96ded2c902a26a562ca2ce82cbd24310f0cf1cd635103609da947b0f7ed9e867",
-      "bytes": 49052,
+      "sha256": "sha256:1845fd569f1a7f9ede5b5cae8c716548387e373fdda2a57a73739c07404e61ba",
+      "bytes": 49274,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/README.md",
-        "source_sha256": "sha256:96ded2c902a26a562ca2ce82cbd24310f0cf1cd635103609da947b0f7ed9e867"
+        "source_sha256": "sha256:1845fd569f1a7f9ede5b5cae8c716548387e373fdda2a57a73739c07404e61ba"
       }
     },
     "spec/companion-policies/applicability-1.json": {
@@ -366,6 +366,28 @@
         "profile": "ohf-public-standard@1"
       }
     },
+    "spec/serialized-field-contracts.json": {
+      "path": "spec/serialized-field-contracts.json",
+      "sha256": "sha256:fed60c8b04ee0890f3ab4d7eec6412d00908f54c86b94437298849217fca30f1",
+      "bytes": 803652,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/serialized-field-contracts.json",
+        "source_sha256": "sha256:fed60c8b04ee0890f3ab4d7eec6412d00908f54c86b94437298849217fca30f1"
+      }
+    },
+    "spec/serialized-fields.md": {
+      "path": "spec/serialized-fields.md",
+      "sha256": "sha256:ce72c5456628d0007fd9408160863443cca61488d98d7d13134c725f208a93e6",
+      "bytes": 349823,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/serialized-fields.md",
+        "source_sha256": "sha256:ce72c5456628d0007fd9408160863443cca61488d98d7d13134c725f208a93e6"
+      }
+    },
     "tools/__init__.py": {
       "path": "public/standard-1/validator/tools/__init__.py",
       "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -485,6 +507,17 @@
         "kind": "byte_identical_copy",
         "source_path": "tools/check_relations.py",
         "source_sha256": "sha256:51ec563202c869ac124ccc2593a9b0af5d3fd684cdc0861bea5e29bb9197ac85"
+      }
+    },
+    "tools/check_spec_coverage.py": {
+      "path": "public/standard-1/validator/tools/check_spec_coverage.py",
+      "sha256": "sha256:459bbea09e0dc46be22fae8ba96193b18c4ac8b9bdda444952ce5274d4eacf76",
+      "bytes": 21811,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/check_spec_coverage.py",
+        "source_sha256": "sha256:459bbea09e0dc46be22fae8ba96193b18c4ac8b9bdda444952ce5274d4eacf76"
       }
     },
     "tools/companions/__init__.py": {
