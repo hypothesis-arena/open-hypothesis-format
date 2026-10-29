@@ -283,8 +283,8 @@
     },
     "spec/fields.md": {
       "path": "public/standard-1/fields.md",
-      "sha256": "sha256:5f8f6fac144e750aae5cbf40cab6e329636137e18998db5ef8ad2bc50534779e",
-      "bytes": 96323,
+      "sha256": "sha256:b60c4f6d7c01848d1c719520374b71f4df17d41a842ffa277f2d71f23ba5f761",
+      "bytes": 96450,
       "role": "derived",
       "origin": {
         "kind": "authored_public_input",
@@ -379,13 +379,13 @@
     },
     "tools/build_field_reference.py": {
       "path": "public/standard-1/validator/tools/build_field_reference.py",
-      "sha256": "sha256:b0318171aeccf3db056da97bb069c1d92ec30da37fe73571292ce9428118bb63",
-      "bytes": 5641,
+      "sha256": "sha256:0c36b7f6a37f724e8984fc9d5e87e43800773f3a600d2b75cc4e39ffd527d71a",
+      "bytes": 6927,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/build_field_reference.py",
-        "source_sha256": "sha256:b0318171aeccf3db056da97bb069c1d92ec30da37fe73571292ce9428118bb63"
+        "source_sha256": "sha256:0c36b7f6a37f724e8984fc9d5e87e43800773f3a600d2b75cc4e39ffd527d71a"
       }
     },
     "tools/build_related_standards.py": {

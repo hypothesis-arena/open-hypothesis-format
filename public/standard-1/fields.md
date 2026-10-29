@@ -2,7 +2,7 @@
 
 This reference lists all 220 logical catalogue paths. Definitions, types, profiles, mappings and version rules are normative. Illustrations describe invented software systems, not scientific evidence. A JSON pointer binds each card illustration to the supplied synthetic card. An absent concept is illustrated by an explicit gap; missing values are not invented.
 
-Generated from [the reference data](field-reference.json) with `python tools/build_field_reference.py`. Edit the reference data and regenerate this file.
+Generated from [the reference data](field-reference.json). Public profiles are check-only: from the source repository root use `python tools/build_field_reference.py --check --profile public/standard-1/manifest.json`. Regenerate derived data and pins before sealing a new profile.
 
 The `basis` key records the catalogue's conceptual source family; it is not evidence for the example's scientific claim. Source records in each card supply that evidence.
 
