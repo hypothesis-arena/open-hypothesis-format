@@ -7,6 +7,7 @@ import pytest
 from tools import check_spec_coverage as coverage
 from tools.public_inputs import PUBLIC_PROFILE, selected_view
 from tools.spec_applicability import build_applicability, render_applicability, predicate_text
+from tools import spec_reuse as reuse
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def contract():
     return {
         'schema': json.loads((ROOT / 'schema/hypothesis-1.schema.json').read_text()),
-        'text': (ROOT / 'spec/serialized-fields.md').read_text(),
+        'text': coverage.read_prose(ROOT),
         'index': json.loads((ROOT / 'spec/serialized-field-contracts.json').read_text()),
         'relation_schema': json.loads((ROOT / 'schema/hypothesis-relations-1.schema.json').read_text()),
     }
@@ -267,16 +268,28 @@ def test_recursion_requires_an_explicit_documented_type_contract():
     inventory = coverage.Inventory(schema).run()
     facts, paths = build_applicability(inventory)
     index['applicability'] = facts
+    templates, cases = reuse.source_forms(inventory, paths, coverage.shape)
+    assert not templates
+    uses = reuse.using_fields(paths)
     for key, selected in paths.items():
+        if key not in entries:
+            entries[key] = {'id': key, 'role': 'field'}
         entry = entries[key]
-        old = 'Applicability: ' + entry.get('test_old_applicability', 'Only a supplied object selects this recursive form.')
-        new = render_applicability(selected, facts, entry['role'])
-        start = text.index('## ' + entry['role'].title() + ' `' + key + '`')
-        end = text.find('\n## ', start + 5)
-        end = len(text) if end < 0 else end
-        text = text[:start] + text[start:end].replace(old, 'Applicability: ' + new) + text[end:]
+        if key in cases:entry['source_forms'] = cases[key]
+        if reuse.shared(key):entry['using_fields'] = uses[key]
         entry['applicability_paths'] = selected
-        entry['content_sha256']['Applicability'] = coverage.digest(new)
+    text = ''
+    for key, entry in entries.items():
+        paragraphs = {'Meaning': 'An invented bounded recursion contract for this control.'}
+        if key == 'between-card-relations':
+            paragraphs.update(Representation='An array of detached relation records.', Applicability='Only when a detached relation is recorded.')
+        else:
+            paragraphs['Representation'] = reuse.representation(key, entry)
+            paragraphs['Applicability'] = (reuse.reusable_applicability(key, entry, uses[key]) if reuse.shared(key)
+                                           else render_applicability(paths[key], facts, entry['role']))
+        entry['content_sha256'] = {k: coverage.digest(v) for k, v in paragraphs.items()}
+        text += '\n## ' + entry['role'].title() + ' `' + key + '`\n\n' + '\n\n'.join(k + ': ' + v for k, v in paragraphs.items()) + '\n'
+    text += '\n## Link index\n\n' + '\n'.join('[' + reuse.reference_id(k) + ']: ' + reuse.target(k) for k in paths)
     assert coverage.check_contracts(schema, text, index, relation).cycles
 
 
@@ -411,7 +424,129 @@ def test_boolean_cannot_alias_a_numeric_applicability_branch(contract):
     pytest.fail('No actual branch selector was exercised')
 
 
-@pytest.mark.parametrize('link', ['serialized-fields.md', 'serialized-field-contracts.json'])
+def rewrite_paragraph(contract, key, name, transform):
+    import re
+    role = contract['index']['entries'][key]['role'].title()
+    start = contract['text'].index('## ' + role + ' `' + key + '`')
+    end = contract['text'].find('\n## ', start + 5)
+    end = len(contract['text']) if end < 0 else end
+    body = contract['text'][start:end]
+    found = re.search(r'^' + name + r': ([^\n]*(?:\n[^\n]+)*)', body, re.M)
+    assert found
+    replacement = transform(found[1])
+    assert replacement != found[1]
+    contract['text'] = contract['text'][:start] + body[:found.start(1)] + replacement + body[found.end(1):] + contract['text'][end:]
+    contract['index']['entries'][key]['content_sha256'][name] = coverage.digest(replacement)
+
+
+def test_shared_contracts_link_to_concrete_using_fields_with_retained_properties(contract):
+    entries = contract['index']['entries']
+    for key in ['type:$defs/Logical:SourceText', 'wrapper:added/value', 'type:reference/kind']:
+        entry = entries[key]
+        assert len(entry['using_fields']) > 20
+        for path, owner in entry['using_fields'].items():
+            assert path in contract['index']['applicability']
+            assert owner.startswith(('record:', 'use:'))
+            assert entries[owner]['role'] == 'field'
+            assert entries[owner]['applicability_paths']
+    using = entries['use:added.layers.core.statement']
+    assert using['applicability_paths'] == ['added.layers.core.statement']
+    assert contract['index']['applicability']['added.layers.core.statement']['requiredness']['kind'] == 'optional'
+
+
+@pytest.mark.parametrize('poison', ['missing', 'extra', 'duplicate'])
+def test_shared_using_link_set_refuses_changes_even_with_new_hash(contract, poison):
+    import re
+    key = 'wrapper:added/value'
+    def change(text):
+        line = re.search(r'^- Using fields: (.+)\.$', text, re.M)
+        links = re.findall(r'\[`[^`]+`\]\[r[0-9a-f]{8}\]', line[1])
+        assert links
+        if poison == 'missing':new = ', '.join(links[1:])
+        elif poison == 'extra':new = line[1] + ', ' + reuse.link('record:$/id')
+        else:new = line[1] + ', ' + links[0]
+        return text[:line.start(1)] + new + text[line.end(1):]
+    rewrite_paragraph(contract, key, 'Applicability', change)
+    with pytest.raises(coverage.CoverageGap, match=r'^SHARED_USING_LINKS_CHANGED '):
+        check(contract)
+
+
+def test_shared_using_path_cannot_be_reassigned_to_an_unrelated_field(contract):
+    entry = contract['index']['entries']['wrapper:added/value']
+    path = next(iter(entry['using_fields']))
+    entry['using_fields'][path] = 'record:$/id'
+    with pytest.raises(coverage.CoverageGap, match=r'^SHARED_USING_FIELDS_CHANGED '):
+        check(contract)
+
+
+def test_reference_definition_must_resolve_to_the_actual_using_entry(contract):
+    owner = next(iter(contract['index']['entries']['wrapper:added/value']['using_fields'].values()))
+    source = '[' + reuse.reference_id(owner) + ']: ' + reuse.target(owner)
+    assert source in contract['text']
+    contract['text'] = contract['text'].replace(source, '[' + reuse.reference_id(owner) + ']: ' + reuse.target('record:$/id'))
+    with pytest.raises(coverage.CoverageGap, match=r'^SHARED_USING_LINK_TARGET_CHANGED '):
+        check(contract)
+
+
+def test_reuse_does_not_hide_concrete_using_field_applicability(contract):
+    replace_applicability(contract, 'use:added.layers.core.statement', lambda text: text.replace(
+        '- Requiredness: Optional in the containing object.', '- Requiredness: Required in the containing object.'))
+    with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_APPLICABILITY_PROPERTY_CHANGED .* Requiredness$'):
+        check(contract)
+
+
+def test_missing_using_entry_cannot_be_replaced_by_a_shared_anchor(contract):
+    key = 'use:added.layers.core.statement'
+    start = contract['text'].index('## Field `' + key + '`')
+    end = contract['text'].find('\n## ', start + 5)
+    contract['text'] = contract['text'][:start] + contract['text'][end:]
+    contract['index']['entries'].pop(key)
+    with pytest.raises(coverage.CoverageGap, match=r'^UNDOCUMENTED_USING_FIELD '):
+        check(contract)
+
+
+def test_shared_member_must_link_its_actual_parent_contract(contract):
+    contract['index']['entries']['type:reference/kind']['member_contracts'] = ['type:card']
+    with pytest.raises(coverage.CoverageGap, match=r'^SHARED_MEMBER_FORMS_CHANGED '):
+        check(contract)
+
+
+def test_named_representation_forms_are_checked_beyond_paragraph_hash(contract):
+    rewrite_paragraph(contract, 'type:$defs/Logical:RightsTerms', 'Representation',
+                      lambda text: text.replace('allOf', 'anyOf', 1))
+    with pytest.raises(coverage.CoverageGap, match=r'^REPRESENTATION_FORMS_CHANGED '):
+        check(contract)
+
+
+def test_documentation_stays_bounded_and_choices_are_not_recursive_inline_lines(contract):
+    pages = [(ROOT / 'spec' / name).read_bytes() for name in coverage.PROSE_FILES]
+    assert sum(map(len, pages)) < 1024 * 1024
+    assert max(map(len, pages)) < 448 * 1024
+    entries = coverage.parse_entries(contract['text'], contract['index'])
+    assert max(len(match[0].encode()) for match in coverage.BLOCK.finditer(contract['text'])) < 20 * 1024
+    assert max(len(line.encode()) for entry in entries.values()
+               for line in entry['paragraphs']['Representation'].splitlines()) < 2048
+
+
+def test_oversized_entry_has_an_intended_readability_refusal(contract):
+    rewrite_paragraph(contract, 'record:$/id', 'Representation', lambda text: text + ' detail' * 3500)
+    with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_TOO_LARGE '):
+        check(contract)
+
+
+def test_oversized_prose_page_refuses_before_reading_the_other_pages(tmp_path):
+    (tmp_path / 'spec').mkdir()
+    (tmp_path / 'spec' / coverage.PROSE_FILES[0]).write_bytes(b'x' * (448 * 1024 + 1))
+    with pytest.raises(coverage.CoverageGap, match=r'^PROSE_PAGE_TOO_LARGE '):
+        coverage.read_prose(tmp_path)
+
+
+def test_unresolved_presentation_form_is_named_instead_of_becoming_empty_text():
+    with pytest.raises(reuse.ReuseGap, match=r'^REPRESENTATION_FORM_UNRESOLVED$'):
+        reuse.shape_representation([])
+
+
+@pytest.mark.parametrize('link', coverage.PROSE_FILES + ['serialized-field-contracts.json'])
 def test_each_contract_source_must_be_named_in_normative_readme(contract, tmp_path, link):
     (tmp_path / 'spec').mkdir()
     readme = (ROOT / 'spec/README.md').read_text().replace('](' + link + ')', '](elsewhere)')

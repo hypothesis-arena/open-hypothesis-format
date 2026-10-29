@@ -71,12 +71,10 @@ def unique(rows):
     return [value for _,value in sorted({encoded(v):v for v in rows}.items())]
 
 
-def build_applicability(inventory):
-    requirements={}
+def applicability_paths(inventory):
     paths={}
     parents={}
     for row in inventory.requirements:
-        requirements.setdefault(row['path'],[]).append(row)
         paths.setdefault(row['key'],set()).add(row['path'])
         parents[row['path']]=list(row['context'].parents)
     for use in inventory.reference_uses:
@@ -84,6 +82,25 @@ def build_applicability(inventory):
         paths.setdefault(key,set()).add(use['path'])
         parents.setdefault(use['path'],[p for p in use['context'].parents if p!=use['path']])
     paths['type:card']={'$'};parents['$']=[]
+    concrete={p for key,values in paths.items() if key.startswith('record:') for p in values}
+    instances={item['path']:item for item in inventory.instances}
+    for raw_path in sorted(inventory.wrapper_paths):
+        path='.'.join(raw_path).replace('.[]','[]').replace('.{}','{}') or '$'
+        if path not in concrete:
+            paths['use:'+path]={path};concrete.add(path)
+            parents[path]=[p for p in instances[path]['context'].parents if p!=path]
+    for use in sorted(inventory.reference_uses,key=lambda item:(len(item['path']),item['path'])):
+        path=use['path']
+        if path!='$' and not any(within(path,parent) for parent in concrete):
+            paths['use:'+path]={path};concrete.add(path)
+            parents[path]=[p for p in use['context'].parents if p!=path]
+    return paths,parents
+
+
+def build_applicability(inventory):
+    requirements={}
+    for row in inventory.requirements:requirements.setdefault(row['path'],[]).append(row)
+    paths,parents=applicability_paths(inventory)
     instances={}
     lineages={}
     for item in inventory.instances:
@@ -195,6 +212,11 @@ def rule_text(item):
 
 
 def format_text(values):
+    numbers=[re.fullmatch(r'(\d+)\.(\d+)',v) for v in values]
+    if len(values)>2 and all(numbers):
+        majors=[int(m[1]) for m in numbers];minors=[int(m[2]) for m in numbers]
+        if len(set(majors))==1 and minors==list(range(minors[0],minors[0]+len(minors))):
+            return '`'+values[0]+'–'+values[-1]+'`'
     return ', '.join('`'+v+'`' for v in values) if values else 'none (this path is prohibited by the declared formats)'
 
 
@@ -208,14 +230,38 @@ def presence_text(path,value):
         'formats '+format_text(item['formats'])+' '+rule_text(item) for item in value['rules'])
 
 
+def concise_presence(path,value,active_formats):
+    if value['kind']=='required_by_forms':
+        unconditional=set()
+        for item in value['rules']:
+            if not item['conditions'] and not item['choices'] and not item['dependencies']:
+                unconditional.update(item['formats'])
+        if set(active_formats)<=unconditional:return '`'+path+'` is required in its containing object'
+    return presence_text(path,value)
+
+
 def properties_text(path,fact,role):
-    containment='; then '.join(presence_text(item['path'],item['presence']) for item in fact['containment'])
-    requiredness=presence_text(path,fact['requiredness'])
+    containment='; then '.join(concise_presence(item['path'],item['presence'],fact['formats']) for item in fact['containment'])
+    requiredness=concise_presence(path,fact['requiredness'],fact['formats'])
+    if '.layers.' in path:
+        parts=[];parent='$'
+        for item in fact['containment']:
+            current=item['path'];text=concise_presence(current,item['presence'],fact['formats'])
+            label=current if parent=='$' else current[len(parent):].removeprefix('.')
+            if current=='$':parts.append('`$` (required card)')
+            elif item['presence']['kind']=='array_item':parts.append('`[]` (each supplied array item)')
+            elif item['presence']['kind']=='map_value':parts.append('`{}` (each supplied map value)')
+            else:parts.append(text.replace('`'+current+'`','`'+label+'`',1).replace(' in its containing object','',1))
+            parent=current
+        containment=' → '.join(parts)
+        requiredness=requiredness.replace('`'+path+'`','`'+path.rsplit('.',1)[-1]+'`',1)
+        if fact['requiredness']['kind']=='optional':requiredness='Optional in the containing object'
+        elif requiredness.endswith(' is required in its containing object'):requiredness='Required in the containing object'
     if role=='type':requiredness='This type supplies the representation at this path; '+requiredness
     prohibitions='; '.join('In formats '+format_text(item['formats'])+', at `'+item['at']+'`, refuse ['+
                           predicate_text(item['predicate'],item['at'])+'] '+rule_text(item) for item in fact['prohibitions'])
     return {'Formats':format_text(fact['formats']), 'Containment':containment,
-            'Requiredness':requiredness,'Prohibitions':prohibitions or 'No additional field-presence or value prohibition applies at this path'}
+            'Requiredness':requiredness,'Prohibitions':prohibitions or 'None additional at this path'}
 
 
 def render_applicability(paths,facts,role):
@@ -226,7 +272,7 @@ def render_applicability(paths,facts,role):
     return '\n'.join(lines)
 
 
-def check_applicability(inventory,entries,retained,Gap):
+def check_applicability(inventory,entries,retained,Gap,shape):
     facts,paths=build_applicability(inventory)
     if not isinstance(retained,dict) or set(retained)!=set(facts):raise Gap('APPLICABILITY_PATH_SET_CHANGED')
     for path,value in facts.items():
@@ -235,8 +281,10 @@ def check_applicability(inventory,entries,retained,Gap):
         for property_,expected in value.items():
             if encoded(old[property_])!=encoded(expected):raise Gap('APPLICABILITY_PROPERTY_CHANGED '+path+' '+property_)
     for key,actual_paths in paths.items():
+        if key not in entries:raise Gap('UNDOCUMENTED_USING_FIELD '+key)
         entry=entries[key]
         if entry.get('applicability_paths')!=actual_paths:raise Gap('ENTRY_APPLICABILITY_PATHS_CHANGED '+key)
+        if not key.startswith(('record:','use:')) and key!='type:card':continue
         text=entry['paragraphs']['Applicability'];observed={};current=None
         for line in text.splitlines():
             match=re.fullmatch(r'For `([^`]+)`:',line)
@@ -254,3 +302,9 @@ def check_applicability(inventory,entries,retained,Gap):
             wanted=properties_text(path,retained[path],entry['role'])
             for name,value in wanted.items():
                 if observed[path].get(name)!=value:raise Gap('ENTRY_APPLICABILITY_PROPERTY_CHANGED '+key+' '+path+' '+name)
+    if __package__:
+        from .spec_reuse import check_reuse,ReuseGap
+    else:
+        from spec_reuse import check_reuse,ReuseGap
+    try:check_reuse(inventory,entries,paths,Gap,shape)
+    except ReuseGap as error:raise Gap(str(error)) from None

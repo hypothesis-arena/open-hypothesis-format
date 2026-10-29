@@ -283,9 +283,13 @@ def parse_entries(text,index):
     if not isinstance(index,dict) or set(index)!={'format','entries','applicability'} or index['format']!='ohf-spec-field-contracts/1':
         raise CoverageGap('ENTRY_INDEX_FORMAT')
     if not isinstance(index['entries'],dict):raise CoverageGap('ENTRY_INDEX_NOT_OBJECT')
-    result={}
+    result={};reference_links={}
+    for name,target in re.findall(r'^\[(r[0-9a-f]{8})\]: (\S+)$',text,re.M):
+        if name in reference_links and reference_links[name]!=target:raise CoverageGap('USING_REFERENCE_ID_COLLISION '+name)
+        reference_links[name]=target
     for match in BLOCK.finditer(text):
         role,key,body=match.groups()
+        if len(match.group(0).encode('utf-8'))>20*1024:raise CoverageGap('ENTRY_TOO_LARGE '+key)
         original=index['entries'].get(key)
         if not isinstance(original,dict):raise CoverageGap('ENTRY_CONTRACT_MISSING '+key)
         data=dict(original)
@@ -300,6 +304,7 @@ def parse_entries(text,index):
             if data.get('content_sha256',{}).get(name)!=digest(value):raise CoverageGap('ENTRY_EXPLANATION_CHANGED '+key+' '+name)
             paragraphs[name]=value
         data['paragraphs']=paragraphs;result[key]=data
+        data['reference_links']=reference_links
     if not result:raise CoverageGap('NO_NORMATIVE_ENTRIES')
     missing=set(index['entries'])-set(result)
     if missing:raise CoverageGap('ENTRY_EXPLANATION_MISSING '+sorted(missing)[0])
@@ -346,16 +351,40 @@ def check_contracts(schema,text,index,relation_schema):
         from .spec_applicability import check_applicability
     else:
         from spec_applicability import check_applicability
-    check_applicability(inventory,entries,index['applicability'],CoverageGap)
+    check_applicability(inventory,entries,index['applicability'],CoverageGap,shape)
     return inventory
+
+PROSE_FILES=['serialized-fields.md','serialized-scientific-fields.md','serialized-types.md','serialized-uses.md']
+
+
+def read_prose(root):
+    if __package__:
+        from .spec_reuse import page,anchor
+    else:
+        from spec_reuse import page,anchor
+    parts=[]
+    for name in PROSE_FILES:
+        raw=(root/'spec'/name).read_bytes()
+        if len(raw)>448*1024:raise CoverageGap('PROSE_PAGE_TOO_LARGE '+name)
+        text=raw.decode('utf-8')
+        anchors=re.findall(r'<a id="([^"]+)"></a>',text)
+        if len(anchors)!=len(set(anchors)):raise CoverageGap('ENTRY_LOCATOR_DUPLICATE '+name)
+        for match in BLOCK.finditer(text):
+            key=match.group(2)
+            if page(key)!=name:raise CoverageGap('ENTRY_PAGE_CHANGED '+key)
+            if anchor(key) not in anchors:raise CoverageGap('ENTRY_LOCATOR_MISSING '+key)
+        parts.append(text)
+    if sum(len(part.encode('utf-8')) for part in parts)>1024*1024:raise CoverageGap('PROSE_TOTAL_TOO_LARGE')
+    return '\n\n'.join(parts)
+
 
 def check_root(root):
     readme=(root/'spec/README.md').read_text()
-    for name in ['serialized-fields.md','serialized-field-contracts.json']:
+    for name in PROSE_FILES+['serialized-field-contracts.json']:
         if not re.search(r'\[[^\]]+\]\('+re.escape(name)+r'\)',readme):
             raise CoverageGap('ENTRY_SOURCE_NOT_NAMED_NORMATIVE '+name)
     return check_contracts(json.loads((root/'schema/hypothesis-1.schema.json').read_text()),
-                           (root/'spec/serialized-fields.md').read_text(),
+                           read_prose(root),
                            json.loads((root/'spec/serialized-field-contracts.json').read_text()),
                            json.loads((root/'schema/hypothesis-relations-1.schema.json').read_text()))
 

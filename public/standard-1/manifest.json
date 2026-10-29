@@ -187,13 +187,13 @@
     },
     "spec/README.md": {
       "path": "spec/README.md",
-      "sha256": "sha256:1845fd569f1a7f9ede5b5cae8c716548387e373fdda2a57a73739c07404e61ba",
-      "bytes": 49274,
+      "sha256": "sha256:2afe7a2ad4905ca43d9fada7760a4ddd6004048a1aae59da3c1364cf7541a5a5",
+      "bytes": 49387,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/README.md",
-        "source_sha256": "sha256:1845fd569f1a7f9ede5b5cae8c716548387e373fdda2a57a73739c07404e61ba"
+        "source_sha256": "sha256:2afe7a2ad4905ca43d9fada7760a4ddd6004048a1aae59da3c1364cf7541a5a5"
       }
     },
     "spec/companion-policies/applicability-1.json": {
@@ -368,24 +368,24 @@
     },
     "spec/serialized-field-contracts.json": {
       "path": "spec/serialized-field-contracts.json",
-      "sha256": "sha256:ec29ba3da3e9797300afa5ad5a82da7a7a52b940037d6780b0e284a6970d0fa5",
-      "bytes": 5010552,
+      "sha256": "sha256:4bdf95c4a0476b2b96b916a7037ab125b77aa0eaba4fe6dbfea782a8b9026fe5",
+      "bytes": 6207186,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-field-contracts.json",
-        "source_sha256": "sha256:ec29ba3da3e9797300afa5ad5a82da7a7a52b940037d6780b0e284a6970d0fa5"
+        "source_sha256": "sha256:4bdf95c4a0476b2b96b916a7037ab125b77aa0eaba4fe6dbfea782a8b9026fe5"
       }
     },
     "spec/serialized-fields.md": {
       "path": "spec/serialized-fields.md",
-      "sha256": "sha256:55044383f9608031eb265205e97e591afd150cb9a105062c289b1c773d11257f",
-      "bytes": 4472338,
+      "sha256": "sha256:e5d1f74ac2e99c3d6205812a4e6a4a7e311a4c1917367482e74c1673f5eb545b",
+      "bytes": 99432,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-fields.md",
-        "source_sha256": "sha256:55044383f9608031eb265205e97e591afd150cb9a105062c289b1c773d11257f"
+        "source_sha256": "sha256:e5d1f74ac2e99c3d6205812a4e6a4a7e311a4c1917367482e74c1673f5eb545b"
       }
     },
     "tools/__init__.py": {
@@ -511,13 +511,13 @@
     },
     "tools/check_spec_coverage.py": {
       "path": "public/standard-1/validator/tools/check_spec_coverage.py",
-      "sha256": "sha256:fb0a3d4ca6c46cd9e0dbb01389cff356a70e9b0760ed42f06b405ff9287914b2",
-      "bytes": 22555,
+      "sha256": "sha256:ac689ce9aefed25ba181eefebaac5995e0782b22b8fe9a9a5c10dc732841a866",
+      "bytes": 23933,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/check_spec_coverage.py",
-        "source_sha256": "sha256:fb0a3d4ca6c46cd9e0dbb01389cff356a70e9b0760ed42f06b405ff9287914b2"
+        "source_sha256": "sha256:ac689ce9aefed25ba181eefebaac5995e0782b22b8fe9a9a5c10dc732841a866"
       }
     },
     "tools/companions/__init__.py": {
@@ -825,13 +825,57 @@
     },
     "tools/spec_applicability.py": {
       "path": "public/standard-1/validator/tools/spec_applicability.py",
-      "sha256": "sha256:4fe03d71a6dc507c956add856fd0c8c74bd1e14b94c0500e2cc010ef219cd71f",
-      "bytes": 14110,
+      "sha256": "sha256:cd822f927c2bdaa6eec6806fe4605d8cdedc40e026fd9cdfc820155f23bd34b7",
+      "bytes": 17274,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/spec_applicability.py",
-        "source_sha256": "sha256:4fe03d71a6dc507c956add856fd0c8c74bd1e14b94c0500e2cc010ef219cd71f"
+        "source_sha256": "sha256:cd822f927c2bdaa6eec6806fe4605d8cdedc40e026fd9cdfc820155f23bd34b7"
+      }
+    },
+    "tools/spec_reuse.py": {
+      "path": "public/standard-1/validator/tools/spec_reuse.py",
+      "sha256": "sha256:3d49cdee1535067463071e25421640816efcf7853e42b1eb98f476e9c4660fba",
+      "bytes": 14262,
+      "role": "validator",
+      "origin": {
+        "kind": "byte_identical_copy",
+        "source_path": "tools/spec_reuse.py",
+        "source_sha256": "sha256:3d49cdee1535067463071e25421640816efcf7853e42b1eb98f476e9c4660fba"
+      }
+    },
+    "spec/serialized-scientific-fields.md": {
+      "path": "spec/serialized-scientific-fields.md",
+      "sha256": "sha256:f0acd317a6fc1df81128fd144ec0b13ca72451ff036f14d597c44b152c2516ed",
+      "bytes": 261772,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/serialized-scientific-fields.md",
+        "source_sha256": "sha256:f0acd317a6fc1df81128fd144ec0b13ca72451ff036f14d597c44b152c2516ed"
+      }
+    },
+    "spec/serialized-types.md": {
+      "path": "spec/serialized-types.md",
+      "sha256": "sha256:a4560b41d0331a59f4daa8eec4e3af594789776cc854242efa0d925fce867824",
+      "bytes": 279066,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/serialized-types.md",
+        "source_sha256": "sha256:a4560b41d0331a59f4daa8eec4e3af594789776cc854242efa0d925fce867824"
+      }
+    },
+    "spec/serialized-uses.md": {
+      "path": "spec/serialized-uses.md",
+      "sha256": "sha256:cec2f9d396537e449d5b308ddfccb59f35bceb7ff18579c28a20362d77ee412b",
+      "bytes": 403598,
+      "role": "normative",
+      "origin": {
+        "kind": "byte_identical",
+        "source_path": "spec/serialized-uses.md",
+        "source_sha256": "sha256:cec2f9d396537e449d5b308ddfccb59f35bceb7ff18579c28a20362d77ee412b"
       }
     }
   },
