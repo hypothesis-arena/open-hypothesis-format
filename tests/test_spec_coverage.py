@@ -520,7 +520,7 @@ def test_named_representation_forms_are_checked_beyond_paragraph_hash(contract):
 
 def test_documentation_stays_bounded_and_choices_are_not_recursive_inline_lines(contract):
     pages = [(ROOT / 'spec' / name).read_bytes() for name in coverage.PROSE_FILES]
-    assert sum(map(len, pages)) < 1024 * 1024
+    assert sum(map(len, pages)) < 1280 * 1024
     assert max(map(len, pages)) < 448 * 1024
     entries = coverage.parse_entries(contract['text'], contract['index'])
     assert max(len(match[0].encode()) for match in coverage.BLOCK.finditer(contract['text'])) < 20 * 1024
@@ -544,6 +544,19 @@ def test_oversized_prose_page_refuses_before_reading_the_other_pages(tmp_path):
 def test_unresolved_presentation_form_is_named_instead_of_becoming_empty_text():
     with pytest.raises(reuse.ReuseGap, match=r'^REPRESENTATION_FORM_UNRESOLVED$'):
         reuse.shape_representation([])
+
+
+def test_source_objects_in_array_items_have_their_own_reusable_form(contract):
+    path = 'author.layers.core.names[]'
+    entry = contract['index']['entries']['use:' + path]
+    forms = entry['source_forms'][path]
+    actual = reuse.using_forms(coverage.Inventory(contract['schema']).run(), path, coverage.shape)
+    assert actual == forms
+    objects = [v['shape'] for v in forms if v['at'] == 'field' and isinstance(v['shape'], dict)
+               and {'value', 'locator'} <= set(v['shape'].get('members', []))]
+    assert objects and all({'value', 'locator'} <= set(v['required']) for v in objects)
+    owners = contract['index']['entries']['wrapper:author/value']['member_contracts']
+    assert any(path in contract['index']['entries'][owner]['using_fields'] for owner in owners)
 
 
 @pytest.mark.parametrize('link', coverage.PROSE_FILES + ['serialized-field-contracts.json'])

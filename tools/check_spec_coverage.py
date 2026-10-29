@@ -374,7 +374,7 @@ def read_prose(root):
             if page(key)!=name:raise CoverageGap('ENTRY_PAGE_CHANGED '+key)
             if anchor(key) not in anchors:raise CoverageGap('ENTRY_LOCATOR_MISSING '+key)
         parts.append(text)
-    if sum(len(part.encode('utf-8')) for part in parts)>1024*1024:raise CoverageGap('PROSE_TOTAL_TOO_LARGE')
+    if sum(len(part.encode('utf-8')) for part in parts)>1280*1024:raise CoverageGap('PROSE_TOTAL_TOO_LARGE')
     return '\n\n'.join(parts)
 
 

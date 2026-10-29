@@ -67,6 +67,14 @@ def using_forms(inventory,path,shape):
         if field['path'] not in {path,path+'.value'}:continue
         result.append({'at':'field' if field['path']==path else 'value',
                        'shape':shape(field['node'],True),**rule(inventory,field)})
+    # An array item (or resolved reference) can itself be the source object;
+    # it need not have a same-path entry in a parent's properties map.
+    for item in inventory.instances:
+        node=item['node']
+        if item['path']!=path or not isinstance(node,dict):continue
+        members=node.get('properties',{})
+        if 'value' in members and ({'src','locator'} & set(members)):
+            result.append({'at':'field','shape':shape(node,True),**rule(inventory,item)})
     return unique(result)
 
 

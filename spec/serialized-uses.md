@@ -26,7 +26,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndAttribution](serialized-types.md#contract-c9b7ddb008296d7a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.appendix.limitations.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.appendix.limitations.paraphrase`].
 
 Applicability: For `added.layers.appendix.limitations`:
 - Formats: `1.0–1.4`.
@@ -60,7 +60,7 @@ Representation: Use Form 1 or Form 2.
 - Form 3: the [$defs/Logical:SourceExtension](serialized-types.md#contract-86567fd1dde7ba35) representation.
 - Form 4: type "array"; items Form 3; minItems `1`.
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.appendix.source_extensions.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.appendix.source_extensions.paraphrase`].
 
 Applicability: For `added.layers.appendix.source_extensions`:
 - Formats: `1.0–1.4`.
@@ -75,18 +75,18 @@ Applicability: For `added.layers.appendix.source_extensions`:
 Meaning: The added [core.alternative_explanations](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/added:core.alternative_explanations[]](serialized-types.md#contract-a74f0228af839550) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/added:core.alternative_explanations[]](serialized-types.md#contract-a74f0228af839550) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `shared_observation_refs`, `src`, `unresolved_reason`; required `claim_or_ref`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8, Form 9].
 - Form 8: required `src`.
 - Form 9: required `id`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `added.layers.core.alternative_explanations`:
@@ -105,7 +105,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Assessment](serialized-types.md#contract-30f44253cd772007) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.assumptions[].assessment.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.assumptions[].assessment.paraphrase`].
 
 Applicability: For `added.layers.core.assumptions[].assessment`:
 - Formats: `1.0–1.4`.
@@ -127,7 +127,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.assumptions[].fundamental`, which has `added.layers.core.assumptions[].fundamental.value`, `added.layers.core.assumptions[].fundamental.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.assumptions[].fundamental`, which has `added.layers.core.assumptions[].fundamental.value`, `added.layers.core.assumptions[].fundamental.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.core.assumptions[].fundamental`:
 - Formats: `1.0–1.4`.
@@ -149,7 +149,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.assumptions[].id`, which has `added.layers.core.assumptions[].id.value`, `added.layers.core.assumptions[].id.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.assumptions[].id`, which has `added.layers.core.assumptions[].id.value`, `added.layers.core.assumptions[].id.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.core.assumptions[].id`:
 - Formats: `1.0–1.4`.
@@ -183,7 +183,7 @@ Representation: Use Form 1 or Form 2.
 - Form 3: the [$defs/Logical:Qualifier](serialized-types.md#contract-b1ee3d91a1a2aa16) representation.
 - Form 4: type "array"; items Form 3; minItems `1`.
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.atoms[].context_override.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.atoms[].context_override.paraphrase`].
 
 Applicability: For `added.layers.core.atoms[].context_override`:
 - Formats: `1.0–1.4`.
@@ -222,7 +222,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].id`, which has `added.layers.core.atoms[].id.value`, `added.layers.core.atoms[].id.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].id`, which has `added.layers.core.atoms[].id.value`, `added.layers.core.atoms[].id.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.core.atoms[].id`:
 - Formats: `1.0–1.4`.
@@ -245,8 +245,8 @@ Representation: Use Form 1 or Form 2.
 - Form 6: const true.
 - Form 7: members `src`, `value`; `value` is one of `"AND"`, `"OR"`, `"XOR"`; `src` follows Form 5; `value` follows Form 2.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].operator`, which has `added.layers.core.atoms[].operator.value`, `added.layers.core.atoms[].operator.src` and has JSON type `"object"` and selects `added.layers.core.atoms[].operator.paraphrase` that equals `true` and selects `added.layers.core.atoms[].operator.value` that is one of `"AND"`, `"OR"`, `"XOR"`.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.atoms[].operator.paraphrase`]; in anyOf option 1 at `added.layers.core.atoms[].operator`, which has `added.layers.core.atoms[].operator.value`, `added.layers.core.atoms[].operator.src` and has JSON type `"object"` and selects `added.layers.core.atoms[].operator.paraphrase` that equals `true` and selects `added.layers.core.atoms[].operator.value` that is one of `"AND"`, `"OR"`, `"XOR"`.
+- use [source object](serialized-types.md#contract-d8757858224fb90f) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].operator`, which has `added.layers.core.atoms[].operator.value`, `added.layers.core.atoms[].operator.src` and has JSON type `"object"` and selects `added.layers.core.atoms[].operator.paraphrase` that equals `true` and selects `added.layers.core.atoms[].operator.value` that is one of `"AND"`, `"OR"`, `"XOR"`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.atoms[].operator.paraphrase`]; in anyOf option 1 at `added.layers.core.atoms[].operator`, which has `added.layers.core.atoms[].operator.value`, `added.layers.core.atoms[].operator.src` and has JSON type `"object"` and selects `added.layers.core.atoms[].operator.paraphrase` that equals `true` and selects `added.layers.core.atoms[].operator.value` that is one of `"AND"`, `"OR"`, `"XOR"`.
 
 Applicability: For `added.layers.core.atoms[].operator`:
 - Formats: `1.0–1.4`.
@@ -270,7 +270,7 @@ Representation: Use Form 1 or Form 2.
 - Form 7: type ["string","number","boolean","null"].
 - Form 8: type "null".
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].parent_ref`, which has `added.layers.core.atoms[].parent_ref.value`, `added.layers.core.atoms[].parent_ref.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.core.atoms[].parent_ref`, which has `added.layers.core.atoms[].parent_ref.value`, `added.layers.core.atoms[].parent_ref.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.core.atoms[].parent_ref`:
 - Formats: `1.0–1.4`.
@@ -363,8 +363,8 @@ Applicability: For `added.layers.core.atoms[].triple`:
 Meaning: The added [core.base_rate](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:core.base_rate](serialized-types.md#contract-d5e5012ac1307fb8) representation.
-- Form 2: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
+- Form 1: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
+- Form 2: the [$defs/extended:added:core.base_rate](serialized-types.md#contract-d5e5012ac1307fb8) representation.
 - Form 3: oneOf [Form 8, Form 9].
 - Form 4: type "integer"; minimum `1`.
 - Form 5: type "number"; maximum `1`; minimum `0`.
@@ -372,8 +372,8 @@ Representation: Use Form 1 or Form 2.
 - Form 7: the [$defs/extended:reference](serialized-types.md#contract-2334c7b022574eac) representation.
 - Form 8: type "string"; format `"date"`; pattern `"^\\d{4}-\\d{2}-\\d{2}(?![\\s\\S])"`.
 - Form 9: type "string"; format `"date-time"`; pattern `"^\\d{4}-\\d{2}-\\d{2}[Tt]"`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.core.base_rate`:
 - Formats: `1.0–1.4`.
@@ -390,8 +390,8 @@ Meaning: The added [core.context[]](fields.md) field.
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Qualifier](serialized-types.md#contract-b1ee3d91a1a2aa16) representation.
 - Form 2: type "string".
-- value follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.context[].paraphrase`].
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.core.context[].paraphrase`].
 
 Applicability: For `added.layers.core.context[]`:
 - Formats: `1.0–1.4`.
@@ -406,9 +406,9 @@ Applicability: For `added.layers.core.context[]`:
 Meaning: The added [core.explains](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/added:core.explains[]](serialized-types.md#contract-b101f15c66c4c26f) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/added:core.explains[]](serialized-types.md#contract-b101f15c66c4c26f) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `atom_refs`, `id`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `src`, `status`; required `id`, `mode`, `observation`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 7, Form 8]; then Form 9 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 10 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
 - Form 6: not Form 11.
@@ -418,9 +418,9 @@ Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
 - Form 10: not Form 9.
 - Form 11: anyOf [Form 12].
 - Form 12: required `src`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `added.layers.core.explains`:
@@ -464,8 +464,8 @@ Applicability: For `added.layers.core.falsification_condition`:
 Meaning: The added [core.first_proposed](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/added:core.first_proposed](serialized-types.md#contract-94eddaa1c06d9be1) representation.
-- Form 2: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
+- Form 1: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
+- Form 2: the [$defs/added:core.first_proposed](serialized-types.md#contract-94eddaa1c06d9be1) representation.
 - Form 3: then Form 13 when [if `this record.precision` is present, it equals `"year"`].
 - Form 4: then Form 14 when [if `this record.precision` is present, it equals `"month"`].
 - Form 5: then Form 15 when [if `this record.precision` is present, it equals `"day"`].
@@ -483,8 +483,8 @@ Representation: Use Form 1 or Form 2.
 - Form 17: pattern `"^[0-9]{4}(?![\\s\\S])"`.
 - Form 18: pattern `"^[0-9]{4}-[0-9]{2}(?![\\s\\S])"`.
 - Form 19: pattern `"^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.core.first_proposed`:
 - Formats: `1.0–1.4`.
@@ -514,7 +514,7 @@ Applicability: For `added.layers.core.kind`:
 
 Meaning: The added [core.names[]](fields.md) field.
 
-Representation: value follows [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
 Applicability: For `added.layers.core.names[]`:
 - Formats: `1.3`, `1.4`.
@@ -529,21 +529,21 @@ Applicability: For `added.layers.core.names[]`:
 Meaning: The added [core.novelty_assessment](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5.
-- Form 1: allOf [Form 6, Form 7].
-- Form 2: members `value`; `value` follows Form 5.
-- Form 3: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 8, Form 9, Form 10]; `as_of` follows Form 11; `new_content` follows Form 12; `prior_claim_refs` follows Form 13; `review_ref` follows Form 14; `search_scope_ref` follows Form 14; `shared_content` follows Form 12; `status` follows Form 15; additional properties forbidden.
+- Form 1: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 6, Form 7, Form 8]; `as_of` follows Form 9; `new_content` follows Form 10; `prior_claim_refs` follows Form 11; `review_ref` follows Form 12; `search_scope_ref` follows Form 12; `shared_content` follows Form 10; `status` follows Form 13; additional properties forbidden.
+- Form 2: allOf [Form 14, Form 15].
+- Form 3: members `value`; `value` follows Form 5.
 - Form 4: members `status`; `status` follows Form 16.
 - Form 5: members `status`; `status` follows Form 17.
-- Form 6: the [$defs/added:core.novelty_assessment](serialized-types.md#contract-bc5b80ea6121b487) representation.
-- Form 7: members `value`; `value` follows Form 4.
-- Form 8: then Form 18 when [has `this record.status` and if `this record.status` is present, it equals `"bounded_search"`].
-- Form 9: then Form 19 when [has `this record.status` and if `this record.status` is present, it equals `"expert_review"`].
-- Form 10: then Form 20 when [has `this record.status` and if `this record.status` is present, it equals `"known_result"`]; else Form 21 unless [has `this record.status` and if `this record.status` is present, it equals `"known_result"`].
-- Form 11: type "string"; format `"date-time"`.
-- Form 12: type "string"; minLength `1`; pattern `"\\S"`.
-- Form 13: type "array"; items Form 22; minItems `0`.
-- Form 14: the [$defs/artifact_ref](serialized-types.md#contract-fcb6148ec97a0857) representation.
-- Form 15: enum ["claimed","bounded_search","expert_review","known_result"].
+- Form 6: then Form 18 when [has `this record.status` and if `this record.status` is present, it equals `"bounded_search"`].
+- Form 7: then Form 19 when [has `this record.status` and if `this record.status` is present, it equals `"expert_review"`].
+- Form 8: then Form 20 when [has `this record.status` and if `this record.status` is present, it equals `"known_result"`]; else Form 21 unless [has `this record.status` and if `this record.status` is present, it equals `"known_result"`].
+- Form 9: type "string"; format `"date-time"`.
+- Form 10: type "string"; minLength `1`; pattern `"\\S"`.
+- Form 11: type "array"; items Form 22; minItems `0`.
+- Form 12: the [$defs/artifact_ref](serialized-types.md#contract-fcb6148ec97a0857) representation.
+- Form 13: enum ["claimed","bounded_search","expert_review","known_result"].
+- Form 14: the [$defs/added:core.novelty_assessment](serialized-types.md#contract-bc5b80ea6121b487) representation.
+- Form 15: members `value`; `value` follows Form 4.
 - Form 16: not Form 23.
 - Form 17: not Form 24.
 - Form 18: required `as_of`, `search_scope_ref`.
@@ -554,9 +554,9 @@ Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5.
 - Form 23: const "claimed".
 - Form 24: const "known_result".
 - Form 25: minItems `1`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4.
 - value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
@@ -573,17 +573,17 @@ Applicability: For `added.layers.core.novelty_assessment`:
 Meaning: The added [core.opens](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/added:core.opens[]](serialized-types.md#contract-997116e471edfeea) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/added:core.opens[]](serialized-types.md#contract-997116e471edfeea) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `atom_refs`, `enabling_method`, `id`, `new_question`, `src`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `why_not_askable_today`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8].
 - Form 8: required `src`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `added.layers.core.opens`:
@@ -599,14 +599,14 @@ Applicability: For `added.layers.core.opens`:
 Meaning: The added [core.potential_benefit](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/added:core.potential_benefit](serialized-types.md#contract-3686b254d270680e) representation.
-- Form 2: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
+- Form 1: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
+- Form 2: the [$defs/added:core.potential_benefit](serialized-types.md#contract-3686b254d270680e) representation.
 - Form 3: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 4: type "array"; items Form 3; minItems `0`.
 - Form 5: type "array"; items Form 6; minItems `0`.
 - Form 6: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.core.potential_benefit`:
 - Formats: `1.0–1.4`.
@@ -621,11 +621,11 @@ Applicability: For `added.layers.core.potential_benefit`:
 Meaning: The added [core.reinterprets](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/added:core.reinterprets[]](serialized-types.md#contract-aa548ffb2ac96596) representation.
-- Form 2: type "array"; items Form 3; minItems `1`.
+- Form 1: type "array"; items Form 3; minItems `1`.
+- Form 2: the [$defs/added:core.reinterprets[]](serialized-types.md#contract-aa548ffb2ac96596) representation.
 - Form 3: type "object"; members `atom_refs`, `current_interpretation`, `finding`, `finding_ref`, `id`, `proposed_interpretation`; required `atom_refs`, `current_interpretation`, `finding`, `id`, `proposed_interpretation`; additional properties forbidden.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.core.reinterprets`:
 - Formats: `1.0–1.4`.
@@ -668,8 +668,8 @@ Applicability: For `added.layers.core.statement`:
 Meaning: The added [core.testability](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/added:core.testability](serialized-types.md#contract-ce7a5d27a3f2e069) representation.
-- Form 2: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
+- Form 1: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
+- Form 2: the [$defs/added:core.testability](serialized-types.md#contract-ce7a5d27a3f2e069) representation.
 - Form 3: oneOf [Form 7, Form 8].
 - Form 4: enum ["feasible_now","needs_new_method","not_feasible","unclear"].
 - Form 5: enum ["testable","not_testable","unclear"].
@@ -679,8 +679,8 @@ Representation: Use Form 1 or Form 2.
 - Form 9: const "literal".
 - Form 10: const "reference".
 - Form 11: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.core.testability`:
 - Formats: `1.0–1.4`.
@@ -695,17 +695,17 @@ Applicability: For `added.layers.core.testability`:
 Meaning: The added [core.uncertainties](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/added:core.uncertainties[]](serialized-types.md#contract-ebecbcdb25591864) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/added:core.uncertainties[]](serialized-types.md#contract-ebecbcdb25591864) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `question`, `resolution_test_ref`, `src`, `target_ref`; required `id`, `question`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8].
 - Form 8: required `src`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `added.layers.core.uncertainties`:
@@ -754,7 +754,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:IntervalAndSource](serialized-types.md#contract-7eda7918ed2b5b70) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].confidence_interval.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].confidence_interval.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].confidence_interval`:
 - Formats: `1.0–1.4`.
@@ -799,8 +799,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].direction`, which has `added.layers.evidence.lines[].direction.value`, `added.layers.evidence.lines[].direction.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].direction.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].direction.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].direction`, which has `added.layers.evidence.lines[].direction.value`, `added.layers.evidence.lines[].direction.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].direction.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].direction`, which has `added.layers.evidence.lines[].direction.value`, `added.layers.evidence.lines[].direction.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].direction.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].direction.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].direction`, which has `added.layers.evidence.lines[].direction.value`, `added.layers.evidence.lines[].direction.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].direction.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.evidence.lines[].direction`:
 - Formats: `1.0–1.4`.
@@ -844,8 +844,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].evidence_type`, which has `added.layers.evidence.lines[].evidence_type.value`, `added.layers.evidence.lines[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].evidence_type.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].evidence_type.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].evidence_type`, which has `added.layers.evidence.lines[].evidence_type.value`, `added.layers.evidence.lines[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].evidence_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].evidence_type`, which has `added.layers.evidence.lines[].evidence_type.value`, `added.layers.evidence.lines[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].evidence_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].evidence_type.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].evidence_type`, which has `added.layers.evidence.lines[].evidence_type.value`, `added.layers.evidence.lines[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].evidence_type.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.evidence.lines[].evidence_type`:
 - Formats: `1.0–1.4`.
@@ -897,7 +897,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].id`, which has `added.layers.evidence.lines[].id.value`, `added.layers.evidence.lines[].id.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].id`, which has `added.layers.evidence.lines[].id.value`, `added.layers.evidence.lines[].id.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.evidence.lines[].id`:
 - Formats: `1.0–1.4`.
@@ -965,7 +965,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Quantity](serialized-types.md#contract-1455031b13a5c917) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.dose.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.dose.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.dose`:
 - Formats: `1.1–1.4`.
@@ -983,7 +983,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.duration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.duration.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.duration`:
 - Formats: `1.1–1.4`.
@@ -1015,7 +1015,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.intake.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.intake.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.intake`:
 - Formats: `1.1–1.4`.
@@ -1033,7 +1033,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.measured_concentration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.measured_concentration.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.measured_concentration`:
 - Formats: `1.1–1.4`.
@@ -1051,7 +1051,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Quantity](serialized-types.md#contract-1455031b13a5c917) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.nominal_concentration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.nominal_concentration.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.nominal_concentration`:
 - Formats: `1.1–1.4`.
@@ -1101,7 +1101,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.systemic_exposure.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].intervention.systemic_exposure.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].intervention.systemic_exposure`:
 - Formats: `1.1–1.4`.
@@ -1118,8 +1118,8 @@ Meaning: The added [evidence.lines[].items[]](fields.md) field.
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:EvidenceItem](serialized-types.md#contract-c472a949d87e5b15) representation.
 - Form 2: type "string".
-- value follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].items[].paraphrase`].
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].items[].paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].items[]`:
 - Formats: `1.0–1.4`.
@@ -1187,7 +1187,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].quote`, which has `added.layers.evidence.lines[].quote.value`, `added.layers.evidence.lines[].quote.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].quote`, which has `added.layers.evidence.lines[].quote.value`, `added.layers.evidence.lines[].quote.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.evidence.lines[].quote`:
 - Formats: `1.0–1.4`.
@@ -1228,8 +1228,8 @@ Applicability: For `added.layers.evidence.lines[].quote_withheld`:
 Meaning: The added [evidence.lines[].replication](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:evidence.lines[].replication](serialized-types.md#contract-1baadd67b6fb1667) representation.
-- Form 2: type "object"; members `failed`, `independent`, `status`; required `status`; `status` is one of `"replicated"`, `"partially"`, `"not_replicated"`, `"not_attempted"`, `"unknown"`; allOf [Form 3, Form 4]; `failed` follows Form 5; `independent` follows Form 5; `status` follows Form 6; additional properties forbidden.
+- Form 1: type "object"; members `failed`, `independent`, `status`; required `status`; `status` is one of `"replicated"`, `"partially"`, `"not_replicated"`, `"not_attempted"`, `"unknown"`; allOf [Form 3, Form 4]; `failed` follows Form 5; `independent` follows Form 5; `status` follows Form 6; additional properties forbidden.
+- Form 2: the [$defs/extended:added:evidence.lines[].replication](serialized-types.md#contract-1baadd67b6fb1667) representation.
 - Form 3: then Form 7 when [has `this record.status` and if `this record.status` is present, it is one of `"replicated"`, `"partially"`].
 - Form 4: then Form 8 when [has `this record.status` and if `this record.status` is present, it equals `"not_replicated"`].
 - Form 5: type "array"; items Form 9; minItems `0`.
@@ -1238,8 +1238,8 @@ Representation: Use Form 1 or Form 2.
 - Form 8: members `failed`; required `failed`; `failed` follows Form 10.
 - Form 9: the [$defs/extended:reference](serialized-types.md#contract-2334c7b022574eac) representation.
 - Form 10: minItems `1`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.evidence.lines[].replication`:
 - Formats: `1.0–1.4`.
@@ -1255,12 +1255,12 @@ Meaning: The added [evidence.lines[].result_estimate](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
 - Form 1: anyOf [Form 7, Form 8].
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "object"; members `value`; `value` follows Form 5.
-- Form 4: type "string".
-- Form 5: type "object".
-- Form 6: anyOf [Form 9, Form 10].
-- Form 7: type "object"; members `basis_quote`, `paraphrase`, `src`, `value`; required `src`, `value`; `paraphrase` equals `true`; allOf [Form 11]; `basis_quote` follows Form 12; `paraphrase` follows Form 13; `src` follows Form 12; `value` follows Form 6; additional properties forbidden; when `basis_quote` exists, requires `paraphrase`; when `paraphrase` exists, requires `basis_quote`.
+- Form 2: members `value`; `value` follows Form 5.
+- Form 3: type "object"; members `value`; `value` follows Form 6.
+- Form 4: anyOf [Form 9, Form 10].
+- Form 5: type "string".
+- Form 6: type "object".
+- Form 7: type "object"; members `basis_quote`, `paraphrase`, `src`, `value`; required `src`, `value`; `paraphrase` equals `true`; allOf [Form 11]; `basis_quote` follows Form 12; `paraphrase` follows Form 13; `src` follows Form 12; `value` follows Form 4; additional properties forbidden; when `basis_quote` exists, requires `paraphrase`; when `paraphrase` exists, requires `basis_quote`.
 - Form 8: allOf [Form 9, Form 14].
 - Form 9: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 10: type "object"; members `contrast`, `measure`, `reported`, `scale`; required `contrast`, `measure`, `reported`, `scale`; `contrast` follows Form 12; `measure` follows Form 12; `reported` follows Form 12; `scale` follows Form 12; additional properties forbidden.
@@ -1268,14 +1268,14 @@ Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
 - Form 12: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 13: const true.
 - Form 14: type ["string","number","boolean","null"].
-- Form 15: members `src`, `value`; `src` follows Form 12; `value` follows Form 4.
+- Form 15: members `src`, `value`; `src` follows Form 12; `value` follows Form 5.
 - field follows Form 1.
 - field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - field follows Form 3 in 1.1, 1.2, 1.3, 1.4 when [has `standard_version` and if `standard_version` is present, it is one of `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`].
-- value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 5 in 1.1, 1.2, 1.3, 1.4 when [has `standard_version` and if `standard_version` is present, it is one of `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`].
-- value follows Form 6 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].result_estimate`, which has `added.layers.evidence.lines[].result_estimate.value`, `added.layers.evidence.lines[].result_estimate.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].result_estimate.paraphrase` that equals `true`.
-- value follows Form 4 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].result_estimate.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].result_estimate`, which has `added.layers.evidence.lines[].result_estimate.value`, `added.layers.evidence.lines[].result_estimate.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].result_estimate.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 4 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].result_estimate`, which has `added.layers.evidence.lines[].result_estimate.value`, `added.layers.evidence.lines[].result_estimate.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].result_estimate.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 5 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].result_estimate.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].result_estimate`, which has `added.layers.evidence.lines[].result_estimate.value`, `added.layers.evidence.lines[].result_estimate.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].result_estimate.paraphrase` that equals `true`.
+- value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- value follows Form 6 in 1.1, 1.2, 1.3, 1.4 when [has `standard_version` and if `standard_version` is present, it is one of `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`].
 
 Applicability: For `added.layers.evidence.lines[].result_estimate`:
 - Formats: `1.0–1.4`.
@@ -1293,7 +1293,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].retraction_status.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].retraction_status.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].retraction_status`:
 - Formats: `1.0–1.4`.
@@ -1368,7 +1368,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndSource](serialized-types.md#contract-133d5141fa289a09) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].statistical_procedure.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].statistical_procedure.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].statistical_procedure`:
 - Formats: `1.0–1.4`.
@@ -1386,7 +1386,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Assessment](serialized-types.md#contract-30f44253cd772007) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].strength.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].strength.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].strength`:
 - Formats: `1.0–1.4`.
@@ -1412,8 +1412,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].study_system`, which has `added.layers.evidence.lines[].study_system.value`, `added.layers.evidence.lines[].study_system.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_system.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].study_system.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].study_system`, which has `added.layers.evidence.lines[].study_system.value`, `added.layers.evidence.lines[].study_system.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_system.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].study_system`, which has `added.layers.evidence.lines[].study_system.value`, `added.layers.evidence.lines[].study_system.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_system.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].study_system.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].study_system`, which has `added.layers.evidence.lines[].study_system.value`, `added.layers.evidence.lines[].study_system.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_system.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.evidence.lines[].study_system`:
 - Formats: `1.0–1.4`.
@@ -1439,8 +1439,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].study_type`, which has `added.layers.evidence.lines[].study_type.value`, `added.layers.evidence.lines[].study_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_type.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].study_type.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].study_type`, which has `added.layers.evidence.lines[].study_type.value`, `added.layers.evidence.lines[].study_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].study_type`, which has `added.layers.evidence.lines[].study_type.value`, `added.layers.evidence.lines[].study_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].study_type.paraphrase`]; in anyOf option 1 at `added.layers.evidence.lines[].study_type`, which has `added.layers.evidence.lines[].study_type.value`, `added.layers.evidence.lines[].study_type.src` and has JSON type `"object"` and selects `added.layers.evidence.lines[].study_type.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.evidence.lines[].study_type`:
 - Formats: `1.0–1.4`.
@@ -1458,7 +1458,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].system.age_at_start.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].system.age_at_start.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].system.age_at_start`:
 - Formats: `1.1–1.4`.
@@ -1476,7 +1476,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].system.assessment_age.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.lines[].system.assessment_age.paraphrase`].
 
 Applicability: For `added.layers.evidence.lines[].system.assessment_age`:
 - Formats: `1.1–1.4`.
@@ -1631,7 +1631,7 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 8: type ["string","number","boolean","null"].
 - field follows Form 1.
 - field follows Form 2 in 1.2, 1.3, 1.4 when [has `standard_version` and if `standard_version` is present, it is one of `"1.2"`, `"1.3"`, `"1.4"`].
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].target_ref`, which has `added.layers.evidence.lines[].target_ref.value`, `added.layers.evidence.lines[].target_ref.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.lines[].target_ref`, which has `added.layers.evidence.lines[].target_ref.value`, `added.layers.evidence.lines[].target_ref.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.evidence.lines[].target_ref`:
 - Formats: `1.0–1.4`.
@@ -1646,8 +1646,8 @@ Applicability: For `added.layers.evidence.lines[].target_ref`:
 Meaning: The added [evidence.references[].access_context](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/added:evidence.references[].access_context](serialized-types.md#contract-91e4cfb471effc5e) representation.
-- Form 2: type "object"; members `alternate_source_refs`, `inspected_locator_range`, `limitation`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; required `inspected_locator_range`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; `retrieval_status` is one of `"retrieved"`, `"failed"`, `"excluded"`, `"unknown"`; `text_scope` is one of `"abstract"`, `"full_text"`, `"supplement"`, `"metadata"`, `"unknown"`; `alternate_source_refs` follows Form 3; `inspected_locator_range` follows Form 4; `limitation` follows Form 5; `retrieval_record_ref` follows Form 6; `retrieval_status` follows Form 7; `source_ref` follows Form 8; `text_scope` follows Form 9; `truncated` follows Form 10; additional properties forbidden.
+- Form 1: type "object"; members `alternate_source_refs`, `inspected_locator_range`, `limitation`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; required `inspected_locator_range`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; `retrieval_status` is one of `"retrieved"`, `"failed"`, `"excluded"`, `"unknown"`; `text_scope` is one of `"abstract"`, `"full_text"`, `"supplement"`, `"metadata"`, `"unknown"`; `alternate_source_refs` follows Form 3; `inspected_locator_range` follows Form 4; `limitation` follows Form 5; `retrieval_record_ref` follows Form 6; `retrieval_status` follows Form 7; `source_ref` follows Form 8; `text_scope` follows Form 9; `truncated` follows Form 10; additional properties forbidden.
+- Form 2: the [$defs/added:evidence.references[].access_context](serialized-types.md#contract-91e4cfb471effc5e) representation.
 - Form 3: type "array"; items Form 11; minItems `0`.
 - Form 4: oneOf [Form 12, Form 13].
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
@@ -1662,8 +1662,8 @@ Representation: Use Form 1 or Form 2.
 - Form 14: type "object"; members `kind`, `label`, `reason`; required `kind`, `label`, `reason`; `kind` equals `"unavailable"`; `kind` follows Form 16; `label` follows Form 5; `reason` follows Form 5; additional properties forbidden.
 - Form 15: type "object"; members `end`, `start`, `unit`; required `end`, `start`, `unit`; `unit` is one of `"byte"`, `"unicode_codepoint"`; additional properties forbidden.
 - Form 16: const "unavailable".
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.evidence.references[].access_context`:
 - Formats: `1.0–1.4`.
@@ -1689,8 +1689,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.references[].citation_relation`, which has `added.layers.evidence.references[].citation_relation.value`, `added.layers.evidence.references[].citation_relation.src` and has JSON type `"object"` and selects `added.layers.evidence.references[].citation_relation.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.references[].citation_relation.paraphrase`]; in anyOf option 1 at `added.layers.evidence.references[].citation_relation`, which has `added.layers.evidence.references[].citation_relation.value`, `added.layers.evidence.references[].citation_relation.src` and has JSON type `"object"` and selects `added.layers.evidence.references[].citation_relation.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.references[].citation_relation`, which has `added.layers.evidence.references[].citation_relation.value`, `added.layers.evidence.references[].citation_relation.src` and has JSON type `"object"` and selects `added.layers.evidence.references[].citation_relation.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.evidence.references[].citation_relation.paraphrase`]; in anyOf option 1 at `added.layers.evidence.references[].citation_relation`, which has `added.layers.evidence.references[].citation_relation.value`, `added.layers.evidence.references[].citation_relation.src` and has JSON type `"object"` and selects `added.layers.evidence.references[].citation_relation.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.evidence.references[].citation_relation`:
 - Formats: `1.0–1.4`.
@@ -1705,8 +1705,8 @@ Applicability: For `added.layers.evidence.references[].citation_relation`:
 Meaning: The added [evidence.references[].funding_coi](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:evidence.references[].funding_coi](serialized-types.md#contract-4bc4594517e8a41b) representation.
-- Form 2: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 1: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 2: the [$defs/extended:added:evidence.references[].funding_coi](serialized-types.md#contract-4bc4594517e8a41b) representation.
 - Form 3: oneOf [Form 5, Form 6].
 - Form 4: type "array"; items Form 7; minItems `0`.
 - Form 5: type "object"; members `kind`, `text`; required `kind`, `text`; `kind` equals `"text"`; `kind` follows Form 8; `text` follows Form 7; additional properties forbidden.
@@ -1714,8 +1714,8 @@ Representation: Use Form 1 or Form 2.
 - Form 7: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 8: const "text".
 - Form 9: enum ["none_declared","not_reported"].
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.evidence.references[].funding_coi`:
 - Formats: `1.0–1.4`.
@@ -1737,7 +1737,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.references[].identifier`, which has `added.layers.evidence.references[].identifier.value`, `added.layers.evidence.references[].identifier.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.evidence.references[].identifier`, which has `added.layers.evidence.references[].identifier.value`, `added.layers.evidence.references[].identifier.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.evidence.references[].identifier`:
 - Formats: `1.0–1.4`.
@@ -1780,7 +1780,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.black_box`, which has `added.layers.mechanism.black_box.value`, `added.layers.mechanism.black_box.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.black_box`, which has `added.layers.mechanism.black_box.value`, `added.layers.mechanism.black_box.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.mechanism.black_box`:
 - Formats: `1.0–1.4`.
@@ -1802,7 +1802,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.entities[].id`, which has `added.layers.mechanism.entities[].id.value`, `added.layers.mechanism.entities[].id.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.entities[].id`, which has `added.layers.mechanism.entities[].id.value`, `added.layers.mechanism.entities[].id.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.mechanism.entities[].id`:
 - Formats: `1.0–1.4`.
@@ -1853,7 +1853,7 @@ Representation: Use Form 1 or Form 2.
 - Form 3: the [$defs/Logical:Qualifier](serialized-types.md#contract-b1ee3d91a1a2aa16) representation.
 - Form 4: type "array"; items Form 3; minItems `1`.
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].context.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].context.paraphrase`].
 
 Applicability: For `added.layers.mechanism.steps[].context`:
 - Formats: `1.0–1.4`.
@@ -1867,7 +1867,7 @@ Applicability: For `added.layers.mechanism.steps[].context`:
 
 Meaning: The added [mechanism.steps[].evidence_refs[]](fields.md) field.
 
-Representation: value follows [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
 Applicability: For `added.layers.mechanism.steps[].evidence_refs[]`:
 - Formats: `1.0–1.4`.
@@ -1893,8 +1893,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].evidence_type`, which has `added.layers.mechanism.steps[].evidence_type.value`, `added.layers.mechanism.steps[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].evidence_type.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].evidence_type.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].evidence_type`, which has `added.layers.mechanism.steps[].evidence_type.value`, `added.layers.mechanism.steps[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].evidence_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].evidence_type`, which has `added.layers.mechanism.steps[].evidence_type.value`, `added.layers.mechanism.steps[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].evidence_type.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].evidence_type.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].evidence_type`, which has `added.layers.mechanism.steps[].evidence_type.value`, `added.layers.mechanism.steps[].evidence_type.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].evidence_type.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.mechanism.steps[].evidence_type`:
 - Formats: `1.0–1.4`.
@@ -1916,7 +1916,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].id`, which has `added.layers.mechanism.steps[].id.value`, `added.layers.mechanism.steps[].id.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].id`, which has `added.layers.mechanism.steps[].id.value`, `added.layers.mechanism.steps[].id.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.mechanism.steps[].id`:
 - Formats: `1.0–1.4`.
@@ -1938,7 +1938,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].object_ref`, which has `added.layers.mechanism.steps[].object_ref.value`, `added.layers.mechanism.steps[].object_ref.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].object_ref`, which has `added.layers.mechanism.steps[].object_ref.value`, `added.layers.mechanism.steps[].object_ref.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.mechanism.steps[].object_ref`:
 - Formats: `1.0–1.4`.
@@ -1964,8 +1964,8 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 9: type ["string","number","boolean","null"].
 - Form 10: members `src`, `value`; `src` follows Form 7; `value` follows Form 3.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].relation`, which has `added.layers.mechanism.steps[].relation.value`, `added.layers.mechanism.steps[].relation.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].relation.paraphrase` that equals `true`.
-- value follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].relation.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].relation`, which has `added.layers.mechanism.steps[].relation.value`, `added.layers.mechanism.steps[].relation.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].relation.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].relation`, which has `added.layers.mechanism.steps[].relation.value`, `added.layers.mechanism.steps[].relation.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].relation.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].relation.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].relation`, which has `added.layers.mechanism.steps[].relation.value`, `added.layers.mechanism.steps[].relation.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].relation.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.mechanism.steps[].relation`:
 - Formats: `1.0–1.4`.
@@ -1988,8 +1988,8 @@ Representation: Use Form 1 or Form 2.
 - Form 6: const true.
 - Form 7: members `src`, `value`; `value` is one of `"positive"`, `"negative"`, `"unspecified"`; `src` follows Form 5; `value` follows Form 2.
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].sign`, which has `added.layers.mechanism.steps[].sign.value`, `added.layers.mechanism.steps[].sign.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].sign.paraphrase` that equals `true` and selects `added.layers.mechanism.steps[].sign.value` that is one of `"positive"`, `"negative"`, `"unspecified"`.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].sign.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].sign`, which has `added.layers.mechanism.steps[].sign.value`, `added.layers.mechanism.steps[].sign.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].sign.paraphrase` that equals `true` and selects `added.layers.mechanism.steps[].sign.value` that is one of `"positive"`, `"negative"`, `"unspecified"`.
+- use [source object](serialized-types.md#contract-392d5d9cb115120d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].sign`, which has `added.layers.mechanism.steps[].sign.value`, `added.layers.mechanism.steps[].sign.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].sign.paraphrase` that equals `true` and selects `added.layers.mechanism.steps[].sign.value` that is one of `"positive"`, `"negative"`, `"unspecified"`.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.mechanism.steps[].sign.paraphrase`]; in anyOf option 1 at `added.layers.mechanism.steps[].sign`, which has `added.layers.mechanism.steps[].sign.value`, `added.layers.mechanism.steps[].sign.src` and has JSON type `"object"` and selects `added.layers.mechanism.steps[].sign.paraphrase` that equals `true` and selects `added.layers.mechanism.steps[].sign.value` that is one of `"positive"`, `"negative"`, `"unspecified"`.
 
 Applicability: For `added.layers.mechanism.steps[].sign`:
 - Formats: `1.0–1.4`.
@@ -2011,7 +2011,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].subject_ref`, which has `added.layers.mechanism.steps[].subject_ref.value`, `added.layers.mechanism.steps[].subject_ref.src` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.mechanism.steps[].subject_ref`, which has `added.layers.mechanism.steps[].subject_ref.value`, `added.layers.mechanism.steps[].subject_ref.src` and has JSON type `"object"`.
 
 Applicability: For `added.layers.mechanism.steps[].subject_ref`:
 - Formats: `1.0–1.4`.
@@ -2043,7 +2043,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Interval](serialized-types.md#contract-d2fc3ac7bf041eb9) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].age_window.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].age_window.paraphrase`].
 
 Applicability: For `added.layers.predictions[].age_window`:
 - Formats: `1.0–1.4`.
@@ -2080,7 +2080,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextOrRecord](serialized-types.md#contract-ff59728e89881512) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].comparator.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].comparator.paraphrase`].
 
 Applicability: For `added.layers.predictions[].comparator`:
 - Formats: `1.0–1.4`.
@@ -2098,7 +2098,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Assessment](serialized-types.md#contract-30f44253cd772007) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].control_quality.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].control_quality.paraphrase`].
 
 Applicability: For `added.layers.predictions[].control_quality`:
 - Formats: `1.0–1.4`.
@@ -2116,7 +2116,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].control_reference.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].control_reference.paraphrase`].
 
 Applicability: For `added.layers.predictions[].control_reference`:
 - Formats: `1.0–1.4`.
@@ -2177,7 +2177,7 @@ Representation: Use Form 1 or Form 2.
 - Form 6: const true.
 - Form 7: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.predictions[].direction`, which has `added.layers.predictions[].direction.value`, `added.layers.predictions[].direction.src` and has JSON type `"object"` and selects `added.layers.predictions[].direction.paraphrase` that equals `true`.
+- use [source object](serialized-types.md#contract-059e742506e23fe2) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.predictions[].direction`, which has `added.layers.predictions[].direction.value`, `added.layers.predictions[].direction.src` and has JSON type `"object"` and selects `added.layers.predictions[].direction.paraphrase` that equals `true`.
 
 Applicability: For `added.layers.predictions[].direction`:
 - Formats: `1.0–1.4`.
@@ -2211,7 +2211,7 @@ Representation: Use Form 1.
 - Form 1: type "object"; members `basis_quote`, `direction`, `factor`, `prespecified`; required `basis_quote`, `direction`, `factor`, `prespecified`; `prespecified` equals `true`; `basis_quote` follows Form 2; `direction` follows Form 2; `factor` follows Form 2; `prespecified` follows Form 3; additional properties forbidden.
 - Form 2: type "string"; minLength `1`.
 - Form 3: const true.
-- value follows Form 1.
+- use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 1.
 
 Applicability: For `added.layers.predictions[].effect_modifiers[]`:
 - Formats: `1.0–1.4`.
@@ -2295,7 +2295,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:IntervalAndRule](serialized-types.md#contract-f695b07f7893edc5) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].equivalence_bounds.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].equivalence_bounds.paraphrase`].
 
 Applicability: For `added.layers.predictions[].equivalence_bounds`:
 - Formats: `1.0–1.4`.
@@ -2310,13 +2310,13 @@ Applicability: For `added.layers.predictions[].equivalence_bounds`:
 Meaning: The added [predictions[].existing_data_tests](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:predictions[].existing_data_tests[]](serialized-types.md#contract-743502fb04b3b103) representation.
-- Form 2: type "array"; items Form 3; minItems `1`.
+- Form 1: type "array"; items Form 3; minItems `1`.
+- Form 2: the [$defs/extended:added:predictions[].existing_data_tests[]](serialized-types.md#contract-743502fb04b3b103) representation.
 - Form 3: type "object"; members `access`, `dataset`, `est_cost`, `est_duration`, `estimate_basis`, `estimate_scope`, `what_it_can_show`; required `dataset`, `what_it_can_show`; `access` is one of `"open"`, `"controlled"`, `"commercial"`; allOf [Form 4]; additional properties forbidden.
 - Form 4: then Form 5 when [matches at least one of [has `this record.est_duration`; has `this record.est_cost`]].
 - Form 5: required `estimate_basis`, `estimate_scope`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.predictions[].existing_data_tests`:
 - Formats: `1.0–1.4`.
@@ -2364,7 +2364,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].horizon.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].horizon.paraphrase`].
 
 Applicability: For `added.layers.predictions[].horizon`:
 - Formats: `1.0–1.4`.
@@ -2396,7 +2396,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndSource](serialized-types.md#contract-133d5141fa289a09) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intercurrent_events[].justification.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intercurrent_events[].justification.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intercurrent_events[].justification`:
 - Formats: `1.0–1.4`.
@@ -2528,7 +2528,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Quantity](serialized-types.md#contract-1455031b13a5c917) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.dose.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.dose.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.dose`:
 - Formats: `1.0–1.4`.
@@ -2546,7 +2546,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.duration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.duration.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.duration`:
 - Formats: `1.0–1.4`.
@@ -2578,7 +2578,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.intake.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.intake.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.intake`:
 - Formats: `1.0–1.4`.
@@ -2596,7 +2596,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.measured_concentration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.measured_concentration.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.measured_concentration`:
 - Formats: `1.0–1.4`.
@@ -2614,7 +2614,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Quantity](serialized-types.md#contract-1455031b13a5c917) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.nominal_concentration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.nominal_concentration.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.nominal_concentration`:
 - Formats: `1.0–1.4`.
@@ -2668,7 +2668,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityAndSource](serialized-types.md#contract-c861c8a59e3f1630) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.systemic_exposure.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].intervention.systemic_exposure.paraphrase`].
 
 Applicability: For `added.layers.predictions[].intervention.systemic_exposure`:
 - Formats: `1.0–1.4`.
@@ -2714,7 +2714,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:DistributionOrAssessment](serialized-types.md#contract-427abdfd1bed5c11) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].predictive_uncertainty.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].predictive_uncertainty.paraphrase`].
 
 Applicability: For `added.layers.predictions[].predictive_uncertainty`:
 - Formats: `1.0–1.4`.
@@ -2732,7 +2732,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:RelationRecord](serialized-types.md#contract-21978b3bb9613cde) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].relational_prediction.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].relational_prediction.paraphrase`].
 
 Applicability: For `added.layers.predictions[].relational_prediction`:
 - Formats: `1.0–1.4`.
@@ -2747,8 +2747,8 @@ Applicability: For `added.layers.predictions[].relational_prediction`:
 Meaning: The added [predictions[].resolution](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:predictions[].resolution](serialized-types.md#contract-d1afa63489dd757c) representation.
-- Form 2: type "object"; members `check_where`, `criterion`, `outcome`, `outcome_candidates`, `resolves_by`; required `outcome`; anyOf [Form 3, Form 4, Form 5, Form 6]; `check_where` follows Form 7; `criterion` follows Form 8; `outcome` follows Form 9; `outcome_candidates` follows Form 10; `resolves_by` follows Form 11; additional properties forbidden.
+- Form 1: type "object"; members `check_where`, `criterion`, `outcome`, `outcome_candidates`, `resolves_by`; required `outcome`; anyOf [Form 3, Form 4, Form 5, Form 6]; `check_where` follows Form 7; `criterion` follows Form 8; `outcome` follows Form 9; `outcome_candidates` follows Form 10; `resolves_by` follows Form 11; additional properties forbidden.
+- Form 2: the [$defs/extended:added:predictions[].resolution](serialized-types.md#contract-d1afa63489dd757c) representation.
 - Form 3: required `criterion`.
 - Form 4: required `resolves_by`.
 - Form 5: required `check_where`.
@@ -2774,8 +2774,8 @@ Representation: Use Form 1 or Form 2.
 - Form 25: type "string"; format `"date"`.
 - Form 26: const "timestamp".
 - Form 27: const "event".
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.predictions[].resolution`:
 - Formats: `1.0–1.4`.
@@ -2837,7 +2837,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].system.age_at_start.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].system.age_at_start.paraphrase`].
 
 Applicability: For `added.layers.predictions[].system.age_at_start`:
 - Formats: `1.0–1.4`.
@@ -2855,7 +2855,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrInterval](serialized-types.md#contract-8c318e09adcd03dc) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].system.assessment_age.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].system.assessment_age.paraphrase`].
 
 Applicability: For `added.layers.predictions[].system.assessment_age`:
 - Formats: `1.0–1.4`.
@@ -3042,7 +3042,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityOrRule](serialized-types.md#contract-55cadf2295c068b1) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].threshold.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.predictions[].threshold.paraphrase`].
 
 Applicability: For `added.layers.predictions[].threshold`:
 - Formats: `1.0–1.4`.
@@ -3091,7 +3091,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:EvidenceAssessment](serialized-types.md#contract-e12951d7204531dd) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.biomarker.validation.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.biomarker.validation.paraphrase`].
 
 Applicability: For `added.layers.profile.biomarker.validation`:
 - Formats: `1.0–1.4`.
@@ -3108,8 +3108,8 @@ Meaning: The added [profile.combination.components[]](fields.md) field.
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Intervention](serialized-types.md#contract-78c5049a3bf73ed8) representation.
 - Form 2: type "string".
-- value follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.combination.components[].paraphrase`].
+- use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.combination.components[].paraphrase`].
 
 Applicability: For `added.layers.profile.combination.components[]`:
 - Formats: `1.0–1.4`.
@@ -3127,7 +3127,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Assessment](serialized-types.md#contract-30f44253cd772007) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.combination.effect.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.combination.effect.paraphrase`].
 
 Applicability: For `added.layers.profile.combination.effect`:
 - Formats: `1.0–1.4`.
@@ -3173,7 +3173,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityInterval](serialized-types.md#contract-3d9142ac58c48f21) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.dose_response.range.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.dose_response.range.paraphrase`].
 
 Applicability: For `added.layers.profile.dose_response.range`:
 - Formats: `1.0–1.4`.
@@ -3205,7 +3205,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndQuantity](serialized-types.md#contract-04b60e40fa130fa3) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.dose_response.x_axis.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.dose_response.x_axis.paraphrase`].
 
 Applicability: For `added.layers.profile.dose_response.x_axis`:
 - Formats: `1.0–1.4`.
@@ -3248,16 +3248,16 @@ Applicability: For `added.layers.profile.harm`:
 Meaning: The added [profile.human_testability](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:profile.human_testability](serialized-types.md#contract-c6102fb9143f0c83) representation.
-- Form 2: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
+- Form 1: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
+- Form 2: the [$defs/extended:added:profile.human_testability](serialized-types.md#contract-c6102fb9143f0c83) representation.
 - Form 3: then Form 7 when [has `this record.feasible` and if `this record.feasible` is present, it equals `"with_conditions"`].
 - Form 4: type "array"; items Form 6; minItems `0`.
 - Form 5: enum ["yes","with_conditions","no","unknown"].
 - Form 6: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 7: members `prerequisites`; required `prerequisites`; `prerequisites` follows Form 8.
 - Form 8: minItems `1`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.profile.human_testability`:
 - Formats: `1.0–1.4`.
@@ -3275,7 +3275,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndEvidence](serialized-types.md#contract-d1a323ac0d7f86a3) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.transfer_scope.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.profile.transfer_scope.paraphrase`].
 
 Applicability: For `added.layers.profile.transfer_scope`:
 - Formats: `1.0–1.4`.
@@ -3318,8 +3318,8 @@ Applicability: For `added.layers.provenance.claim_author`:
 Meaning: The added [provenance.claim_author_coi](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:added:evidence.references[].funding_coi](serialized-types.md#contract-4bc4594517e8a41b) representation.
-- Form 2: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 1: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 2: the [$defs/extended:added:evidence.references[].funding_coi](serialized-types.md#contract-4bc4594517e8a41b) representation.
 - Form 3: oneOf [Form 5, Form 6].
 - Form 4: type "array"; items Form 7; minItems `0`.
 - Form 5: type "object"; members `kind`, `text`; required `kind`, `text`; `kind` equals `"text"`; `kind` follows Form 8; `text` follows Form 7; additional properties forbidden.
@@ -3327,8 +3327,8 @@ Representation: Use Form 1 or Form 2.
 - Form 7: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 8: const "text".
 - Form 9: enum ["none_declared","not_reported"].
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-fbd1f31b11b877af) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `added.layers.provenance.claim_author_coi`:
 - Formats: `1.2–1.4`.
@@ -3342,7 +3342,7 @@ Applicability: For `added.layers.provenance.claim_author_coi`:
 
 Meaning: The added [provenance.contributions[]](fields.md) field.
 
-Representation: value follows [Logical:Contribution](serialized-types.md#contract-2f35fd3ebe3ba0cc) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:Contribution](serialized-types.md#contract-2f35fd3ebe3ba0cc) form.
 
 Applicability: For `added.layers.provenance.contributions[]`:
 - Formats: `1.0–1.4`.
@@ -3356,7 +3356,7 @@ Applicability: For `added.layers.provenance.contributions[]`:
 
 Meaning: The added [provenance.field_sources[]](fields.md) field.
 
-Representation: value follows [Logical:FieldSource](serialized-types.md#contract-5920e6aae7b75814) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:FieldSource](serialized-types.md#contract-5920e6aae7b75814) form.
 
 Applicability: For `added.layers.provenance.field_sources[]`:
 - Formats: `1.0–1.4`.
@@ -3374,7 +3374,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.foreknowledge.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.foreknowledge.paraphrase`].
 
 Applicability: For `added.layers.provenance.foreknowledge`:
 - Formats: `1.0–1.4`.
@@ -3421,7 +3421,7 @@ Applicability: For `added.layers.provenance.heuristic_principle`:
 
 Meaning: The added [provenance.inspiration_refs[]](fields.md) field.
 
-Representation: value follows [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
 Applicability: For `added.layers.provenance.inspiration_refs[]`:
 - Formats: `1.0–1.4`.
@@ -3461,7 +3461,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.model.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.model.paraphrase`].
 
 Applicability: For `added.layers.provenance.model`:
 - Formats: `1.0–1.4`.
@@ -3503,7 +3503,7 @@ Applicability: For `added.layers.provenance.original_artifact`:
 
 Meaning: The added [provenance.parent_refs[]](fields.md) field.
 
-Representation: value follows [Logical:VersionReference](serialized-types.md#contract-491e17b7e4de7742) form.
+Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:VersionReference](serialized-types.md#contract-491e17b7e4de7742) form.
 
 Applicability: For `added.layers.provenance.parent_refs[]`:
 - Formats: `1.0–1.4`.
@@ -3521,7 +3521,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.registration.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.registration.paraphrase`].
 
 Applicability: For `added.layers.provenance.registration`:
 - Formats: `1.0–1.4`.
@@ -3539,7 +3539,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-a0cf285ea7f32eb8) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.transformation.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.transformation.paraphrase`].
 
 Applicability: For `added.layers.provenance.transformation`:
 - Formats: `1.0–1.4`.
@@ -3557,7 +3557,7 @@ Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TranslationRecord](serialized-types.md#contract-c04b3c3ce45f6a16) representation.
 - Form 2: type "string".
 - use [source object](serialized-types.md#contract-8b139bd158b8a0e4) with value Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.translation.paraphrase`].
+- use [source object](serialized-types.md#contract-e380c557a6a00f8d) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when [has `added.layers.provenance.translation.paraphrase`].
 
 Applicability: For `added.layers.provenance.translation`:
 - Formats: `1.0–1.4`.
@@ -3632,18 +3632,18 @@ Applicability: For `author.layers.appendix.source_extensions`:
 Meaning: The author [core.alternative_explanations](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/author:core.alternative_explanations[]](serialized-types.md#contract-91657139e169d6fe) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/author:core.alternative_explanations[]](serialized-types.md#contract-91657139e169d6fe) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `locator`, `shared_observation_refs`, `unresolved_reason`; required `claim_or_ref`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8, Form 9].
 - Form 8: required `locator`.
 - Form 9: required `id`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `author.layers.core.alternative_explanations`:
@@ -3680,7 +3680,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.assumptions[].fundamental`, which has `author.layers.core.assumptions[].fundamental.value`, `author.layers.core.assumptions[].fundamental.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.assumptions[].fundamental`, which has `author.layers.core.assumptions[].fundamental.value`, `author.layers.core.assumptions[].fundamental.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.core.assumptions[].fundamental`:
 - Formats: `1.0–1.4`.
@@ -3702,7 +3702,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.assumptions[].id`, which has `author.layers.core.assumptions[].id.value`, `author.layers.core.assumptions[].id.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.assumptions[].id`, which has `author.layers.core.assumptions[].id.value`, `author.layers.core.assumptions[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.core.assumptions[].id`:
 - Formats: `1.0–1.4`.
@@ -3756,7 +3756,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].id`, which has `author.layers.core.atoms[].id.value`, `author.layers.core.atoms[].id.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].id`, which has `author.layers.core.atoms[].id.value`, `author.layers.core.atoms[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.core.atoms[].id`:
 - Formats: `1.0–1.4`.
@@ -3778,7 +3778,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].operator`, which has `author.layers.core.atoms[].operator.value`, `author.layers.core.atoms[].operator.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].operator`, which has `author.layers.core.atoms[].operator.value`, `author.layers.core.atoms[].operator.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.core.atoms[].operator`:
 - Formats: `1.0–1.4`.
@@ -3802,7 +3802,7 @@ Representation: Use Form 1 or Form 2.
 - Form 7: type ["string","number","boolean","null"].
 - Form 8: type "null".
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].parent_ref`, which has `author.layers.core.atoms[].parent_ref.value`, `author.layers.core.atoms[].parent_ref.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.core.atoms[].parent_ref`, which has `author.layers.core.atoms[].parent_ref.value`, `author.layers.core.atoms[].parent_ref.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.core.atoms[].parent_ref`:
 - Formats: `1.0–1.4`.
@@ -3831,8 +3831,8 @@ Applicability: For `author.layers.core.atoms[].statement`:
 Meaning: The author [core.base_rate](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:core.base_rate](serialized-types.md#contract-bd1350b38c3096d8) representation.
-- Form 2: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
+- Form 1: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
+- Form 2: the [$defs/extended:author:core.base_rate](serialized-types.md#contract-bd1350b38c3096d8) representation.
 - Form 3: oneOf [Form 8, Form 9].
 - Form 4: type "integer"; minimum `1`.
 - Form 5: type "number"; maximum `1`; minimum `0`.
@@ -3840,8 +3840,8 @@ Representation: Use Form 1 or Form 2.
 - Form 7: the [$defs/extended:reference](serialized-types.md#contract-2334c7b022574eac) representation.
 - Form 8: type "string"; format `"date"`; pattern `"^\\d{4}-\\d{2}-\\d{2}(?![\\s\\S])"`.
 - Form 9: type "string"; format `"date-time"`; pattern `"^\\d{4}-\\d{2}-\\d{2}[Tt]"`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.core.base_rate`:
 - Formats: `1.0–1.4`.
@@ -3855,7 +3855,7 @@ Applicability: For `author.layers.core.base_rate`:
 
 Meaning: The author [core.context[]](fields.md) field.
 
-Representation: value follows [Logical:Qualifier](serialized-types.md#contract-b1ee3d91a1a2aa16) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:Qualifier](serialized-types.md#contract-b1ee3d91a1a2aa16) form.
 
 Applicability: For `author.layers.core.context[]`:
 - Formats: `1.0–1.4`.
@@ -3870,9 +3870,9 @@ Applicability: For `author.layers.core.context[]`:
 Meaning: The author [core.explains](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/author:core.explains[]](serialized-types.md#contract-551c44bfb9132537) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/author:core.explains[]](serialized-types.md#contract-551c44bfb9132537) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `atom_refs`, `id`, `locator`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `status`; required `id`, `mode`, `observation`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 7, Form 8]; then Form 9 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 10 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
 - Form 6: not Form 11.
@@ -3882,9 +3882,9 @@ Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
 - Form 10: not Form 9.
 - Form 11: anyOf [Form 12].
 - Form 12: required `locator`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `author.layers.core.explains`:
@@ -3928,8 +3928,8 @@ Applicability: For `author.layers.core.falsification_condition`:
 Meaning: The author [core.first_proposed](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/author:core.first_proposed](serialized-types.md#contract-7113e962a952f91c) representation.
-- Form 2: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
+- Form 1: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
+- Form 2: the [$defs/author:core.first_proposed](serialized-types.md#contract-7113e962a952f91c) representation.
 - Form 3: then Form 13 when [if `this record.precision` is present, it equals `"year"`].
 - Form 4: then Form 14 when [if `this record.precision` is present, it equals `"month"`].
 - Form 5: then Form 15 when [if `this record.precision` is present, it equals `"day"`].
@@ -3947,8 +3947,8 @@ Representation: Use Form 1 or Form 2.
 - Form 17: pattern `"^[0-9]{4}(?![\\s\\S])"`.
 - Form 18: pattern `"^[0-9]{4}-[0-9]{2}(?![\\s\\S])"`.
 - Form 19: pattern `"^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.core.first_proposed`:
 - Formats: `1.0–1.4`.
@@ -3976,7 +3976,7 @@ Applicability: For `author.layers.core.kind`:
 
 Meaning: The author [core.names[]](fields.md) field.
 
-Representation: value follows [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
+Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
 Applicability: For `author.layers.core.names[]`:
 - Formats: `1.3`, `1.4`.
@@ -3991,9 +3991,9 @@ Applicability: For `author.layers.core.names[]`:
 Meaning: The author [core.novelty_assessment](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/author:core.novelty_assessment](serialized-types.md#contract-ec03f6dcebd67897) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 5, Form 6, Form 7]; `as_of` follows Form 8; `new_content` follows Form 9; `prior_claim_refs` follows Form 10; `review_ref` follows Form 11; `search_scope_ref` follows Form 11; `shared_content` follows Form 9; `status` follows Form 12; additional properties forbidden.
+- Form 1: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 5, Form 6, Form 7]; `as_of` follows Form 8; `new_content` follows Form 9; `prior_claim_refs` follows Form 10; `review_ref` follows Form 11; `search_scope_ref` follows Form 11; `shared_content` follows Form 9; `status` follows Form 12; additional properties forbidden.
+- Form 2: the [$defs/author:core.novelty_assessment](serialized-types.md#contract-ec03f6dcebd67897) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: members `status`; `status` follows Form 13.
 - Form 5: then Form 14 when [has `this record.status` and if `this record.status` is present, it equals `"bounded_search"`].
 - Form 6: then Form 15 when [has `this record.status` and if `this record.status` is present, it equals `"expert_review"`].
@@ -4011,9 +4011,9 @@ Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
 - Form 18: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
 - Form 19: const "known_result".
 - Form 20: minItems `1`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `author.layers.core.novelty_assessment`:
@@ -4029,17 +4029,17 @@ Applicability: For `author.layers.core.novelty_assessment`:
 Meaning: The author [core.opens](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/author:core.opens[]](serialized-types.md#contract-aa76938bd4a6e957) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/author:core.opens[]](serialized-types.md#contract-aa76938bd4a6e957) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `atom_refs`, `enabling_method`, `id`, `locator`, `new_question`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `why_not_askable_today`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8].
 - Form 8: required `locator`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `author.layers.core.opens`:
@@ -4055,14 +4055,14 @@ Applicability: For `author.layers.core.opens`:
 Meaning: The author [core.potential_benefit](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/author:core.potential_benefit](serialized-types.md#contract-4860b51781386212) representation.
-- Form 2: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
+- Form 1: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
+- Form 2: the [$defs/author:core.potential_benefit](serialized-types.md#contract-4860b51781386212) representation.
 - Form 3: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 4: type "array"; items Form 3; minItems `0`.
 - Form 5: type "array"; items Form 6; minItems `0`.
 - Form 6: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.core.potential_benefit`:
 - Formats: `1.0–1.4`.
@@ -4077,11 +4077,11 @@ Applicability: For `author.layers.core.potential_benefit`:
 Meaning: The author [core.reinterprets](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/author:core.reinterprets[]](serialized-types.md#contract-6569b81b8267ec61) representation.
-- Form 2: type "array"; items Form 3; minItems `1`.
+- Form 1: type "array"; items Form 3; minItems `1`.
+- Form 2: the [$defs/author:core.reinterprets[]](serialized-types.md#contract-6569b81b8267ec61) representation.
 - Form 3: type "object"; members `atom_refs`, `current_interpretation`, `finding`, `finding_ref`, `id`, `proposed_interpretation`; required `atom_refs`, `current_interpretation`, `finding`, `id`, `proposed_interpretation`; additional properties forbidden.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.core.reinterprets`:
 - Formats: `1.0–1.4`.
@@ -4124,8 +4124,8 @@ Applicability: For `author.layers.core.statement`:
 Meaning: The author [core.testability](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/author:core.testability](serialized-types.md#contract-89c09148d33bbff2) representation.
-- Form 2: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
+- Form 1: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
+- Form 2: the [$defs/author:core.testability](serialized-types.md#contract-89c09148d33bbff2) representation.
 - Form 3: oneOf [Form 7, Form 8].
 - Form 4: enum ["feasible_now","needs_new_method","not_feasible","unclear"].
 - Form 5: enum ["testable","not_testable","unclear"].
@@ -4135,8 +4135,8 @@ Representation: Use Form 1 or Form 2.
 - Form 9: const "literal".
 - Form 10: const "reference".
 - Form 11: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.core.testability`:
 - Formats: `1.0–1.4`.
@@ -4151,17 +4151,17 @@ Applicability: For `author.layers.core.testability`:
 Meaning: The author [core.uncertainties](fields.md) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: the [$defs/author:core.uncertainties[]](serialized-types.md#contract-a80308db671e9a70) representation.
-- Form 2: members `value`; `value` follows Form 4.
-- Form 3: type "array"; items Form 5; minItems `1`.
+- Form 1: type "array"; items Form 5; minItems `1`.
+- Form 2: the [$defs/author:core.uncertainties[]](serialized-types.md#contract-a80308db671e9a70) representation.
+- Form 3: members `value`; `value` follows Form 4.
 - Form 4: items Form 6.
 - Form 5: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `locator`, `question`, `resolution_test_ref`, `target_ref`; required `id`, `question`; additional properties forbidden.
 - Form 6: not Form 7.
 - Form 7: anyOf [Form 8].
 - Form 8: required `locator`.
-- field follows Form 1.
-- field follows Form 2 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 3.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
+- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 - value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
 
 Applicability: For `author.layers.core.uncertainties`:
@@ -4212,7 +4212,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].direction`, which has `author.layers.evidence.lines[].direction.value`, `author.layers.evidence.lines[].direction.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].direction`, which has `author.layers.evidence.lines[].direction.value`, `author.layers.evidence.lines[].direction.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].direction`:
 - Formats: `1.0–1.4`.
@@ -4234,7 +4234,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].evidence_type`, which has `author.layers.evidence.lines[].evidence_type.value`, `author.layers.evidence.lines[].evidence_type.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].evidence_type`, which has `author.layers.evidence.lines[].evidence_type.value`, `author.layers.evidence.lines[].evidence_type.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].evidence_type`:
 - Formats: `1.0–1.4`.
@@ -4270,7 +4270,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].id`, which has `author.layers.evidence.lines[].id.value`, `author.layers.evidence.lines[].id.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].id`, which has `author.layers.evidence.lines[].id.value`, `author.layers.evidence.lines[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].id`:
 - Formats: `1.0–1.4`.
@@ -4424,7 +4424,7 @@ Applicability: For `author.layers.evidence.lines[].intervention.systemic_exposur
 
 Meaning: The author [evidence.lines[].items[]](fields.md) field.
 
-Representation: value follows [Logical:EvidenceItem](serialized-types.md#contract-c472a949d87e5b15) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:EvidenceItem](serialized-types.md#contract-c472a949d87e5b15) form.
 
 Applicability: For `author.layers.evidence.lines[].items[]`:
 - Formats: `1.0–1.4`.
@@ -4474,7 +4474,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].quote`, which has `author.layers.evidence.lines[].quote.value`, `author.layers.evidence.lines[].quote.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].quote`, which has `author.layers.evidence.lines[].quote.value`, `author.layers.evidence.lines[].quote.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].quote`:
 - Formats: `1.0–1.4`.
@@ -4489,8 +4489,8 @@ Applicability: For `author.layers.evidence.lines[].quote`:
 Meaning: The author [evidence.lines[].replication](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:evidence.lines[].replication](serialized-types.md#contract-73a65d4ce92a7035) representation.
-- Form 2: type "object"; members `failed`, `independent`, `status`; required `status`; `status` is one of `"replicated"`, `"partially"`, `"not_replicated"`, `"not_attempted"`, `"unknown"`; allOf [Form 3, Form 4]; `failed` follows Form 5; `independent` follows Form 5; `status` follows Form 6; additional properties forbidden.
+- Form 1: type "object"; members `failed`, `independent`, `status`; required `status`; `status` is one of `"replicated"`, `"partially"`, `"not_replicated"`, `"not_attempted"`, `"unknown"`; allOf [Form 3, Form 4]; `failed` follows Form 5; `independent` follows Form 5; `status` follows Form 6; additional properties forbidden.
+- Form 2: the [$defs/extended:author:evidence.lines[].replication](serialized-types.md#contract-73a65d4ce92a7035) representation.
 - Form 3: then Form 7 when [has `this record.status` and if `this record.status` is present, it is one of `"replicated"`, `"partially"`].
 - Form 4: then Form 8 when [has `this record.status` and if `this record.status` is present, it equals `"not_replicated"`].
 - Form 5: type "array"; items Form 9; minItems `0`.
@@ -4499,8 +4499,8 @@ Representation: Use Form 1 or Form 2.
 - Form 8: members `failed`; required `failed`; `failed` follows Form 10.
 - Form 9: the [$defs/extended:reference](serialized-types.md#contract-2334c7b022574eac) representation.
 - Form 10: minItems `1`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.evidence.lines[].replication`:
 - Formats: `1.0–1.4`.
@@ -4522,7 +4522,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].result_estimate`, which has `author.layers.evidence.lines[].result_estimate.value`, `author.layers.evidence.lines[].result_estimate.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].result_estimate`, which has `author.layers.evidence.lines[].result_estimate.value`, `author.layers.evidence.lines[].result_estimate.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].result_estimate`:
 - Formats: `1.0–1.4`.
@@ -4586,7 +4586,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].study_system`, which has `author.layers.evidence.lines[].study_system.value`, `author.layers.evidence.lines[].study_system.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].study_system`, which has `author.layers.evidence.lines[].study_system.value`, `author.layers.evidence.lines[].study_system.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].study_system`:
 - Formats: `1.0–1.4`.
@@ -4608,7 +4608,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].study_type`, which has `author.layers.evidence.lines[].study_type.value`, `author.layers.evidence.lines[].study_type.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].study_type`, which has `author.layers.evidence.lines[].study_type.value`, `author.layers.evidence.lines[].study_type.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].study_type`:
 - Formats: `1.0–1.4`.
@@ -4772,7 +4772,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].target_ref`, which has `author.layers.evidence.lines[].target_ref.value`, `author.layers.evidence.lines[].target_ref.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.lines[].target_ref`, which has `author.layers.evidence.lines[].target_ref.value`, `author.layers.evidence.lines[].target_ref.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.lines[].target_ref`:
 - Formats: `1.0–1.4`.
@@ -4787,8 +4787,8 @@ Applicability: For `author.layers.evidence.lines[].target_ref`:
 Meaning: The author [evidence.references[].access_context](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/author:evidence.references[].access_context](serialized-types.md#contract-4b5a9e9e8a7cae9e) representation.
-- Form 2: type "object"; members `alternate_source_refs`, `inspected_locator_range`, `limitation`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; required `inspected_locator_range`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; `retrieval_status` is one of `"retrieved"`, `"failed"`, `"excluded"`, `"unknown"`; `text_scope` is one of `"abstract"`, `"full_text"`, `"supplement"`, `"metadata"`, `"unknown"`; `alternate_source_refs` follows Form 3; `inspected_locator_range` follows Form 4; `limitation` follows Form 5; `retrieval_record_ref` follows Form 6; `retrieval_status` follows Form 7; `source_ref` follows Form 8; `text_scope` follows Form 9; `truncated` follows Form 10; additional properties forbidden.
+- Form 1: type "object"; members `alternate_source_refs`, `inspected_locator_range`, `limitation`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; required `inspected_locator_range`, `retrieval_record_ref`, `retrieval_status`, `source_ref`, `text_scope`, `truncated`; `retrieval_status` is one of `"retrieved"`, `"failed"`, `"excluded"`, `"unknown"`; `text_scope` is one of `"abstract"`, `"full_text"`, `"supplement"`, `"metadata"`, `"unknown"`; `alternate_source_refs` follows Form 3; `inspected_locator_range` follows Form 4; `limitation` follows Form 5; `retrieval_record_ref` follows Form 6; `retrieval_status` follows Form 7; `source_ref` follows Form 8; `text_scope` follows Form 9; `truncated` follows Form 10; additional properties forbidden.
+- Form 2: the [$defs/author:evidence.references[].access_context](serialized-types.md#contract-4b5a9e9e8a7cae9e) representation.
 - Form 3: type "array"; items Form 11; minItems `0`.
 - Form 4: oneOf [Form 12, Form 13].
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
@@ -4803,8 +4803,8 @@ Representation: Use Form 1 or Form 2.
 - Form 14: type "object"; members `kind`, `label`, `reason`; required `kind`, `label`, `reason`; `kind` equals `"unavailable"`; `kind` follows Form 16; `label` follows Form 5; `reason` follows Form 5; additional properties forbidden.
 - Form 15: type "object"; members `end`, `start`, `unit`; required `end`, `start`, `unit`; `unit` is one of `"byte"`, `"unicode_codepoint"`; additional properties forbidden.
 - Form 16: const "unavailable".
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.evidence.references[].access_context`:
 - Formats: `1.0–1.4`.
@@ -4826,7 +4826,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.references[].citation_relation`, which has `author.layers.evidence.references[].citation_relation.value`, `author.layers.evidence.references[].citation_relation.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.references[].citation_relation`, which has `author.layers.evidence.references[].citation_relation.value`, `author.layers.evidence.references[].citation_relation.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.references[].citation_relation`:
 - Formats: `1.0–1.4`.
@@ -4841,8 +4841,8 @@ Applicability: For `author.layers.evidence.references[].citation_relation`:
 Meaning: The author [evidence.references[].funding_coi](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:evidence.references[].funding_coi](serialized-types.md#contract-cb6029d5ea274f42) representation.
-- Form 2: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 1: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
+- Form 2: the [$defs/extended:author:evidence.references[].funding_coi](serialized-types.md#contract-cb6029d5ea274f42) representation.
 - Form 3: oneOf [Form 5, Form 6].
 - Form 4: type "array"; items Form 7; minItems `0`.
 - Form 5: type "object"; members `kind`, `text`; required `kind`, `text`; `kind` equals `"text"`; `kind` follows Form 8; `text` follows Form 7; additional properties forbidden.
@@ -4850,8 +4850,8 @@ Representation: Use Form 1 or Form 2.
 - Form 7: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 8: const "text".
 - Form 9: enum ["none_declared","not_reported"].
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.evidence.references[].funding_coi`:
 - Formats: `1.0–1.4`.
@@ -4873,7 +4873,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.references[].identifier`, which has `author.layers.evidence.references[].identifier.value`, `author.layers.evidence.references[].identifier.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.evidence.references[].identifier`, which has `author.layers.evidence.references[].identifier.value`, `author.layers.evidence.references[].identifier.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.evidence.references[].identifier`:
 - Formats: `1.0–1.4`.
@@ -4895,7 +4895,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.black_box`, which has `author.layers.mechanism.black_box.value`, `author.layers.mechanism.black_box.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.black_box`, which has `author.layers.mechanism.black_box.value`, `author.layers.mechanism.black_box.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.black_box`:
 - Formats: `1.0–1.4`.
@@ -4917,7 +4917,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.entities[].id`, which has `author.layers.mechanism.entities[].id.value`, `author.layers.mechanism.entities[].id.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.entities[].id`, which has `author.layers.mechanism.entities[].id.value`, `author.layers.mechanism.entities[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.entities[].id`:
 - Formats: `1.0–1.4`.
@@ -4980,7 +4980,7 @@ Applicability: For `author.layers.mechanism.steps[].context`:
 
 Meaning: The author [mechanism.steps[].evidence_refs[]](fields.md) field.
 
-Representation: value follows [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
 Applicability: For `author.layers.mechanism.steps[].evidence_refs[]`:
 - Formats: `1.0–1.4`.
@@ -5002,7 +5002,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].evidence_type`, which has `author.layers.mechanism.steps[].evidence_type.value`, `author.layers.mechanism.steps[].evidence_type.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].evidence_type`, which has `author.layers.mechanism.steps[].evidence_type.value`, `author.layers.mechanism.steps[].evidence_type.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].evidence_type`:
 - Formats: `1.0–1.4`.
@@ -5024,7 +5024,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].id`, which has `author.layers.mechanism.steps[].id.value`, `author.layers.mechanism.steps[].id.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].id`, which has `author.layers.mechanism.steps[].id.value`, `author.layers.mechanism.steps[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].id`:
 - Formats: `1.0–1.4`.
@@ -5046,7 +5046,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].object_ref`, which has `author.layers.mechanism.steps[].object_ref.value`, `author.layers.mechanism.steps[].object_ref.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].object_ref`, which has `author.layers.mechanism.steps[].object_ref.value`, `author.layers.mechanism.steps[].object_ref.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].object_ref`:
 - Formats: `1.0–1.4`.
@@ -5068,7 +5068,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].relation`, which has `author.layers.mechanism.steps[].relation.value`, `author.layers.mechanism.steps[].relation.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].relation`, which has `author.layers.mechanism.steps[].relation.value`, `author.layers.mechanism.steps[].relation.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].relation`:
 - Formats: `1.0–1.4`.
@@ -5090,7 +5090,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].sign`, which has `author.layers.mechanism.steps[].sign.value`, `author.layers.mechanism.steps[].sign.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].sign`, which has `author.layers.mechanism.steps[].sign.value`, `author.layers.mechanism.steps[].sign.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].sign`:
 - Formats: `1.0–1.4`.
@@ -5112,7 +5112,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].subject_ref`, which has `author.layers.mechanism.steps[].subject_ref.value`, `author.layers.mechanism.steps[].subject_ref.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.mechanism.steps[].subject_ref`, which has `author.layers.mechanism.steps[].subject_ref.value`, `author.layers.mechanism.steps[].subject_ref.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.mechanism.steps[].subject_ref`:
 - Formats: `1.0–1.4`.
@@ -5240,7 +5240,7 @@ Representation: Use Form 1 or Form 2.
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 6: type ["string","number","boolean","null"].
 - field follows Form 1.
-- value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.predictions[].direction`, which has `author.layers.predictions[].direction.value`, `author.layers.predictions[].direction.locator` and has JSON type `"object"`.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.predictions[].direction`, which has `author.layers.predictions[].direction.value`, `author.layers.predictions[].direction.locator` and has JSON type `"object"`.
 
 Applicability: For `author.layers.predictions[].direction`:
 - Formats: `1.0–1.4`.
@@ -5258,7 +5258,7 @@ Representation: Use Form 1.
 - Form 1: type "object"; members `basis_quote`, `direction`, `factor`, `prespecified`; required `basis_quote`, `direction`, `factor`, `prespecified`; `prespecified` equals `true`; `basis_quote` follows Form 2; `direction` follows Form 2; `factor` follows Form 2; `prespecified` follows Form 3; additional properties forbidden.
 - Form 2: type "string"; minLength `1`.
 - Form 3: const true.
-- value follows Form 1.
+- use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 1.
 
 Applicability: For `author.layers.predictions[].effect_modifiers[]`:
 - Formats: `1.0–1.4`.
@@ -5345,13 +5345,13 @@ Applicability: For `author.layers.predictions[].equivalence_bounds`:
 Meaning: The author [predictions[].existing_data_tests](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:predictions[].existing_data_tests[]](serialized-types.md#contract-677f43c9bad0582f) representation.
-- Form 2: type "array"; items Form 3; minItems `1`.
+- Form 1: type "array"; items Form 3; minItems `1`.
+- Form 2: the [$defs/extended:author:predictions[].existing_data_tests[]](serialized-types.md#contract-677f43c9bad0582f) representation.
 - Form 3: type "object"; members `access`, `dataset`, `est_cost`, `est_duration`, `estimate_basis`, `estimate_scope`, `what_it_can_show`; required `dataset`, `what_it_can_show`; `access` is one of `"open"`, `"controlled"`, `"commercial"`; allOf [Form 4]; additional properties forbidden.
 - Form 4: then Form 5 when [matches at least one of [has `this record.est_duration`; has `this record.est_cost`]].
 - Form 5: required `estimate_basis`, `estimate_scope`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.predictions[].existing_data_tests`:
 - Formats: `1.0–1.4`.
@@ -5734,8 +5734,8 @@ Applicability: For `author.layers.predictions[].relational_prediction`:
 Meaning: The author [predictions[].resolution](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:predictions[].resolution](serialized-types.md#contract-a4f78ffcc1bf1b1f) representation.
-- Form 2: type "object"; members `check_where`, `criterion`, `outcome`, `resolves_by`; required `outcome`; anyOf [Form 3, Form 4, Form 5]; `check_where` follows Form 6; `criterion` follows Form 7; `outcome` follows Form 8; `resolves_by` follows Form 9; additional properties forbidden.
+- Form 1: type "object"; members `check_where`, `criterion`, `outcome`, `resolves_by`; required `outcome`; anyOf [Form 3, Form 4, Form 5]; `check_where` follows Form 6; `criterion` follows Form 7; `outcome` follows Form 8; `resolves_by` follows Form 9; additional properties forbidden.
+- Form 2: the [$defs/extended:author:predictions[].resolution](serialized-types.md#contract-a4f78ffcc1bf1b1f) representation.
 - Form 3: required `criterion`.
 - Form 4: required `resolves_by`.
 - Form 5: required `check_where`.
@@ -5756,8 +5756,8 @@ Representation: Use Form 1 or Form 2.
 - Form 20: type "string"; format `"date"`.
 - Form 21: const "timestamp".
 - Form 22: const "event".
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.predictions[].resolution`:
 - Formats: `1.0–1.4`.
@@ -6038,7 +6038,7 @@ Applicability: For `author.layers.profile.biomarker.validation`:
 
 Meaning: The author [profile.combination.components[]](fields.md) field.
 
-Representation: value follows [Logical:Intervention](serialized-types.md#contract-78c5049a3bf73ed8) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:Intervention](serialized-types.md#contract-78c5049a3bf73ed8) form.
 
 Applicability: For `author.layers.profile.combination.components[]`:
 - Formats: `1.0–1.4`.
@@ -6165,16 +6165,16 @@ Applicability: For `author.layers.profile.harm`:
 Meaning: The author [profile.human_testability](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
-- Form 1: the [$defs/extended:author:profile.human_testability](serialized-types.md#contract-d1747be5cf676a3f) representation.
-- Form 2: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
+- Form 1: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
+- Form 2: the [$defs/extended:author:profile.human_testability](serialized-types.md#contract-d1747be5cf676a3f) representation.
 - Form 3: then Form 7 when [has `this record.feasible` and if `this record.feasible` is present, it equals `"with_conditions"`].
 - Form 4: type "array"; items Form 6; minItems `0`.
 - Form 5: enum ["yes","with_conditions","no","unknown"].
 - Form 6: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 7: members `prerequisites`; required `prerequisites`; `prerequisites` follows Form 8.
 - Form 8: minItems `1`.
-- field follows Form 1.
-- value follows Form 2.
+- use [source object](serialized-types.md#contract-7e165fe1ce1c4e12) with value Form 1.
+- field follows Form 2.
 
 Applicability: For `author.layers.profile.human_testability`:
 - Formats: `1.0–1.4`.
@@ -6230,7 +6230,7 @@ Applicability: For `author.layers.provenance.claim_author`:
 
 Meaning: The author [provenance.contributions[]](fields.md) field.
 
-Representation: value follows [Logical:Contribution](serialized-types.md#contract-2f35fd3ebe3ba0cc) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:Contribution](serialized-types.md#contract-2f35fd3ebe3ba0cc) form.
 
 Applicability: For `author.layers.provenance.contributions[]`:
 - Formats: `1.0–1.4`.
@@ -6244,7 +6244,7 @@ Applicability: For `author.layers.provenance.contributions[]`:
 
 Meaning: The author [provenance.field_sources[]](fields.md) field.
 
-Representation: value follows [Logical:FieldSource](serialized-types.md#contract-5920e6aae7b75814) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:FieldSource](serialized-types.md#contract-5920e6aae7b75814) form.
 
 Applicability: For `author.layers.provenance.field_sources[]`:
 - Formats: `1.0–1.4`.
@@ -6305,7 +6305,7 @@ Applicability: For `author.layers.provenance.heuristic_principle`:
 
 Meaning: The author [provenance.inspiration_refs[]](fields.md) field.
 
-Representation: value follows [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
 Applicability: For `author.layers.provenance.inspiration_refs[]`:
 - Formats: `1.0–1.4`.
@@ -6383,7 +6383,7 @@ Applicability: For `author.layers.provenance.original_artifact`:
 
 Meaning: The author [provenance.parent_refs[]](fields.md) field.
 
-Representation: value follows [Logical:VersionReference](serialized-types.md#contract-491e17b7e4de7742) form.
+Representation: use [source object](serialized-types.md#contract-5663a3d864e58ea5) with value [Logical:VersionReference](serialized-types.md#contract-491e17b7e4de7742) form.
 
 Applicability: For `author.layers.provenance.parent_refs[]`:
 - Formats: `1.0–1.4`.

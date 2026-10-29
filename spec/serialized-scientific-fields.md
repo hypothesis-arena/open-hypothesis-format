@@ -2884,9 +2884,9 @@ Representation: Use Form 1 or Form 2 or Form 3.
 - Form 7: type "string"; minLength `1`; pattern `"\\S"`.
 - Form 8: type ["string","number","boolean","null"].
 - For `added`: field follows Form 1.
-- For `added`: value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.predictions[].id`, which has `added.layers.predictions[].id.value`, `added.layers.predictions[].id.src` and has JSON type `"object"`.
+- For `added`: use [source object](serialized-types.md#contract-99e41c30d946f032) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `added.layers.predictions[].id`, which has `added.layers.predictions[].id.value`, `added.layers.predictions[].id.src` and has JSON type `"object"`.
 - For `author`: field follows Form 3.
-- For `author`: value follows Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.predictions[].id`, which has `author.layers.predictions[].id.value`, `author.layers.predictions[].id.locator` and has JSON type `"object"`.
+- For `author`: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in anyOf option 1 at `author.layers.predictions[].id`, which has `author.layers.predictions[].id.value`, `author.layers.predictions[].id.locator` and has JSON type `"object"`.
 
 Applicability: For `added.layers.predictions[].id`:
 - Formats: `1.0–1.4`.
