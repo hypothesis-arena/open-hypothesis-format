@@ -4,6 +4,24 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_CHECK = ('python tools/build_field_reference.py --check '
+                '--profile public/standard-1/manifest.json')
+PUBLIC_INTRO = 'Definitions, types, profiles, mappings and version rules are normative.'
+PUBLIC_GUIDANCE = ('Public references are check-only; from the source repository root run '
+                   + PUBLIC_CHECK)
+
+
+def is_public_view(root):
+    # Materialized profiles carry this inventory; it is a write-safety marker,
+    # not a substitute for checking the manifest's pins. Also protect a public
+    # reference copied on its own, without its inventory.
+    if (root / 'spec/normative-inventory.json').exists():
+        return True
+    output = root / 'spec/fields.md'
+    if not output.is_file():
+        return False
+    return any(PUBLIC_INTRO in paragraph
+               for paragraph in output.read_text().split('\n\n', 2)[:2])
 
 
 def label(card):
@@ -30,6 +48,10 @@ def render(catalogue, *, public=False):
             'Illustrations describe invented software systems, not scientific evidence. '
             'A JSON pointer binds each card illustration to the supplied synthetic card. '
             'An absent concept is illustrated by an explicit gap; missing values are not invented.')
+        blocks[2] = (
+            'Generated from [the reference data](field-reference.json). '
+            'Public profiles are check-only: from the source repository root use `'
+            + PUBLIC_CHECK + '`. Regenerate derived data and pins before sealing a new profile.')
     layer = None
     for field in fields:
         if field['layer'] != layer:
@@ -70,6 +92,8 @@ def check(root=ROOT, *, profile=None):
             catalogue = json.loads((view / 'spec/field-reference.json').read_text())
             return ([] if (view / 'spec/fields.md').read_text() == render(catalogue, public=True)
                     else ['Public field reference is stale'])
+    if is_public_view(root):
+        return [PUBLIC_GUIDANCE]
     catalogue = json.loads((root / 'spec/field-reference.json').read_text())
     output = root / 'spec/fields.md'
     if output.read_text() != render(catalogue):
@@ -85,11 +109,13 @@ def main():
     if args.profile and not args.check:
         parser.error('A sealed public profile is check-only; regenerate before sealing')
     if args.check:
-        errors = check(profile=args.profile)
+        errors = check(ROOT, profile=args.profile)
         if errors:
             raise SystemExit('\n'.join(errors))
         print('Field reference: current')
     else:
+        if is_public_view(ROOT):
+            parser.error(PUBLIC_GUIDANCE)
         catalogue = json.loads((ROOT / 'spec/field-reference.json').read_text())
         (ROOT / 'spec/fields.md').write_text(render(catalogue))
 
