@@ -193,3 +193,11 @@ def test_release_checker_admits_known_patch_and_refuses_unknown_future_patch():
     found = []
     check_release(wrong_minor, found)
     assert {e['code'] for e in found} == {'REF_RELEASE_VERSION'}
+
+
+@pytest.mark.parametrize('key', COUNTERS)
+def test_all_four_totals_remain_required(key):
+    raw = card()
+    del raw['added']['budget'][key]
+    found = errors(raw)
+    assert any(e.validator == 'required' and key in e.message for e in found)

@@ -305,6 +305,13 @@ def test_schema_valid_unknown_release_refuses_without_crashing(patch, tmp_path, 
     document['vocabularies']['licence_refs'] = {
         'id': 'ohf:licence-refs@1',
         'sha256': 'sha256:' + hashlib.sha256(licences_path.read_bytes()).hexdigest()}
+    # Start from a schema-valid selected-accounting case, then change only
+    # the release to the unknown patch tested by the semantic refusal.
+    document['added']['by']['standard_release'] = {'version': '1.4.1'}
+    document['added']['budget']['unknown_reasons'] = {
+        'input_tokens': 'not_applicable_no_language_model',
+        'output_tokens': 'not_applicable_no_language_model'}
+    assert not check_refs.input_errors(document)
     document['added']['by']['standard_release'] = {'version': '1.4.' + patch}
     assert not check_refs.input_errors(document)
     before_limit = sys.get_int_max_str_digits()
