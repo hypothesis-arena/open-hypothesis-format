@@ -180,7 +180,10 @@ def test_valid_positive_and_semantic_refusal_remain_distinct():
     assert 'REF_INPUT_SCHEMA' not in {error['code'] for error in result['errors']}
 
 
-@pytest.mark.parametrize('contents', ['null', '[]', 'true', '{', '{"x":1,"x":2}', '{"x": NaN}'])
+@pytest.mark.parametrize('contents', ['null', '[]', 'true', '{', '{"x":1,"x":2}', '{"x": NaN}',
+                                      '1e5000', '9' * 4400],
+                         ids=['null', 'array', 'bool', 'syntax', 'duplicate', 'nonfinite',
+                              'overflow_float', 'oversized_json_integer'])
 def test_cli_bad_input_refuses_without_traceback_and_continues(tmp_path, monkeypatch, capsys, contents):
     bad = tmp_path / 'bad.json'
     bad.write_text(contents)
@@ -207,7 +210,10 @@ def test_cli_bad_utf8_and_missing_file_refuse(tmp_path, monkeypatch, capsys):
 
 
 @pytest.mark.parametrize('value', [None, {}, {'taxa': None}, {'taxa': [None]}, {'taxa': [{}]},
-                                   {'taxa': [{'id': []}]}])
+                                   {'taxa': [{'id': []}]},
+                                   {'taxa': [{'id': 'fixture-taxon', 'proximity': 1}]}],
+                         ids=['root_null', 'missing_rows', 'null_rows', 'null_row',
+                              'missing_id', 'wrong_id', 'numeric_proximity'])
 def test_cli_wrong_taxon_container_refuses(tmp_path, monkeypatch, capsys, value):
     path = tmp_path / 'taxa.json'
     path.write_text(json.dumps(value))
@@ -217,6 +223,7 @@ def test_cli_wrong_taxon_container_refuses(tmp_path, monkeypatch, capsys, value)
     assert not captured.err
     result = json.loads(captured.out)
     assert result['valid'] is False and result['errors'][0]['path'] == '/taxa'
+    assert result['errors'][0]['code'] == 'REF_INPUT_TAXA'
 
 
 def test_unrelated_programming_errors_are_not_swallowed(monkeypatch):
@@ -225,3 +232,196 @@ def test_unrelated_programming_errors_are_not_swallowed(monkeypatch):
     monkeypatch.setattr(check_refs, '_check_admitted', broken)
     with pytest.raises(RuntimeError, match='programming fault'):
         check_refs.check(card())
+
+
+@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400],
+                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal'])
+def test_schema_valid_unresolvable_array_pointer_refuses(token):
+    document = card()
+    document['added']['integrity']['entailment'][0]['pointer'] = '/added/layers/core/atoms/' + token
+    assert not check_refs.input_errors(document)
+    before_limit = sys.get_int_max_str_digits()
+    result = check_refs.check(document)
+    assert result['valid'] is False
+    assert 'REF_UNRESOLVED' in {row['code'] for row in result['errors']}
+    assert 'REF_INPUT_SCHEMA' not in {row['code'] for row in result['errors']}
+    assert all(row['path'] and row['message'] for row in result['errors'])
+    assert sys.get_int_max_str_digits() == before_limit
+
+
+@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400],
+                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal'])
+def test_cli_bad_array_pointer_refuses_and_continues(tmp_path, monkeypatch, capsys, token):
+    document = card()
+    document['added']['integrity']['entailment'][0]['pointer'] = '/added/layers/core/atoms/' + token
+    assert not check_refs.input_errors(document)
+    path = tmp_path / 'bad-pointer.json'
+    path.write_text(json.dumps(document))
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == 1
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    rows = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in rows] == [False, True]
+    assert 'REF_UNRESOLVED' in {row['code'] for row in rows[0]['errors']}
+
+
+@pytest.mark.parametrize('token', ['²', '9' * 4400, 'not-an-index', '2'],
+                         ids=['unicode_digit', 'oversized_decimal', 'ordinary_unresolved', 'out_of_range'])
+def test_array_resolver_rejects_bad_or_out_of_range_index(token):
+    from tools.check_gaps import resolve_pointer
+    with pytest.raises(KeyError):
+        resolve_pointer({'items': ['first']}, '/items/' + token)
+
+
+def test_array_resolver_keeps_valid_indices_and_literal_dictionary_keys():
+    from tools.check_gaps import resolve_pointer
+    assert resolve_pointer({'items': ['first']}, '/items/0') == 'first'
+    assert resolve_pointer({'items': ['first', 'second']}, '/items/01') == 'second'
+    assert resolve_pointer({'items': ['first']}, '/items/٠') == 'first'
+    for token in ['²', '9' * 4400]:
+        assert resolve_pointer({'items': {token: 'literal'}}, '/items/' + token) == 'literal'
+
+
+def test_unrelated_programming_value_error_is_not_swallowed(monkeypatch):
+    def broken(*args, **kwargs):
+        raise ValueError('programming fault')
+    monkeypatch.setattr(check_refs, '_check_admitted', broken)
+    with pytest.raises(ValueError, match='programming fault'):
+        check_refs.check(card())
+
+
+@pytest.mark.parametrize('patch', ['999', '9' * 4400], ids=['ordinary_unknown', 'oversized_unknown'])
+def test_schema_valid_unknown_release_refuses_without_crashing(patch, tmp_path, monkeypatch, capsys):
+    import hashlib
+    fixture = ROOT / 'tests/fixtures/fictional/native-profile-1.4/card.json'
+    document = copy.deepcopy(load(fixture))
+    licences_path = ROOT / 'vocabularies/licence-refs-1.json'
+    document['author']['source']['license'] = load(licences_path)['licence_refs'][0]['id']
+    document['vocabularies']['licence_refs'] = {
+        'id': 'ohf:licence-refs@1',
+        'sha256': 'sha256:' + hashlib.sha256(licences_path.read_bytes()).hexdigest()}
+    document['added']['by']['standard_release'] = {'version': '1.4.' + patch}
+    assert not check_refs.input_errors(document)
+    before_limit = sys.get_int_max_str_digits()
+    result = check_refs.check(document)
+    assert result['valid'] is False
+    assert 'REF_RELEASE_UNKNOWN' in {row['code'] for row in result['errors']}
+    assert 'REF_INPUT_SCHEMA' not in {row['code'] for row in result['errors']}
+    path = tmp_path / 'unknown-release.json'
+    path.write_text(json.dumps(document))
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(fixture)])
+    assert check_refs.main() == 1
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    rows = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in rows] == [False, True]
+    assert 'REF_RELEASE_UNKNOWN' in {row['code'] for row in rows[0]['errors']}
+    assert sys.get_int_max_str_digits() == before_limit
+
+
+@pytest.mark.parametrize('older,newer', [
+    ('0.9.9', '0.9.10'), ('1.9.0', '1.10.0'), ('9.0.0', '10.0.0'),
+    ('1.4.1', '1.4.' + '9' * 4400),
+], ids=['patch_boundary', 'minor_boundary', 'major_boundary', 'oversized_patch'])
+def test_release_component_order_is_numeric_without_integer_conversion(older, newer):
+    assert check_refs.release_tuple(older) < check_refs.release_tuple(newer)
+
+
+def test_release_comparison_rejects_non_decimal_programming_input():
+    with pytest.raises(ValueError, match='Release components'):
+        check_refs.release_tuple('1.x.0')
+
+
+@pytest.mark.parametrize('version', ['01.4.0', '1.04.0', '1.4.01'])
+def test_leading_zero_release_components_refuse_before_comparison(version):
+    document = copy.deepcopy(load(ROOT / 'tests/fixtures/fictional/native-profile-1.4/card.json'))
+    document['added']['by']['standard_release'] = {'version': version}
+    refused(document, '/added/by/standard_release/version')
+
+
+def test_internal_release_keys_normalize_leading_zeros():
+    # Card admission forbids these spellings; internal comparison remains
+    # numerically equivalent to the old int-based helper on decimal components.
+    assert check_refs.release_tuple('01.04.009') == check_refs.release_tuple('1.4.9')
+    assert check_refs.release_tuple('01.04.009') < check_refs.release_tuple('1.4.10')
+
+
+def test_cli_refusal_for_escaped_surrogate_is_utf8_encodable(tmp_path, monkeypatch, capsys):
+    document = card()
+    document['added']['integrity']['entailment'][0]['pointer'] = '/added/layers/core/atoms/' + chr(0xD800)
+    assert not check_refs.input_errors(document)
+    path = tmp_path / 'escaped-surrogate.json'
+    path.write_text(json.dumps(document, ensure_ascii=True), encoding='utf-8')
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == 1
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    captured.out.encode('utf-8', errors='strict')
+    rows = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in rows] == [False, True]
+    assert 'REF_UNRESOLVED' in {row['code'] for row in rows[0]['errors']}
+
+
+def test_deep_in_memory_value_refuses_with_input_nesting():
+    def nested():
+        value = {}
+        node = value
+        for _ in range(512):
+            node['nested'] = {}
+            node = node['nested']
+        return value
+    document = card()
+    # Distinct, equal nested values exercise the schema's uniqueItems comparison,
+    # which recurses in Python; a single invalid scalar may only be abbreviated.
+    document['added']['completeness']['layers_present'] = [nested(), nested()]
+    result = check_refs.check(document)
+    assert result['valid'] is False
+    assert result['errors'][0]['code'] == 'REF_INPUT_NESTING'
+    assert result['errors'][0]['path'] == '/'
+    assert result['errors'][0]['message']
+
+
+def test_cli_deep_json_refuses_with_input_nesting_and_continues(tmp_path, monkeypatch, capsys):
+    nested = '{"nested":' * 512 + '{}' + '}' * 512
+    document = card()
+    document['added']['completeness']['layers_present'] = ['NESTED_A', 'NESTED_B']
+    text = json.dumps(document).replace('"NESTED_A"', nested).replace('"NESTED_B"', nested)
+    path = tmp_path / 'deep.json'
+    path.write_text(text)
+    # This depth is admitted by strict_json; failure occurs during schema traversal.
+    load(path)
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == 1
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    rows = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in rows] == [False, True]
+    assert rows[0]['errors'][0]['code'] == 'REF_INPUT_NESTING'
+
+
+def test_schema_error_path_escapes_dynamic_dictionary_keys():
+    from tools.check_gaps import resolve_pointer
+    document = card()
+    document['added']['sources']['source/with~tilde'] = None
+    path = '/added/sources/source~1with~0tilde'
+    result = refused(document, path)
+    assert any(row['path'] == path for row in result['errors'])
+    assert resolve_pointer(document, path) is None
+
+
+def test_each_admission_call_reads_current_schema_bytes(tmp_path, monkeypatch):
+    schema_path = tmp_path / 'schema/hypothesis-1.schema.json'
+    schema_path.parent.mkdir()
+    raw = (ROOT / 'schema/hypothesis-1.schema.json').read_bytes()
+    schema_path.write_bytes(raw)
+    monkeypatch.setattr(check_refs, 'ROOT', tmp_path)
+    document = card()
+    assert not check_refs.input_errors(document)
+    schema = json.loads(raw)
+    schema['required'].append('must_supply_in_this_test')
+    schema_path.write_text(json.dumps(schema))
+    errors = check_refs.input_errors(document)
+    assert errors
+    assert all(row['code'] == 'REF_INPUT_SCHEMA' for row in errors)
+    assert any('must_supply_in_this_test' in row['message'] for row in errors)

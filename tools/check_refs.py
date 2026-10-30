@@ -64,8 +64,6 @@ from strict_dates import format_checker, self_check  # noqa: E402
 from strict_json import load, loads  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-_INPUT_SCHEMA_BYTES = None
-_INPUT_VALIDATOR = None
 ZONES = ('author', 'added')
 COMPARABLE = ('system', 'endpoint', 'form', 'epistemic_status')
 VERSIONED = re.compile(r'h_[a-z0-9-]+@[1-9][0-9]*')
@@ -541,7 +539,12 @@ def release_context(root=ROOT):
 
 
 def release_tuple(version):
-    return tuple(int(part) for part in version.split('.'))
+    """Compare decimal release components without constructing unbounded integers."""
+    parts = version.split('.')
+    if any(re.fullmatch(r'[0-9]+', part) is None for part in parts):
+        raise ValueError('Release components must be decimal integers')
+    numbers = (part.lstrip('0') or '0' for part in parts)
+    return tuple((len(number), number) for number in numbers)
 
 
 def check_release(card, errors, release=None):
@@ -665,18 +668,14 @@ def refusal(errors):
 def input_errors(card):
     """Admit the complete card before any semantic helper can dereference it.
 
-    Cache only the validator construction, keyed by the actual local schema bytes.
+    Construct a validator for each call from the current local schema bytes.
     Schema/configuration errors remain programmer errors, not malformed-card refusals.
     """
-    global _INPUT_SCHEMA_BYTES, _INPUT_VALIDATOR
-    raw = (ROOT / 'schema/hypothesis-1.schema.json').read_bytes()
-    if raw != _INPUT_SCHEMA_BYTES:
-        schema = loads(raw)
-        self_check()
-        _INPUT_VALIDATOR = Draft202012Validator(schema, format_checker=format_checker())
-        _INPUT_SCHEMA_BYTES = raw
+    schema = loads((ROOT / 'schema/hypothesis-1.schema.json').read_bytes())
+    self_check()
+    validator = Draft202012Validator(schema, format_checker=format_checker())
     try:
-        errors = sorted(_INPUT_VALIDATOR.iter_errors(card),
+        errors = sorted(validator.iter_errors(card),
                         key=lambda error: (tuple(str(x) for x in error.absolute_path), error.message))
     except RecursionError:
         return [issue('REF_INPUT_NESTING', '/', 'Input nesting exceeds the supported parser/validator depth')]
