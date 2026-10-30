@@ -10666,10 +10666,16 @@
           "type": "object",
           "properties": {
             "model_calls": {
-              "type": "integer"
+              "type": [
+                "integer",
+                "null"
+              ]
             },
             "http_requests": {
-              "type": "integer"
+              "type": [
+                "integer",
+                "null"
+              ]
             },
             "input_tokens": {
               "anyOf": [
@@ -10690,6 +10696,25 @@
                   "type": "null"
                 }
               ]
+            },
+            "unknown_reasons": {
+              "type": "object",
+              "properties": {
+                "model_calls": {
+                  "$ref": "#/$defs/BudgetNullReason"
+                },
+                "http_requests": {
+                  "$ref": "#/$defs/BudgetNullReason"
+                },
+                "input_tokens": {
+                  "$ref": "#/$defs/BudgetNullReason"
+                },
+                "output_tokens": {
+                  "$ref": "#/$defs/BudgetNullReason"
+                }
+              },
+              "minProperties": 1,
+              "additionalProperties": false
             }
           },
           "additionalProperties": false,
@@ -13288,11 +13313,17 @@
               "budget": {
                 "properties": {
                   "model_calls": {
-                    "type": "integer",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
                     "minimum": 0
                   },
                   "http_requests": {
-                    "type": "integer",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
                     "minimum": 0
                   },
                   "input_tokens": {
@@ -13316,6 +13347,361 @@
                         "type": "null"
                       }
                     ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "standard_version": {
+            "const": "1.4"
+          },
+          "added": {
+            "properties": {
+              "by": {
+                "properties": {
+                  "standard_release": {
+                    "properties": {
+                      "version": {
+                        "pattern": "^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"
+                      }
+                    },
+                    "required": [
+                      "version"
+                    ]
+                  }
+                },
+                "required": [
+                  "standard_release"
+                ]
+              }
+            },
+            "required": [
+              "by"
+            ]
+          }
+        },
+        "required": [
+          "standard_version",
+          "added"
+        ]
+      },
+      "then": {
+        "properties": {
+          "added": {
+            "properties": {
+              "budget": {
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "model_calls": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "model_calls"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "required": [
+                            "model_calls"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "unknown_reasons"
+                      ]
+                    },
+                    "else": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "properties": {
+                            "model_calls": false
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "http_requests": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "http_requests"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "required": [
+                            "http_requests"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "unknown_reasons"
+                      ]
+                    },
+                    "else": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "properties": {
+                            "http_requests": false
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "input_tokens": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "input_tokens"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "required": [
+                            "input_tokens"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "unknown_reasons"
+                      ]
+                    },
+                    "else": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "properties": {
+                            "input_tokens": false
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "output_tokens": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "output_tokens"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "required": [
+                            "output_tokens"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "unknown_reasons"
+                      ]
+                    },
+                    "else": {
+                      "properties": {
+                        "unknown_reasons": {
+                          "properties": {
+                            "output_tokens": false
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "unknown_reasons": {
+                        "properties": {
+                          "model_calls": {
+                            "not": {
+                              "const": "not_applicable_no_language_model"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "unknown_reasons": {
+                        "properties": {
+                          "http_requests": {
+                            "not": {
+                              "const": "not_applicable_no_language_model"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "added": {
+            "properties": {
+              "budget": {
+                "properties": {
+                  "model_calls": {
+                    "type": "integer"
+                  },
+                  "http_requests": {
+                    "type": "integer"
+                  },
+                  "unknown_reasons": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "standard_version": {
+                "const": "1.4"
+              },
+              "added": {
+                "properties": {
+                  "by": {
+                    "properties": {
+                      "standard_release": {
+                        "properties": {
+                          "version": {
+                            "pattern": "^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"
+                          }
+                        },
+                        "required": [
+                          "version"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "standard_release"
+                    ]
+                  }
+                },
+                "required": [
+                  "by"
+                ]
+              }
+            },
+            "required": [
+              "standard_version",
+              "added"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "added": {
+                    "properties": {
+                      "budget": {
+                        "properties": {
+                          "unknown_reasons": {
+                            "properties": {
+                              "input_tokens": {
+                                "const": "not_applicable_no_language_model"
+                              }
+                            },
+                            "required": [
+                              "input_tokens"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "unknown_reasons"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "budget"
+                    ]
+                  }
+                },
+                "required": [
+                  "added"
+                ]
+              },
+              {
+                "properties": {
+                  "added": {
+                    "properties": {
+                      "budget": {
+                        "properties": {
+                          "unknown_reasons": {
+                            "properties": {
+                              "output_tokens": {
+                                "const": "not_applicable_no_language_model"
+                              }
+                            },
+                            "required": [
+                              "output_tokens"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "unknown_reasons"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "budget"
+                    ]
+                  }
+                },
+                "required": [
+                  "added"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "added": {
+            "properties": {
+              "by": {
+                "properties": {
+                  "model": {
+                    "const": "none"
+                  }
+                }
+              },
+              "budget": {
+                "properties": {
+                  "model_calls": {
+                    "const": 0
                   }
                 }
               }
@@ -19583,6 +19969,16 @@
         }
       },
       "additionalProperties": false
+    },
+    "BudgetNullReason": {
+      "type": "string",
+      "enum": [
+        "producer_runtime_does_not_expose",
+        "partial_count",
+        "counter_failed",
+        "count_origin_unestablished",
+        "not_applicable_no_language_model"
+      ]
     }
   }
 }

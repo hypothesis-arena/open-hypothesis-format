@@ -646,10 +646,10 @@ def test_quantity_annotation_on_invented_schema_valid_1_4_card_keeps_separate_sh
 def test_saved_quantity_fixture_verifies_without_concentration_to_dose_comparison():
     from tests.companions.fixtures import context
     p=Path(__file__).with_name('fixtures')
-    wire=(p/'quantity-envelope-2.json').read_bytes()
+    wire=(p/'quantity-envelope-3.json').read_bytes()
     artifacts={'card':(p/'quantity-card.json').read_bytes(),
                'quantity-declarations':(p/'quantity-declarations.json').read_bytes()}
-    saved=(p/'quantity-report-2.json').read_bytes();ctx=context()
+    saved=(p/'quantity-report-3.json').read_bytes();ctx=context()
     assert companion.verify_report(saved,wire,artifacts,ctx,required_profile=engine.PROFILE)
     result=codec.loads(saved)['components'][0]
     assert result['structural_shape'][0]['schema_valid']

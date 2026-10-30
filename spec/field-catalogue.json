@@ -1221,7 +1221,7 @@
     {
       "layer": "3 Predictions and estimands",
       "path": "predictions[].predictive_uncertainty",
-      "definition": "Author-stated predictive interval or event probability with target and scale.",
+      "definition": "Declared predictive interval or event probability with target and scale; its source binding identifies who stated it.",
       "logical_type": "DistributionOrAssessment",
       "vocabulary": "Explicit method/coverage or elicitation",
       "example": "interval and coverage not stated",

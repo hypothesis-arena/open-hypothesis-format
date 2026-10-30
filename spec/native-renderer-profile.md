@@ -1,6 +1,6 @@
 # Native relational renderer profile
 
-This specification defines the explicitly selected profile `ohf-native-relational@1`, integer epoch 2, for format 1.4. The [definition](renderer-profiles/native-relational-2.json) fixes its supported roster, encodings, dependencies and refusal rules. The external selector contains exactly `id`, `epoch` and `definition_sha256`. Implementations and their conformance suites are maintained in the producer repository.
+This specification defines the explicitly selected profile `ohf-native-relational@1`, integer epoch 2, for format 1.4. The [definition](renderer-profiles/native-relational-3.json) fixes its supported roster, encodings, dependencies and refusal rules. The external selector contains exactly `id`, `epoch` and `definition_sha256`. Implementations and their conformance suites are maintained in the producer repository.
 
 ## Selection
 

@@ -103,7 +103,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:DistributionOrAssessment`
 
-Meaning: Author-stated predictive interval or event probability with target and scale.
+Meaning: Declared predictive interval or event probability with target and scale; its source binding identifies who stated it.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -2881,6 +2881,18 @@ Representation: Use Form 1.
 Applicability: Applies wherever this contract is selected; using fields state their applicability.
 - Using fields: [`author: author.core.context`][r5e16e159], [`author: evidence.lines.items`][r723c5e5f], [`author: mechanism.steps.evidence_refs`][rb53bfa94], [`author: profile.combination.components`][r4f72dfdc], [`author: author.provenance.contributions`][r4bf1c75a], [`author: author.provenance.field_sources`][r754748b6], [`author: author.provenance.inspiration_refs`][rba6ae634], [`author: author.provenance.parent_refs`][r52b6009c].
 
+<a id="contract-605266e7d5fb3dec"></a>
+
+## Type `type:$defs/BudgetNullReason`
+
+Meaning: Closed reason for a null budget total: runtime counter unavailable, partial observed scope, counter failure, unestablished origin when importing an existing record, or token inapplicability when no language model was used anywhere in the complete producing scope. The selected field and card conditions restrict the last reason; the reason does not establish counter truth.
+
+Representation: Use Form 1.
+- Form 1: type "string"; enum ["producer_runtime_does_not_expose","partial_count","counter_failed","count_origin_unestablished","not_applicable_no_language_model"].
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Using fields: [`budget.unknown_reasons.http_requests`][r6493689f], [`budget.unknown_reasons.input_tokens`][rb31fe366], [`budget.unknown_reasons.model_calls`][rc389e8b5], [`budget.unknown_reasons.output_tokens`][r9d9caf24].
+
 ## Link index
 
 [r00704707]: serialized-uses.md#contract-00704707a32d9d04
@@ -3044,6 +3056,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r630ddc93]: serialized-uses.md#contract-630ddc93951a7528
 [r638f991d]: serialized-uses.md#contract-638f991daf97b5dd
 [r640a84a3]: serialized-uses.md#contract-640a84a33df77a14
+[r6493689f]: serialized-fields.md#contract-6493689fab32e86d
 [r64acc83d]: serialized-uses.md#contract-64acc83d87a8d9c8
 [r65144d26]: serialized-uses.md#contract-65144d2682072317
 [r656a4e91]: serialized-uses.md#contract-656a4e91a31c633e
@@ -3144,6 +3157,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r9b91d427]: serialized-uses.md#contract-9b91d427c83b9e1d
 [r9ce94641]: serialized-uses.md#contract-9ce94641dcd3ac5d
 [r9d364ab5]: serialized-uses.md#contract-9d364ab51ca6b4cf
+[r9d9caf24]: serialized-fields.md#contract-9d9caf247754c52e
 [r9e4ebd94]: serialized-uses.md#contract-9e4ebd94c389cf0a
 [r9f885021]: serialized-uses.md#contract-9f885021008d4b66
 [ra0bb1325]: serialized-uses.md#contract-a0bb13256961584d
@@ -3179,6 +3193,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rb0a83226]: serialized-uses.md#contract-b0a83226c075a297
 [rb0abbf72]: serialized-uses.md#contract-b0abbf72f782133a
 [rb309f8a1]: serialized-uses.md#contract-b309f8a16eb0ec82
+[rb31fe366]: serialized-fields.md#contract-b31fe3661ae1961b
 [rb375d9a3]: serialized-uses.md#contract-b375d9a33969051b
 [rb3e3cec0]: serialized-uses.md#contract-b3e3cec05171b6cd
 [rb42288d2]: serialized-uses.md#contract-b42288d25672fd85
@@ -3203,6 +3218,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rc16d44b8]: serialized-uses.md#contract-c16d44b8e5ab636b
 [rc2db5ad3]: serialized-uses.md#contract-c2db5ad3165c6bfb
 [rc30a4144]: serialized-uses.md#contract-c30a41443286adc7
+[rc389e8b5]: serialized-fields.md#contract-c389e8b5e14e2c5d
 [rc41f5158]: serialized-uses.md#contract-c41f5158a1ac1fae
 [rc48a29c5]: serialized-uses.md#contract-c48a29c50dfd77c5
 [rc5018ecf]: serialized-uses.md#contract-c5018ecf54d4c9c7

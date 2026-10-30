@@ -192,10 +192,10 @@ Applicability: For `vocabularies`:
 
 ## Field `record:added.budget/http_requests`
 
-Meaning: Declared HTTP requests spent on producing the added zone; format 1.4 requires known nonnegative totals and forbids substituting zero for unavailable totals.
+Meaning: Declared HTTP-request total. Under the explicitly selected 1.4.1 accounting rule it covers the complete production of the card, including contributing steps and retries; an unavailable or partial total is null with its own reason, independently of model use.
 
 Representation: Use Form 1.
-- Form 1: type "integer".
+- Form 1: type ["integer","null"].
 
 Applicability: For `added.budget.http_requests`:
 - Formats: `1.0–1.4`.
@@ -207,7 +207,7 @@ Applicability: For `added.budget.http_requests`:
 
 ## Field `record:added.budget/input_tokens`
 
-Meaning: Declared input-token count; null means unavailable or inapplicable according to the budget convention, not zero.
+Meaning: Declared input-token total. The selected budget rule determines scope and null conventions; with explicit 1.4.1 accounting, null carries the applicable closed reason and does not mean zero.
 
 Representation: Use Form 1.
 - Form 1: anyOf [Form 2, Form 3].
@@ -224,10 +224,10 @@ Applicability: For `added.budget.input_tokens`:
 
 ## Field `record:added.budget/model_calls`
 
-Meaning: Declared model calls spent on producing the added zone; format 1.4 requires known nonnegative totals and forbids substituting zero for unavailable totals.
+Meaning: Declared model-call total. Under the explicitly selected 1.4.1 accounting rule it covers the complete production of the card, including contributing steps and retries; an unavailable or partial total is null with its own reason, never a zero default.
 
 Representation: Use Form 1.
-- Form 1: type "integer".
+- Form 1: type ["integer","null"].
 
 Applicability: For `added.budget.model_calls`:
 - Formats: `1.0–1.4`.
@@ -239,7 +239,7 @@ Applicability: For `added.budget.model_calls`:
 
 ## Field `record:added.budget/output_tokens`
 
-Meaning: Declared output-token count, with null preserved when unavailable or inapplicable under the budget convention.
+Meaning: Declared output-token total. The selected budget rule determines scope and null conventions; with explicit 1.4.1 accounting, null carries the applicable closed reason and does not mean zero.
 
 Representation: Use Form 1.
 - Form 1: anyOf [Form 2, Form 3].
@@ -874,10 +874,10 @@ Applicability: For `added.at`:
 
 ## Field `record:added/budget`
 
-Meaning: Declared model calls, HTTP requests and token use spent on producing the added zone.
+Meaning: Declared production counters. The selected budget rule determines their scope and null conventions; an explicit release of 1.4.1 or a later 1.4 patch requires complete-card totals and per-null reasons, as defined in [Budget accounting](README.md#budget-accounting).
 
 Representation: Use Form 1.
-- Form 1: type "object"; members `http_requests`, `input_tokens`, `model_calls`, `output_tokens`; required `http_requests`, `input_tokens`, `model_calls`, `output_tokens`; additional properties forbidden.
+- Form 1: type "object"; members `http_requests`, `input_tokens`, `model_calls`, `output_tokens`, `unknown_reasons`; required `http_requests`, `input_tokens`, `model_calls`, `output_tokens`; additional properties forbidden.
 
 Applicability: For `added.budget`:
 - Formats: `1.0–1.4`.
@@ -1711,3 +1711,81 @@ Applicability: For `vocabularies.terms`:
 - Containment: `$` is the required card object; then `vocabularies` is required in its containing object.
 - Requiredness: `vocabularies.terms` is required in its containing object in formats `1.1–1.4` when [has `standard_version` and if `standard_version` is present, it is one of `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`].
 - Prohibitions: In formats `1.0`, at `vocabularies`, refuse [has `vocabularies.terms`] when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+
+<a id="contract-e9189282bd9c309f"></a>
+
+## Field `record:added.budget/unknown_reasons`
+
+Meaning: Closed per-field reasons for null production totals, selected only by the explicit 1.4.1 accounting rule. The keys are exactly the null-valued budget fields; known totals have no entry. See [Budget accounting](README.md#budget-accounting) for complete scope and writer obligations.
+
+Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
+- Form 1: required `http_requests`.
+- Form 2: required `input_tokens`.
+- Form 3: required `model_calls`.
+- Form 4: required `output_tokens`.
+
+Applicability: For `added.budget.unknown_reasons`:
+- Formats: `1.0–1.4`.
+- Containment: `$` is the required card object; then `added` is required in its containing object; then `added.budget` is required in its containing object.
+- Requiredness: `added.budget.unknown_reasons` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Prohibitions: None additional at this path.
+
+<a id="contract-c389e8b5e14e2c5d"></a>
+
+## Field `record:added.budget.unknown_reasons/model_calls`
+
+Meaning: The closed reason why the model-call total is null. It is required exactly when that total is null and forbidden when the total is known; the no-language-model token reason is not permitted for this field.
+
+Representation: Use Form 1.
+- Form 1: the [$defs/BudgetNullReason](serialized-types.md#contract-605266e7d5fb3dec) representation.
+
+Applicability: For `added.budget.unknown_reasons.model_calls`:
+- Formats: `1.0–1.4`.
+- Containment: `$` is the required card object; then `added` is required in its containing object; then `added.budget` is required in its containing object; then `added.budget.unknown_reasons` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Requiredness: `added.budget.unknown_reasons.model_calls` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`].
+- Prohibitions: In formats `1.4`, at `added.budget.unknown_reasons.model_calls`, refuse [equals `"not_applicable_no_language_model"`] when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`].
+
+<a id="contract-6493689fab32e86d"></a>
+
+## Field `record:added.budget.unknown_reasons/http_requests`
+
+Meaning: The closed reason why the HTTP-request total is null. It is required exactly when that total is null and forbidden when the total is known; the no-language-model token reason is not permitted for this field.
+
+Representation: Use Form 1.
+- Form 1: the [$defs/BudgetNullReason](serialized-types.md#contract-605266e7d5fb3dec) representation.
+
+Applicability: For `added.budget.unknown_reasons.http_requests`:
+- Formats: `1.0–1.4`.
+- Containment: `$` is the required card object; then `added` is required in its containing object; then `added.budget` is required in its containing object; then `added.budget.unknown_reasons` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Requiredness: `added.budget.unknown_reasons.http_requests` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`].
+- Prohibitions: In formats `1.4`, at `added.budget.unknown_reasons.http_requests`, refuse [equals `"not_applicable_no_language_model"`] when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`].
+
+<a id="contract-b31fe3661ae1961b"></a>
+
+## Field `record:added.budget.unknown_reasons/input_tokens`
+
+Meaning: The closed reason why the input-token total is null. It is required exactly when that total is null and forbidden when the total is known; the no-language-model reason requires no model in the complete card-producing scope, model metadata none and a known zero model-call total.
+
+Representation: Use Form 1.
+- Form 1: the [$defs/BudgetNullReason](serialized-types.md#contract-605266e7d5fb3dec) representation.
+
+Applicability: For `added.budget.unknown_reasons.input_tokens`:
+- Formats: `1.0–1.4`.
+- Containment: `$` is the required card object; then `added` is required in its containing object; then `added.budget` is required in its containing object; then `added.budget.unknown_reasons` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Requiredness: `added.budget.unknown_reasons.input_tokens` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`].
+- Prohibitions: None additional at this path.
+
+<a id="contract-9d9caf247754c52e"></a>
+
+## Field `record:added.budget.unknown_reasons/output_tokens`
+
+Meaning: The closed reason why the output-token total is null. It is required exactly when that total is null and forbidden when the total is known; the no-language-model reason requires no model in the complete card-producing scope, model metadata none and a known zero model-call total.
+
+Representation: Use Form 1.
+- Form 1: the [$defs/BudgetNullReason](serialized-types.md#contract-605266e7d5fb3dec) representation.
+
+Applicability: For `added.budget.unknown_reasons.output_tokens`:
+- Formats: `1.0–1.4`.
+- Containment: `$` is the required card object; then `added` is required in its containing object; then `added.budget` is required in its containing object; then `added.budget.unknown_reasons` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.http_requests` and if `added.budget.http_requests` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.input_tokens` and if `added.budget.input_tokens` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.model_calls` and if `added.budget.model_calls` is present, it has JSON type `"null"`] OR formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Requiredness: `added.budget.unknown_reasons.output_tokens` is required in its containing object in formats `1.4` when [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it satisfies pattern `"^1\\.4\\.[1-9][0-9]*(?![\\s\\S])"` and if `standard_version` is present, it equals `"1.4"`]; when [has `added.budget.output_tokens` and if `added.budget.output_tokens` is present, it has JSON type `"null"`].
+- Prohibitions: None additional at this path.

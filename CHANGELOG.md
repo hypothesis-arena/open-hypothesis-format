@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1
+
+- Check each sourced inner uncertainty, alternative, open question, explanation and excluded-evidence record against its own passage; keep the complete sourced parent list as a separate check item.
+- For format 1.4 cards explicitly selecting release 1.4.1 or a later patch, represent unavailable whole-card budget totals as null with a closed per-field reason, including partial counts; retain the selected rules of earlier cards.
+- Clarify that a predictive interval or event probability is declared, with its source binding identifying who stated it.
+
 ## 1.4.0
 
 - For cards declaring format 1.4, bind direction checks to the complete target and evidence conditions in `ohf-entailment-ledger/2`, with explicit input and target identities.
