@@ -8,7 +8,7 @@ import hashlib
 
 import pytest
 
-from tests.test_ohf_1_2 import PETO, RAPA, as_1_2, gap_codes, public_domain, record
+from tests.test_ohf_1_2 import PETO, RAPA, as_1_2, gap_codes, public_domain, record, resolution
 from tools.check_refs import check as check_refs, release_context
 from tools.content_hash import content_hash
 from tools.strict_json import load
@@ -352,6 +352,24 @@ def test_a_name_is_checked_against_its_passage():
     assert result['valid'], result['errors']
     # A name is checked against a passage, never by resolution.
     card['added']['integrity']['entailment'][-1]['basis'] = 'resolution'
+    assert validation_errors(SCHEMA, card)
+    assert 'REF_INPUT_SCHEMA' in codes(card)
+
+
+def test_a_name_refuses_a_schema_valid_resolution_record():
+    card = with_names(as_1_3(RAPA))
+    for name in card['added']['layers']['core']['names']:
+        name['src'] = card['added']['layers']['core']['scope']['src']
+    # The existing resolution fixture supplies a tool checker and a response
+    # source/hash/key. It first targets the actual resolution-checked member.
+    checked = resolution(card)
+    card['added']['integrity']['entailment'].append(checked)
+    assert not validation_errors(SCHEMA, card)
+    result = check_refs(card, release=RELEASED)
+    assert result['valid'], result['errors']
+    # One semantic mutation: move that complete record to a passage-only name.
+    checked['pointer'] = '/added/layers/core/names/1'
+    assert not validation_errors(SCHEMA, card)
     assert 'REF_BASIS_KIND' in codes(card)
 
 
