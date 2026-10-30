@@ -1,6 +1,6 @@
 # Companion policy registry
 
-`context-1.json` selects immutable validation-source bytes and exact component
+`context-2.json` selects immutable validation-source bytes and exact component
 policy files. `applicability-1.json` specifies the bounded 16-path documentary
 coverage policy, `execution-1.json` the seven-unit execution-observation policy,
 `quantity-1.json` the six-path quantity-annotation policy, and

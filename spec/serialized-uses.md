@@ -1181,7 +1181,7 @@ Meaning: The added [evidence.lines[].quote](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: anyOf [Form 3, Form 4].
-- Form 2: the [$defs/Logical:VerifiedQuotation](serialized-types.md#contract-1eb245ea024490f7) representation.
+- Form 2: the [$defs/Logical:SourceQuotation](serialized-types.md#contract-3fa37acd2f528212) representation.
 - Form 3: type "object"; members `src`, `value`; required `src`, `value`; `src` follows Form 5; `value` follows Form 2; additional properties forbidden.
 - Form 4: allOf [Form 2, Form 6].
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.
@@ -4468,7 +4468,7 @@ Meaning: The author [evidence.lines[].quote](fields.md) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: anyOf [Form 3, Form 4].
-- Form 2: the [$defs/Logical:VerifiedQuotation](serialized-types.md#contract-1eb245ea024490f7) representation.
+- Form 2: the [$defs/Logical:SourceQuotation](serialized-types.md#contract-3fa37acd2f528212) representation.
 - Form 3: type "object"; members `locator`, `value`; required `locator`, `value`; `locator` follows Form 5; `value` follows Form 2; additional properties forbidden.
 - Form 4: allOf [Form 2, Form 6].
 - Form 5: type "string"; minLength `1`; pattern `"\\S"`.

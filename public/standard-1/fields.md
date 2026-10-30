@@ -1035,9 +1035,9 @@ Example value: Invented illustration for evidence.lines[].items[] (SourceBoundRe
 
 Exact quoted text with byte/text locator, verification state and reuse basis.
 
-Type: `VerifiedQuotation`. Vocabulary: OHF quotation contract. Basis: `ohf`. Class: `searchable`. Check: `passage`.
+Type: `SourceQuotation`. Vocabulary: OHF quotation contract. Basis: `ohf`. Class: `searchable`. Check: `passage`.
 
-Example value: Invented illustration for evidence.lines[].quote (VerifiedQuotation); the logical type definition governs valid values.
+Example value: Invented illustration for evidence.lines[].quote (SourceQuotation); the logical type definition governs valid values.
 
 ### `evidence.lines[].quote_withheld`
 

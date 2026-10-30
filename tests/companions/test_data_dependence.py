@@ -570,7 +570,8 @@ def test_reference_only_provenance_is_explicit_incomplete_not_source_truth():
 
 def test_common_schema_closes_descriptor_and_does_not_accept_version_bool():
     from jsonschema import Draft202012Validator
-    schema=json.loads((Path(__file__).resolve().parents[2]/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema=envelope_schema()
     env,_,_=fx.bundle();assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['descriptor']['version']=True
     assert list(Draft202012Validator(schema).iter_errors(env))
@@ -580,10 +581,10 @@ def test_saved_conflict_fixture_roundtrips_common_registry_and_raw_assertions():
     from tests.companions.fixtures import context
     from tools.companions.retention import export_bundle,import_bundle
     p=Path(__file__).with_name('fixtures');ctx=context()
-    wire=(p/'dependence-envelope.json').read_bytes()
+    wire=(p/'dependence-envelope-2.json').read_bytes()
     artifacts={'snapshot':(p/'dependence-snapshot.json').read_bytes(),
                'dependence-declarations':(p/'dependence-declarations.json').read_bytes()}
-    saved=(p/'dependence-report.json').read_bytes()
+    saved=(p/'dependence-report-2.json').read_bytes()
     assert companion.verify_report(saved,wire,artifacts,ctx,required_profile=engine.PROFILE)
     component=codec.loads(saved)['components'][0];diag=component['diagnostics'][0]['diagnostic']
     assert diag['pair_status']=='conflicting' and len(diag['signals']['conflicts'])==2

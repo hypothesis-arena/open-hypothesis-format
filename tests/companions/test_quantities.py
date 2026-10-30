@@ -608,7 +608,8 @@ def test_selected_numeric_ci_remains_unsupported_not_reinterpreted_as_source_tex
 
 def test_companion_schema_validates_closed_quantity_shape():
     from jsonschema import Draft202012Validator
-    schema=json.loads((Path(__file__).resolve().parents[2]/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema=envelope_schema()
     env,_,_=fx.bundle([(fx.INTERVAL,'mass',True)])
     assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['annotations'][0]['context']['lower_closed']['value']=1
@@ -645,10 +646,10 @@ def test_quantity_annotation_on_invented_schema_valid_1_4_card_keeps_separate_sh
 def test_saved_quantity_fixture_verifies_without_concentration_to_dose_comparison():
     from tests.companions.fixtures import context
     p=Path(__file__).with_name('fixtures')
-    wire=(p/'quantity-envelope.json').read_bytes()
+    wire=(p/'quantity-envelope-2.json').read_bytes()
     artifacts={'card':(p/'quantity-card.json').read_bytes(),
                'quantity-declarations':(p/'quantity-declarations.json').read_bytes()}
-    saved=(p/'quantity-report.json').read_bytes();ctx=context()
+    saved=(p/'quantity-report-2.json').read_bytes();ctx=context()
     assert companion.verify_report(saved,wire,artifacts,ctx,required_profile=engine.PROFILE)
     result=codec.loads(saved)['components'][0]
     assert result['structural_shape'][0]['schema_valid']

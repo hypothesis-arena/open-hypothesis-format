@@ -17,25 +17,31 @@ def snapshots(tmp_path):
                   'checker_binding': 'ohf-native-checker-binding/1',
                   'standard_release': '1.4.0', 'dependencies': {}}
     sf = {'VERSION': b'1.4.0\n', 'schema/hypothesis-1.schema.json': b'{}',
-          'spec/renderer-profiles/native-relational-1.json': wire(definition)}
+          'spec/renderer-profiles/native-relational-2.json': wire(definition)}
     pins = {name: sha(raw) for name, raw in sf.items()}
     ef = {'SKILL.md': b'Invented producer rules; no checker ran.\n',
-          'references/native-profile-dependencies.json': wire({'standard_commit': sc, 'files': pins}),
+          'references/native-profile-dependencies-2.json': wire({'standard_commit': sc, 'files': pins}),
           'scripts/tool.py': b'# invented producer\n',
           'scripts/tests/native_profile_ci_driver.py': b'# invented receipt recipe\n'}
-    selected = ['SKILL.md', 'references/native-profile-dependencies.json', 'scripts/tool.py']
+    ef['references/native-profile-dependencies.json'] = wire({'standard_commit': 'e' * 40, 'files': pins})
+    sf['spec/renderer-profiles/native-relational-1.json'] = wire({
+        **definition, 'dependencies': {'schema/hypothesis-1.schema.json': 'sha256:' + '0' * 64}})
+    selected = ['SKILL.md'] + sorted(name for name in ef if name.startswith('references/')) + ['scripts/tool.py']
     rules = sha(''.join(name + ' ' + sha(ef[name]) + '\n' for name in selected).encode())
     manifest = {'format': 'ohf-renderer-pair-association/1',
         'standard': {'repository': 'open-hypothesis-format', 'normative_commit': sc,
                      'normative_tree': st, 'version': '1.4.0', 'files': pins},
         'extractor': {'repository': 'synthetic-extractor', 'commit': ec, 'tree': et,
                       'rules_sha256': rules, 'files': {name: sha(ef[name]) for name in (
-                          'references/native-profile-dependencies.json', 'scripts/tests/native_profile_ci_driver.py')}},
+                          'references/native-profile-dependencies-2.json', 'scripts/tests/native_profile_ci_driver.py')}},
         'selector': {'id': definition['id'], 'epoch': 2, 'definition_sha256': sha(wire(definition))},
         'recipe': 'scripts/tests/native_profile_ci_driver.py', 'batches': BATCHES,
         'target_projection_api': definition['target_projection'], 'native_binding': definition['checker_binding'],
         'validation_entrypoint': 'native_profile.validate_files -> validate_bundle'}
     sf[MANIFEST] = wire(manifest)
+    reference_manifest = json.loads(wire(manifest))
+    reference_manifest['extractor']['commit'] = 'f' * 40
+    sf['tests/fixtures/fictional/paired-public-contract.json'] = wire(reference_manifest)
     for root, files in ((standard, sf), (extractor, ef)):
         for name, raw in files.items():
             path = root / name
@@ -57,6 +63,8 @@ def snapshots(tmp_path):
         if len(args) == 2 and args[0] == 'show' and args[1].startswith(commit + ':'):
             return files[args[1][41:]]
         raise AssertionError('Unexpected snapshot query: ' + repr(args))
+    reader.files = {standard: sf, extractor: ef}
+    reader.wire = wire
     return standard, extractor, sc, rules, manifest, dirty, reader
 
 
@@ -90,3 +98,68 @@ def test_full_public_snapshot_verification_refuses_distinguishing_mutations(snap
         (standard / MANIFEST).write_text(json.dumps(manifest))
     with pytest.raises(PairError):
         Validator(reader).verify(standard, extractor, commit)
+
+
+def test_selected_dependency_record_requires_the_bound_standard_snapshot(snapshots):
+    standard, extractor, commit, rules, manifest, dirty, reader = snapshots
+    ef = reader.files[extractor]
+    selected = 'references/native-profile-dependencies-2.json'
+    ef[selected] = ef['references/native-profile-dependencies.json']
+    (extractor / selected).write_bytes(ef[selected])
+    manifest['extractor']['files'][selected] = sha(ef[selected])
+    manifest['extractor']['rules_sha256'] = Validator(reader).rules_hash(extractor, manifest['extractor']['commit'])
+    raw = reader.wire(manifest)
+    reader.files[standard][MANIFEST] = raw
+    (standard / MANIFEST).write_bytes(raw)
+    with pytest.raises(PairError, match='^producer normative dependencies differ$'):
+        Validator(reader).verify(standard, extractor, commit)
+
+
+def test_selected_definition_requires_the_bound_dependency_set(snapshots):
+    standard, extractor, commit, rules, manifest, dirty, reader = snapshots
+    sf, ef = reader.files[standard], reader.files[extractor]
+    selected = 'spec/renderer-profiles/native-relational-2.json'
+    sf[selected] = sf['spec/renderer-profiles/native-relational-1.json']
+    (standard / selected).write_bytes(sf[selected])
+    manifest['standard']['files'][selected] = sha(sf[selected])
+    deps = 'references/native-profile-dependencies-2.json'
+    ef[deps] = reader.wire({'standard_commit': commit, 'files': manifest['standard']['files']})
+    (extractor / deps).write_bytes(ef[deps])
+    manifest['extractor']['files'][deps] = sha(ef[deps])
+    manifest['extractor']['rules_sha256'] = Validator(reader).rules_hash(extractor, manifest['extractor']['commit'])
+    raw = reader.wire(manifest)
+    sf[MANIFEST] = raw
+    (standard / MANIFEST).write_bytes(raw)
+    with pytest.raises(PairError, match='^profile definition association differs$'):
+        Validator(reader).verify(standard, extractor, commit)
+
+
+def test_ci_preflight_selects_the_same_bound_successor_records(snapshots, monkeypatch):
+    import importlib.util
+    from types import SimpleNamespace
+
+    standard, extractor, commit, rules, manifest, dirty, reader = snapshots
+    source = Path(__file__).resolve().parents[1] / '.forgejo/scripts/verify_native_pair.py'
+    spec = importlib.util.spec_from_file_location('selected_ci_pair', source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    manifest['standard']['repository'] = 'ol/open-hypothesis-format'
+    manifest['extractor']['repository'] = 'ol/ohf-extractor'
+    raw = reader.wire(manifest)
+    reader.files[standard][module.MANIFEST] = raw
+    path = standard / module.MANIFEST
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    reference = json.loads(raw)
+    reference['extractor']['commit'] = 'f' * 40
+    reference_path = standard / 'spec/renderer-profile-associations/native-relational-1.json'
+    reference_path.write_bytes(reader.wire(reference))
+    reader.files[standard][reference_path.relative_to(standard).as_posix()] = reader.wire(reference)
+    monkeypatch.setattr(module, 'git', reader)
+    def ancestor(command, *, check):
+        assert command == ['git', '-C', str(standard), 'merge-base', '--is-ancestor', commit, commit]
+        assert check is True
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(module.subprocess, 'run', ancestor)
+    heads, result = module.verify(standard, extractor, commit)
+    assert result['pair'] == heads and result['rules_sha256'] == rules

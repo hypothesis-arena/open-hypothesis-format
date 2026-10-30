@@ -5,13 +5,13 @@
   "source_files": {
     "schema": {
       "path": "schema/hypothesis-1.schema.json",
-      "sha256": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c",
-      "bytes": 642919
+      "sha256": "sha256:2c613e230b4e621902d40a68c9db1dd03bc6fe06edf1726304ba467051964fcc",
+      "bytes": 642909
     },
     "catalogue": {
       "path": "spec/field-catalogue.json",
-      "sha256": "sha256:06aa042b5399929ca596143d2ae29cacbae4c53101770093a08b288a89a7190f",
-      "bytes": 126040
+      "sha256": "sha256:edcd31c520f9d9b3281dace96c6e33a9116c6920c24a763b4ae7ed2690dd2f9a",
+      "bytes": 126036
     },
     "mapping": {
       "path": "spec/mapping.json",
@@ -75,5 +75,10 @@
       "path": "spec/companion-policies/research-contribution-1.json",
       "sha256": "sha256:fc96b4b81a1ebccb497d4c0afd0e646e077979cd0cb800d2fe18ec3c5868bb0f"
     }
+  },
+  "envelope_schema": {
+    "path": "schema/companion-envelope-2.schema.json",
+    "sha256": "sha256:e5c39aa630fc1920962f5c8687394657a2b2ef49962eb270599e4c9b51546e51",
+    "bytes": 52048
   }
 }

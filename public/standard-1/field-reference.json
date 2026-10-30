@@ -1432,9 +1432,9 @@
       "layer": "4 Evidence",
       "path": "evidence.lines[].quote",
       "definition": "Exact quoted text with byte/text locator, verification state and reuse basis.",
-      "logical_type": "VerifiedQuotation",
+      "logical_type": "SourceQuotation",
       "vocabulary": "OHF quotation contract",
-      "example": "Invented illustration for evidence.lines[].quote (VerifiedQuotation); the logical type definition governs valid values.",
+      "example": "Invented illustration for evidence.lines[].quote (SourceQuotation); the logical type definition governs valid values.",
       "basis": "ohf",
       "field_class": "searchable",
       "check": "passage"

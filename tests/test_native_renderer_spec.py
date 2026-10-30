@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'tests/fixtures/fictional/native-profile-1.4'
 SCHEMA=json.loads((ROOT/'schema/hypothesis-1.schema.json').read_text())
 SELECTOR_SCHEMA=json.loads((ROOT/'schema/native-renderer-selector-1.schema.json').read_text())
-DEFINITION=json.loads((ROOT/'spec/renderer-profiles/native-relational-1.json').read_text())
+DEFINITION=json.loads((ROOT/'spec/renderer-profiles/native-relational-2.json').read_text())
 
 
 def load(name):

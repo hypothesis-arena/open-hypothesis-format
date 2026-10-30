@@ -1,6 +1,6 @@
 # Native relational renderer association
 
-The [association manifest](renderer-profile-associations/native-relational-1.json) selects an extractor implementation of [the native relational profile](native-renderer-profile.md). It names the exact extractor commit, tree and rules hash, the normative standard base and dependency hashes, and the selector for `ohf-native-relational@1`, epoch 2. The target API is `ohf-target-projection/1`; the native binding is `ohf-native-checker-binding/1`.
+The [association manifest](renderer-profile-associations/native-relational-2.json) selects an extractor implementation of [the native relational profile](native-renderer-profile.md). It names the exact extractor commit, tree and rules hash, the normative standard base and dependency hashes, and the selector for `ohf-native-relational@1`, epoch 2. The target API is `ohf-target-projection/1`; the native binding is `ohf-native-checker-binding/1`.
 
 ## Paired check
 

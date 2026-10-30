@@ -545,7 +545,8 @@ def test_execution_and_coverage_keep_their_denominators_and_results_separate():
 
 def test_execution_schema_positive_and_wrong_json_count_types():
     root = Path(__file__).resolve().parents[2]
-    schema = json.loads((root/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema = envelope_schema()
     env, _, _ = execution_bundle(complete_zero())
     assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['observations'][0]['value'] = True
@@ -620,12 +621,12 @@ def test_provenance_alias_ids_for_identical_immutable_bytes_refuse():
 
 
 def test_saved_execution_fixture_verifies_and_retains_card_and_declaration_bytes():
-    wire = (HERE/'execution-envelope.json').read_bytes()
+    wire = (HERE/'execution-envelope-2.json').read_bytes()
     artifacts = {'card':(HERE/'card.json').read_bytes(),
                  'declarations':(HERE/'execution-declarations.json').read_bytes()}
     from tests.companions.fixtures import context
-    assert companion.verify_report((HERE/'execution-report.json').read_bytes(), wire, artifacts,
+    assert companion.verify_report((HERE/'execution-report-2.json').read_bytes(), wire, artifacts,
                                    context(), required_profile=execution.PROFILE)
     for ident, raw in artifacts.items():
-        assert companion.source_bytes((HERE/'execution-report.json').read_bytes(), wire, artifacts,
+        assert companion.source_bytes((HERE/'execution-report-2.json').read_bytes(), wire, artifacts,
                                       context(), required_profile=execution.PROFILE, artifact_id=ident) == raw

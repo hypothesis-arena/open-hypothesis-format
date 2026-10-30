@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tools.companions import coverage
 from tools.companions.codec import canonical, parse, raw_digest
-from tools.companions.context import Context
+from tools.companions.context import Context, REGISTRY_PATH
 from tools.companions.envelope import PROFILE, artifact, new
 
 HERE = Path(__file__).resolve().parent
@@ -72,3 +72,14 @@ def report(c=None, operation='complete'):
     from tools.companions.api import evaluate
     env, artifacts, ctx = bundle(c, operation)
     return evaluate(canonical(env), artifacts, ctx, required_profile=PROFILE)['components'][0]
+
+
+def envelope_schema():
+    """Resolve the exact schema selected by the authenticated current context."""
+    root = HERE.parents[1]
+    registry_bytes = (root / REGISTRY_PATH).read_bytes()
+    assert raw_digest(registry_bytes) == context().identity['registry_sha256']
+    record = json.loads(registry_bytes)['envelope_schema']
+    raw = (root / record['path']).read_bytes()
+    assert (raw_digest(raw), len(raw)) == (record['sha256'], record['bytes'])
+    return json.loads(raw)
