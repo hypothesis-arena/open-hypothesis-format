@@ -55,7 +55,7 @@ EXPECTED = {
     'missing_atom_parent': 'REF_UNKNOWN_ID',
     'dangling_mechanism_entity': 'REF_UNKNOWN_ID',
     'false_full_label': 'REF_COMPLETENESS_OVERSTATED',
-    'empty_science_full': 'REF_COMPLETENESS_OVERSTATED',
+    'empty_science_full': 'REF_INPUT_SCHEMA',
     'future_assessments': 'REF_TIME_ORDER',
     'duplicate_evidence_id': 'REF_DUPLICATE_ID',
     'contradictory_generation': 'REF_GENERATION_INCONSISTENT',
@@ -87,6 +87,28 @@ def test_mutation_is_caught(name):
     assert schema or not refs['valid'] or not gaps['valid']
     if EXPECTED[name]:
         assert EXPECTED[name] in {e['code'] for e in refs['errors']}
+
+
+def test_schema_valid_empty_science_cannot_claim_full():
+    card = copy.deepcopy(CARD)
+    # Keep the required layer skeleton; an optional integrity object is omitted,
+    # since supplying entailment=[] would be a separate schema violation.
+    for zone in ('author', 'added'):
+        card[zone]['layers'] = {'core': {}, 'predictions': [], 'evidence': {},
+                               'mechanism': {}, 'provenance': {}, 'appendix': {}, 'profile': {}}
+    card['added']['layers']['profile'] = {'domain': 'none'}
+    card['added']['gaps'] = []
+    card['added'].pop('integrity', None)
+    card['added']['completeness']['level'] = 'accepted'
+    card['content_hash'] = content_hash(card)
+    assert not validation_errors(SCHEMA, card)
+    result = check_refs(card)
+    assert result['valid'], result['errors']
+    # One semantic mutation of that valid case: overstate its structural level.
+    card['added']['completeness']['level'] = 'full'
+    card['content_hash'] = content_hash(card)
+    assert not validation_errors(SCHEMA, card)
+    assert 'REF_COMPLETENESS_OVERSTATED' in {e['code'] for e in check_refs(card)['errors']}
 
 
 def test_removed_gaps_are_out_of_scope():

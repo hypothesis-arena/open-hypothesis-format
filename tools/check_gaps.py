@@ -111,8 +111,14 @@ def resolve_pointer(card, pointer):
     node = card
     for token in pointer.split('/')[1:]:
         token = token.replace('~1', '/').replace('~0', '~')
-        if isinstance(node, list) and token.isdigit() and int(token) < len(node):
-            node = node[int(token)]
+        if isinstance(node, list) and token.isdigit():
+            try:
+                index = int(token)
+            except ValueError:
+                raise KeyError(pointer) from None
+            if index >= len(node):
+                raise KeyError(pointer)
+            node = node[index]
         elif isinstance(node, dict) and token in node:
             node = node[token]
         else:
