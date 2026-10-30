@@ -12,6 +12,7 @@ Every card states `standard_version`, the version of the card format: `"1.0"`, `
 | [field-catalogue.json](field-catalogue.json) | All 220 logical paths, with definition, logical type, vocabulary, conceptual basis and field class |
 | [fields.md](fields.md) | Field reference with an example for every path, generated from [field-reference.json](field-reference.json) |
 | [logical-types.md](logical-types.md) | How logical types are represented |
+| [serialized-fields.md](serialized-fields.md), [scientific members](serialized-scientific-fields.md), [reusable types](serialized-types.md), [using fields](serialized-uses.md), [JSON contracts](serialized-field-contracts.json) | Normative explanations and conditional serialization contracts for required members and reusable types |
 | [references.md](references.md) | The identifier namespaces of a card and what each reference field must name |
 | [related-standards.md](related-standards.md), [related-standards.json](related-standards.json) | The standards and models OHF fields draw on, with version, licence and relation to OHF |
 | [mapping.md](mapping.md), [mapping.json](mapping.json) | Where each logical path is stored in a card, or why it is not |

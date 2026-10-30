@@ -17,6 +17,7 @@ root, check the mapping, generated reference and public input controls:
 ```sh
 python tools/check_mapping.py --profile public/standard-1/manifest.json
 python tools/build_field_reference.py --check --profile public/standard-1/manifest.json
+python tools/check_spec_coverage.py --profile public/standard-1/manifest.json
 python -m pytest -q tests/test_public_inputs.py tests/test_paired_native_profile.py tests/test_native_pair_public_api.py
 ```
 
