@@ -608,7 +608,8 @@ def test_selected_numeric_ci_remains_unsupported_not_reinterpreted_as_source_tex
 
 def test_companion_schema_validates_closed_quantity_shape():
     from jsonschema import Draft202012Validator
-    schema=json.loads((Path(__file__).resolve().parents[2]/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema=envelope_schema()
     env,_,_=fx.bundle([(fx.INTERVAL,'mass',True)])
     assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['annotations'][0]['context']['lower_closed']['value']=1

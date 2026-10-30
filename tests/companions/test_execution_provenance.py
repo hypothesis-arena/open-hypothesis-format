@@ -545,7 +545,8 @@ def test_execution_and_coverage_keep_their_denominators_and_results_separate():
 
 def test_execution_schema_positive_and_wrong_json_count_types():
     root = Path(__file__).resolve().parents[2]
-    schema = json.loads((root/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema = envelope_schema()
     env, _, _ = execution_bundle(complete_zero())
     assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['observations'][0]['value'] = True

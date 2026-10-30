@@ -112,7 +112,8 @@ def test_changed_outcome_and_cross_record_report_cannot_be_carried():
 @pytest.mark.parametrize('mode',fx.MODES)
 def test_new_component_schema_and_retention_roundtrip(mode,tmp_path):
     env,artifacts,ctx=fx.saved(mode)
-    schema=json.loads((Path(__file__).resolve().parents[2]/'schema/companion-envelope-1.schema.json').read_text())
+    from tests.companions.fixtures import envelope_schema
+    schema=envelope_schema()
     assert not list(Draft202012Validator(schema).iter_errors(env))
     export_bundle(tmp_path/'export',codec.canonical(env),artifacts,ctx,required_profile=research.PROFILE)
     restored=import_bundle(tmp_path/'export',ctx,required_profile=research.PROFILE)

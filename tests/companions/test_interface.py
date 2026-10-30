@@ -23,7 +23,8 @@ def result(env, artifacts, ctx):
 
 
 def test_envelope_schema_checks_positive_and_missing_operation():
-    schema = json.loads((ROOT / 'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema = envelope_schema()
     Draft202012Validator.check_schema(schema)
     env, artifacts, ctx = bundle()
     assert not list(Draft202012Validator(schema).iter_errors(env))

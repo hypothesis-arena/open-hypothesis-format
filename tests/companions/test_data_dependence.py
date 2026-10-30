@@ -570,7 +570,8 @@ def test_reference_only_provenance_is_explicit_incomplete_not_source_truth():
 
 def test_common_schema_closes_descriptor_and_does_not_accept_version_bool():
     from jsonschema import Draft202012Validator
-    schema=json.loads((Path(__file__).resolve().parents[2]/'schema/companion-envelope-1.schema.json').read_bytes())
+    from tests.companions.fixtures import envelope_schema
+    schema=envelope_schema()
     env,_,_=fx.bundle();assert not list(Draft202012Validator(schema).iter_errors(env))
     env['components'][0]['payload']['descriptor']['version']=True
     assert list(Draft202012Validator(schema).iter_errors(env))

@@ -75,5 +75,10 @@
       "path": "spec/companion-policies/research-contribution-1.json",
       "sha256": "sha256:fc96b4b81a1ebccb497d4c0afd0e646e077979cd0cb800d2fe18ec3c5868bb0f"
     }
+  },
+  "envelope_schema": {
+    "path": "schema/companion-envelope-2.schema.json",
+    "sha256": "sha256:41f18bd1199b1db05296b1a48c49e11e138e63372596f3515fc4763d14a4ce98",
+    "bytes": 52076
   }
 }

@@ -135,6 +135,8 @@ Unrelated envelopes are not summed. Limit errors never drop rows or assertions.
 Card artifacts must also fit the bounded JSON parser for pointer resolution; a
 companion limit refusal does not alter a card's own validity result.
 
+The selected context registry names its envelope schema by path, SHA-256 and byte length in `envelope_schema`. Use that exact schema with that context; the public input view selects its own context-bound derivative. The wire format remains `ohf-companion-envelope/1`.
+
 ## Applicability and coverage
 
 [The selected policy](companion-policies/applicability-1.json) contains 16 catalogue
@@ -394,7 +396,7 @@ record reference-only provenance through the common retention rules.
 A run supplies `id`, `phase_ids`, `outcome`, `attempt_coverage`,
 `attestation_refs` and `attempts`. Observation scopes contain `run_id` and `phase`;
 `"*"` denotes the whole run. Each unit/scope has at most one observation. The
-closed payload shape is in the [envelope schema](../schema/companion-envelope-1.schema.json).
+closed payload shape is in the [envelope schema](../schema/companion-envelope-2.schema.json).
 Semantic checks additionally enforce lineage, logical-task floors, compatible
 phase totals and provenance references. Counts accept integer tokens and exact
 integral decimal tokens. Normalization to an integer occurs only in the derived
@@ -532,7 +534,7 @@ provenance remains explicitly incomplete retention, never verified source truth.
 The descriptor's local version, a publication version, a data-unit version and
 the card's declared format are separate identities. `scope.endpoint` is an opaque
 supplied scope label, not a resolving card path or an automatic endpoint match.
-The closed wire shape is in the [envelope schema](../schema/companion-envelope-1.schema.json).
+The closed wire shape is in the [envelope schema](../schema/companion-envelope-2.schema.json).
 
 Select `--require ohf-data-dependence/1` in the common companion CLI or
 `tools.companions.api.evaluate`. Diagnostics and actual card-schema shape are
