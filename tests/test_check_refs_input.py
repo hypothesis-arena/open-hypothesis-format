@@ -517,3 +517,31 @@ def test_last_array_index_remains_resolvable_in_api_and_cli(tmp_path, monkeypatc
     assert not captured.err and 'Traceback' not in captured.out
     rows = [json.loads(line) for line in captured.out.splitlines()]
     assert [row['valid'] for row in rows] == [True, True]
+
+
+@pytest.mark.parametrize('edges', [
+    {'a': ['b', 'c'], 'b': [], 'c': ['a']},
+    {'a': ['b', 'c'], 'b': ['d'], 'd': [], 'c': ['a']},
+], ids=['finished_branch', 'deeper_finished_branch'])
+def test_requires_cycle_trail_excludes_finished_branches(edges):
+    document = copy.deepcopy(load(ROOT / 'tests/fixtures/fictional/native-profile-1.4/card.json'))
+    atoms = document['added']['layers']['core']['atoms']
+    template = copy.deepcopy(atoms[0])
+    source = next(iter(document['added']['sources']))
+    for ident, targets in edges.items():
+        node = copy.deepcopy(template)
+        node['id'] = ident
+        if targets:
+            node['requires'] = {'value': targets, 'src': source}
+        else:
+            node.pop('requires', None)
+        atoms.append(node)
+    expected = [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms',
+                 'message': 'requires forms a cycle: a -> c -> a'}]
+    assert not check_refs.input_errors(document)
+    errors = []
+    check_refs.check_atom_links(document, errors)
+    assert errors == expected
+    result = check_refs.check(document)
+    assert result['valid'] is False
+    assert result['errors'] == expected
