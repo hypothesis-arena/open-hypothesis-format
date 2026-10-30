@@ -1919,7 +1919,7 @@
       "layer": "4 Evidence",
       "path": "evidence.lines[].quote",
       "definition": "Exact quoted text with byte/text locator, verification state and reuse basis.",
-      "logical_type": "VerifiedQuotation",
+      "logical_type": "SourceQuotation",
       "vocabulary": "OHF quotation contract",
       "example": "short source passage or not supplied",
       "basis": "ohf",

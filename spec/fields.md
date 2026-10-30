@@ -1563,7 +1563,7 @@ Example from card muller-sheltering at `/added/layers/evidence/lines/0/items/0`:
 
 Exact quoted text with byte/text locator, verification state and reuse basis.
 
-Type: `VerifiedQuotation`. Vocabulary: OHF quotation contract. Basis: `ohf`. Class: `searchable`. Check: `passage`.
+Type: `SourceQuotation`. Vocabulary: OHF quotation contract. Basis: `ohf`. Class: `searchable`. Check: `passage`.
 
 Example value: short source passage or not supplied
 

@@ -103,7 +103,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:DistributionOrAssessment`
 
-Meaning: Source-literal predictive distribution, interval or event-probability assessment with its stated target and scale.
+Meaning: Author-stated predictive interval or event probability with target and scale.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -214,7 +214,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:IntervalAndRule`
 
-Meaning: Source-literal equivalence interval and decision rule; absence of significance is not substituted for equivalence.
+Meaning: Prespecified equivalence margins and scale; absence of significance is not equivalence.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -226,7 +226,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:IntervalAndSource`
 
-Meaning: Confidence-interval record for a reported estimate, with lower/upper endpoints, confidence level, contrast and scale.
+Meaning: Confidence interval for a reported estimate, retained as source-literal text or a structured record; only the structured form requires lower/upper endpoints, confidence level, contrast and scale.
 
 Representation: Use Form 1.
 - Form 1: anyOf [Form 2, Form 3].
@@ -302,7 +302,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:QuantityAndSource`
 
-Meaning: Source-literal measured amount or count, with its source binding retained by the surrounding record.
+Meaning: Source-literal amount or count, with its source binding retained by the surrounding record.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -314,7 +314,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:QuantityInterval`
 
-Meaning: Source-literal amount range and conditions to which the stated response shape applies.
+Meaning: Dose range and conditions to which that shape applies.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -542,7 +542,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 
 ## Type `type:$defs/Logical:TextAndSource`
 
-Meaning: Source-literal justification with the source binding supplied by its surrounding value.
+Meaning: Source-literal procedure or justification, with the source binding supplied by its surrounding value.
 
 Representation: Use Form 1.
 - Form 1: the [$defs/Logical:SourceText](serialized-types.md#contract-5f4e9caba2d3f99d) representation.
@@ -612,9 +612,9 @@ Representation: Use Form 1.
 Applicability: Applies wherever this contract is selected; using fields state their applicability.
 - Using fields: [`added: added.provenance.translation`][r9b53bbc9], [`author: author.provenance.translation`][r32657d7e].
 
-<a id="contract-1eb245ea024490f7"></a>
+<a id="contract-3fa37acd2f528212"></a>
 
-## Type `type:$defs/Logical:VerifiedQuotation`
+## Type `type:$defs/Logical:SourceQuotation`
 
 Meaning: Quoted source wording kept without silent rewriting; verification and reuse metadata remain separately recorded.
 

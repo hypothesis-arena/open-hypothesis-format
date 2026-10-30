@@ -2216,7 +2216,7 @@
                             "type": "object",
                             "properties": {
                               "value": {
-                                "$ref": "#/$defs/Logical%3AVerifiedQuotation"
+                                "$ref": "#/$defs/Logical%3ASourceQuotation"
                               },
                               "locator": {
                                 "type": "string",
@@ -2233,7 +2233,7 @@
                           {
                             "allOf": [
                               {
-                                "$ref": "#/$defs/Logical%3AVerifiedQuotation"
+                                "$ref": "#/$defs/Logical%3ASourceQuotation"
                               },
                               {
                                 "type": [
@@ -7340,7 +7340,7 @@
                             "type": "object",
                             "properties": {
                               "value": {
-                                "$ref": "#/$defs/Logical%3AVerifiedQuotation"
+                                "$ref": "#/$defs/Logical%3ASourceQuotation"
                               },
                               "src": {
                                 "type": "string",
@@ -7357,7 +7357,7 @@
                           {
                             "allOf": [
                               {
-                                "$ref": "#/$defs/Logical%3AVerifiedQuotation"
+                                "$ref": "#/$defs/Logical%3ASourceQuotation"
                               },
                               {
                                 "type": [
@@ -17119,7 +17119,7 @@
         }
       ]
     },
-    "Logical:VerifiedQuotation": {
+    "Logical:SourceQuotation": {
       "$ref": "#/$defs/Logical%3ASourceText"
     },
     "author:core.explains[]": {

@@ -643,3 +643,16 @@ def test_each_contract_source_must_be_named_in_normative_readme(contract, tmp_pa
     (tmp_path / 'spec/README.md').write_text(readme)
     with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_SOURCE_NOT_NAMED_NORMATIVE '):
         coverage.check_root(tmp_path)
+
+
+@pytest.mark.parametrize(('logical_path', 'entry_key'), [
+    ('predictions[].equivalence_bounds', 'type:$defs/Logical:IntervalAndRule'),
+    ('predictions[].predictive_uncertainty', 'type:$defs/Logical:DistributionOrAssessment'),
+    ('profile.dose_response.range', 'type:$defs/Logical:QuantityInterval'),
+])
+def test_shared_meanings_reuse_their_catalogue_definitions_verbatim(contract, logical_path, entry_key):
+    catalogue = json.loads((ROOT / 'public/standard-1/field-catalogue.json').read_text())
+    definitions = [row['definition'] for row in catalogue['fields'] if row['path'] == logical_path]
+    assert len(definitions) == 1
+    entries = coverage.parse_entries(contract['text'], contract['index'])
+    assert entries[entry_key]['paragraphs']['Meaning'] == definitions[0]
