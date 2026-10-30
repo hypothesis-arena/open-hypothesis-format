@@ -373,6 +373,9 @@ def read_prose(root):
             key=match.group(2)
             if page(key)!=name:raise CoverageGap('ENTRY_PAGE_CHANGED '+key)
             if anchor(key) not in anchors:raise CoverageGap('ENTRY_LOCATOR_MISSING '+key)
+            preceding=re.search(r'<a id="([^"]+)"></a>[ \t\r\n]*\Z',text[:match.start()])
+            if preceding is None or preceding[1]!=anchor(key):
+                raise CoverageGap('ENTRY_LOCATOR_OWNER_CHANGED '+key)
         parts.append(text)
     if sum(len(part.encode('utf-8')) for part in parts)>1280*1024:raise CoverageGap('PROSE_TOTAL_TOO_LARGE')
     return '\n\n'.join(parts)

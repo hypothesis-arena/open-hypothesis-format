@@ -569,6 +569,73 @@ def test_boolean_cannot_replace_a_numeric_type_constraint_even_with_reworded_pro
         check(contract)
 
 
+@pytest.mark.parametrize('keys', [
+    ('type:$defs/ChallengeSearch', 'type:$defs/Gap'),
+    ('type:Gap/disposition', 'type:Gap/path'),
+    ('between-card-relations', 'type:card'),
+])
+@pytest.mark.parametrize('poison', ['swap', 'move_to_other_entry', 'move_later_to_first', 'move_between_paragraphs'])
+def test_physical_locators_belong_to_the_immediately_following_entry(tmp_path, poison, keys):
+    import re
+    (tmp_path / 'spec').mkdir()
+    for name in coverage.PROSE_FILES:
+        (tmp_path / 'spec' / name).write_bytes((ROOT / 'spec' / name).read_bytes())
+    assert coverage.read_prose(tmp_path) == coverage.read_prose(ROOT)
+    path = tmp_path / 'spec' / reuse.page(keys[0])
+    assert reuse.page(keys[0]) == reuse.page(keys[1])
+    text = path.read_text()
+    index = json.loads((ROOT / 'spec/serialized-field-contracts.json').read_text())
+    tags = ['<a id="' + reuse.anchor(key) + '"></a>' for key in keys]
+    if poison == 'swap':
+        # Byte-exact distinguishing stimulus from the independent review.
+        changed = text.replace(tags[0], 'REVIEW_ONLY_ANCHOR_SWAP').replace(tags[1], tags[0]).replace('REVIEW_ONLY_ANCHOR_SWAP', tags[1])
+    elif poison == 'move_to_other_entry':
+        changed = text.replace(tags[0], '', 1).replace(tags[1], tags[0] + '\n\n' + tags[1], 1)
+    elif poison == 'move_later_to_first':
+        changed = text.replace(tags[1], '', 1).replace(tags[0], tags[1] + '\n\n' + tags[0], 1)
+    else:
+        changed = text.replace(tags[0], '', 1)
+        start = changed.index('## ' + index['entries'][keys[1]]['role'].title() + ' `' + keys[1] + '`')
+        at = changed.index('\n\nRepresentation:', start)
+        changed = changed[:at] + '\n\n' + tags[0] + changed[at:]
+    ids = lambda value: sorted(re.findall(r'<a id="([^"]+)"></a>', value))
+    assert changed != text and ids(changed) == ids(text)
+    path.write_text(changed)
+    # Explanations, index and target URLs are identical; only physical ownership changes.
+    mutant_prose = '\n\n'.join((tmp_path / 'spec' / name).read_text() for name in coverage.PROSE_FILES)
+    coverage.parse_entries(mutant_prose, index)
+    with pytest.raises(coverage.CoverageGap, match=r'^ENTRY_LOCATOR_OWNER_CHANGED '):
+        coverage.read_prose(tmp_path)
+
+
+def test_physical_locator_may_have_blank_lines_before_its_own_entry(tmp_path):
+    (tmp_path / 'spec').mkdir()
+    for name in coverage.PROSE_FILES:
+        (tmp_path / 'spec' / name).write_bytes((ROOT / 'spec' / name).read_bytes())
+    path = tmp_path / 'spec/serialized-types.md'
+    text = path.read_text()
+    key = 'type:$defs/ChallengeSearch'
+    tag = '<a id="' + reuse.anchor(key) + '"></a>'
+    path.write_text(text.replace(tag + '\n\n## Type `' + key + '`', tag + '\n\n\n\n## Type `' + key + '`', 1))
+    assert coverage.read_prose(tmp_path)
+
+
+def test_simple_delegated_meanings_link_to_the_exact_existing_field_heading(contract):
+    import re
+    headings = re.findall(r'^### `([^`]+)`', (ROOT / 'spec/fields.md').read_text(), re.M)
+    slug = lambda value: re.sub(r'[^a-z0-9_-]', '', value.lower())
+    assert len({slug(value) for value in headings}) == len(headings)
+    checked = 0
+    entries = coverage.parse_entries(contract['text'], contract['index'])
+    for key, entry in entries.items():
+        if not key.startswith('use:'):continue
+        match = re.fullmatch(r'The (?:author|added|declared) \[([^\]]+)\]\((fields\.md(?:#[^)]*)?)\) field\.', entry['paragraphs']['Meaning'])
+        if match and match[1] in headings:
+            assert match[2] == 'fields.md#' + slug(match[1])
+            checked += 1
+    assert checked
+
+
 @pytest.mark.parametrize('link', coverage.PROSE_FILES + ['serialized-field-contracts.json'])
 def test_each_contract_source_must_be_named_in_normative_readme(contract, tmp_path, link):
     (tmp_path / 'spec').mkdir()

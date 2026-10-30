@@ -6,7 +6,7 @@ Use the [reading rules](serialized-fields.md#reading-the-contracts) and [JSON in
 
 ## Field `use:added.layers.appendix.experiment_plan`
 
-Meaning: The added [appendix.experiment_plan](fields.md) field.
+Meaning: The added [appendix.experiment_plan](fields.md#appendixexperiment_plan) field.
 
 Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:TextOrArtifact](serialized-types.md#contract-1dd04ce622a66c35) form.
 
@@ -20,7 +20,7 @@ Applicability: For `added.layers.appendix.experiment_plan`:
 
 ## Field `use:added.layers.appendix.limitations`
 
-Meaning: The added [appendix.limitations](fields.md) field.
+Meaning: The added [appendix.limitations](fields.md#appendixlimitations) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndAttribution](serialized-types.md#contract-c9b7ddb008296d7a) representation.
@@ -38,7 +38,7 @@ Applicability: For `added.layers.appendix.limitations`:
 
 ## Field `use:added.layers.appendix.rationale`
 
-Meaning: The added [appendix.rationale](fields.md) field.
+Meaning: The added [appendix.rationale](fields.md#appendixrationale) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -52,7 +52,7 @@ Applicability: For `added.layers.appendix.rationale`:
 
 ## Field `use:added.layers.appendix.source_extensions`
 
-Meaning: The added [appendix.source_extensions](fields.md) field.
+Meaning: The added [appendix.source_extensions](fields.md#appendixsource_extensions) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: anyOf [Form 3, Form 4].
@@ -360,7 +360,7 @@ Applicability: For `added.layers.core.atoms[].triple`:
 
 ## Field `use:added.layers.core.base_rate`
 
-Meaning: The added [core.base_rate](fields.md) field.
+Meaning: The added [core.base_rate](fields.md#corebase_rate) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
@@ -433,7 +433,7 @@ Applicability: For `added.layers.core.explains`:
 
 ## Field `use:added.layers.core.explanandum`
 
-Meaning: The added [core.explanandum](fields.md) field.
+Meaning: The added [core.explanandum](fields.md#coreexplanandum) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -447,7 +447,7 @@ Applicability: For `added.layers.core.explanandum`:
 
 ## Field `use:added.layers.core.falsification_condition`
 
-Meaning: The added [core.falsification_condition](fields.md) field.
+Meaning: The added [core.falsification_condition](fields.md#corefalsification_condition) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -461,7 +461,7 @@ Applicability: For `added.layers.core.falsification_condition`:
 
 ## Field `use:added.layers.core.first_proposed`
 
-Meaning: The added [core.first_proposed](fields.md) field.
+Meaning: The added [core.first_proposed](fields.md#corefirst_proposed) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
@@ -496,7 +496,7 @@ Applicability: For `added.layers.core.first_proposed`:
 
 ## Field `use:added.layers.core.kind`
 
-Meaning: The added [core.kind](fields.md) field.
+Meaning: The added [core.kind](fields.md#corekind) field.
 
 Representation: Use Form 1.
 - Form 1: enum ["mechanism","association","intervention_effect","prediction"].
@@ -526,7 +526,7 @@ Applicability: For `added.layers.core.names[]`:
 
 ## Field `use:added.layers.core.novelty_assessment`
 
-Meaning: The added [core.novelty_assessment](fields.md) field.
+Meaning: The added [core.novelty_assessment](fields.md#corenovelty_assessment) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5.
 - Form 1: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 6, Form 7, Form 8]; `as_of` follows Form 9; `new_content` follows Form 10; `prior_claim_refs` follows Form 11; `review_ref` follows Form 12; `search_scope_ref` follows Form 12; `shared_content` follows Form 10; `status` follows Form 13; additional properties forbidden.
@@ -596,7 +596,7 @@ Applicability: For `added.layers.core.opens`:
 
 ## Field `use:added.layers.core.potential_benefit`
 
-Meaning: The added [core.potential_benefit](fields.md) field.
+Meaning: The added [core.potential_benefit](fields.md#corepotential_benefit) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
@@ -637,7 +637,7 @@ Applicability: For `added.layers.core.reinterprets`:
 
 ## Field `use:added.layers.core.scope`
 
-Meaning: The added [core.scope](fields.md) field.
+Meaning: The added [core.scope](fields.md#corescope) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -651,7 +651,7 @@ Applicability: For `added.layers.core.scope`:
 
 ## Field `use:added.layers.core.statement`
 
-Meaning: The added [core.statement](fields.md) field.
+Meaning: The added [core.statement](fields.md#corestatement) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -665,7 +665,7 @@ Applicability: For `added.layers.core.statement`:
 
 ## Field `use:added.layers.core.testability`
 
-Meaning: The added [core.testability](fields.md) field.
+Meaning: The added [core.testability](fields.md#coretestability) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
@@ -1749,7 +1749,7 @@ Applicability: For `added.layers.evidence.references[].identifier`:
 
 ## Field `use:added.layers.evidence.selection_record`
 
-Meaning: The added [evidence.selection_record](fields.md) field.
+Meaning: The added [evidence.selection_record](fields.md#evidenceselection_record) field.
 
 Representation: Use Form 1.
 - Form 1: type "object"; members `excluded`, `identified`, `included`, `query_ids`, `screened`; required `identified`, `included`, `query_ids`, `screened`; `excluded` follows Form 2; `identified` follows Form 3; `included` follows Form 3; `query_ids` follows Form 4; `screened` follows Form 3; additional properties forbidden.
@@ -1770,7 +1770,7 @@ Applicability: For `added.layers.evidence.selection_record`:
 
 ## Field `use:added.layers.mechanism.black_box`
 
-Meaning: The added [mechanism.black_box](fields.md) field.
+Meaning: The added [mechanism.black_box](fields.md#mechanismblack_box) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: anyOf [Form 3, Form 4].
@@ -2023,7 +2023,7 @@ Applicability: For `added.layers.mechanism.steps[].subject_ref`:
 
 ## Field `use:added.layers.mechanism.summary`
 
-Meaning: The added [mechanism.summary](fields.md) field.
+Meaning: The added [mechanism.summary](fields.md#mechanismsummary) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3071,7 +3071,7 @@ Applicability: For `added.layers.profile.aging_hallmarks`:
 
 ## Field `use:added.layers.profile.biomarker.role`
 
-Meaning: The added [profile.biomarker.role](fields.md) field.
+Meaning: The added [profile.biomarker.role](fields.md#profilebiomarkerrole) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3085,7 +3085,7 @@ Applicability: For `added.layers.profile.biomarker.role`:
 
 ## Field `use:added.layers.profile.biomarker.validation`
 
-Meaning: The added [profile.biomarker.validation](fields.md) field.
+Meaning: The added [profile.biomarker.validation](fields.md#profilebiomarkervalidation) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:EvidenceAssessment](serialized-types.md#contract-e12951d7204531dd) representation.
@@ -3121,7 +3121,7 @@ Applicability: For `added.layers.profile.combination.components[]`:
 
 ## Field `use:added.layers.profile.combination.effect`
 
-Meaning: The added [profile.combination.effect](fields.md) field.
+Meaning: The added [profile.combination.effect](fields.md#profilecombinationeffect) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:Assessment](serialized-types.md#contract-30f44253cd772007) representation.
@@ -3139,7 +3139,7 @@ Applicability: For `added.layers.profile.combination.effect`:
 
 ## Field `use:added.layers.profile.combination.reference_model`
 
-Meaning: The added [profile.combination.reference_model](fields.md) field.
+Meaning: The added [profile.combination.reference_model](fields.md#profilecombinationreference_model) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3153,7 +3153,7 @@ Applicability: For `added.layers.profile.combination.reference_model`:
 
 ## Field `use:added.layers.profile.dose_response.endpoint_ref`
 
-Meaning: The added [profile.dose_response.endpoint_ref](fields.md) field.
+Meaning: The added [profile.dose_response.endpoint_ref](fields.md#profiledose_responseendpoint_ref) field.
 
 Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
@@ -3167,7 +3167,7 @@ Applicability: For `added.layers.profile.dose_response.endpoint_ref`:
 
 ## Field `use:added.layers.profile.dose_response.range`
 
-Meaning: The added [profile.dose_response.range](fields.md) field.
+Meaning: The added [profile.dose_response.range](fields.md#profiledose_responserange) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:QuantityInterval](serialized-types.md#contract-3d9142ac58c48f21) representation.
@@ -3185,7 +3185,7 @@ Applicability: For `added.layers.profile.dose_response.range`:
 
 ## Field `use:added.layers.profile.dose_response.shape`
 
-Meaning: The added [profile.dose_response.shape](fields.md) field.
+Meaning: The added [profile.dose_response.shape](fields.md#profiledose_responseshape) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3199,7 +3199,7 @@ Applicability: For `added.layers.profile.dose_response.shape`:
 
 ## Field `use:added.layers.profile.dose_response.x_axis`
 
-Meaning: The added [profile.dose_response.x_axis](fields.md) field.
+Meaning: The added [profile.dose_response.x_axis](fields.md#profiledose_responsex_axis) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndQuantity](serialized-types.md#contract-04b60e40fa130fa3) representation.
@@ -3217,7 +3217,7 @@ Applicability: For `added.layers.profile.dose_response.x_axis`:
 
 ## Field `use:added.layers.profile.function_process`
 
-Meaning: The added [profile.function_process](fields.md) field.
+Meaning: The added [profile.function_process](fields.md#profilefunction_process) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3231,7 +3231,7 @@ Applicability: For `added.layers.profile.function_process`:
 
 ## Field `use:added.layers.profile.harm`
 
-Meaning: The added [profile.harm](fields.md) field.
+Meaning: The added [profile.harm](fields.md#profileharm) field.
 
 Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:PredictionOrOutcomeReference](serialized-types.md#contract-85e151bcbfad144d) form.
 
@@ -3245,7 +3245,7 @@ Applicability: For `added.layers.profile.harm`:
 
 ## Field `use:added.layers.profile.human_testability`
 
-Meaning: The added [profile.human_testability](fields.md) field.
+Meaning: The added [profile.human_testability](fields.md#profilehuman_testability) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
@@ -3269,7 +3269,7 @@ Applicability: For `added.layers.profile.human_testability`:
 
 ## Field `use:added.layers.profile.transfer_scope`
 
-Meaning: The added [profile.transfer_scope](fields.md) field.
+Meaning: The added [profile.transfer_scope](fields.md#profiletransfer_scope) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TextAndEvidence](serialized-types.md#contract-d1a323ac0d7f86a3) representation.
@@ -3287,7 +3287,7 @@ Applicability: For `added.layers.profile.transfer_scope`:
 
 ## Field `use:added.layers.provenance.author_type`
 
-Meaning: The added [provenance.author_type](fields.md) field.
+Meaning: The added [provenance.author_type](fields.md#provenanceauthor_type) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3301,7 +3301,7 @@ Applicability: For `added.layers.provenance.author_type`:
 
 ## Field `use:added.layers.provenance.claim_author`
 
-Meaning: The added [provenance.claim_author](fields.md) field.
+Meaning: The added [provenance.claim_author](fields.md#provenanceclaim_author) field.
 
 Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:AgentReference](serialized-types.md#contract-41131028258d38eb) form.
 
@@ -3315,7 +3315,7 @@ Applicability: For `added.layers.provenance.claim_author`:
 
 ## Field `use:added.layers.provenance.claim_author_coi`
 
-Meaning: The added [provenance.claim_author_coi](fields.md) field.
+Meaning: The added [provenance.claim_author_coi](fields.md#provenanceclaim_author_coi) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `coi_declared`, `funders`; required ; `coi_declared` follows Form 3; `funders` follows Form 4; additional properties forbidden; minProperties `1`.
@@ -3368,7 +3368,7 @@ Applicability: For `added.layers.provenance.field_sources[]`:
 
 ## Field `use:added.layers.provenance.foreknowledge`
 
-Meaning: The added [provenance.foreknowledge](fields.md) field.
+Meaning: The added [provenance.foreknowledge](fields.md#provenanceforeknowledge) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
@@ -3386,7 +3386,7 @@ Applicability: For `added.layers.provenance.foreknowledge`:
 
 ## Field `use:added.layers.provenance.generation_heuristic`
 
-Meaning: The added [provenance.generation_heuristic](fields.md) field.
+Meaning: The added [provenance.generation_heuristic](fields.md#provenancegeneration_heuristic) field.
 
 Representation: use [source object](serialized-types.md#contract-424a7779ab7a6745) with a nonblank JSON string value.
 
@@ -3433,7 +3433,7 @@ Applicability: For `added.layers.provenance.inspiration_refs[]`:
 
 ## Field `use:added.layers.provenance.licence`
 
-Meaning: The added [provenance.licence](fields.md) field.
+Meaning: The added [provenance.licence](fields.md#provenancelicence) field.
 
 Representation: Use Form 1 or Form 2 or Form 3.
 - Form 1: the [$defs/Logical:RightsRecord](serialized-types.md#contract-cfd2a09e683ae269) representation.
@@ -3455,7 +3455,7 @@ Applicability: For `added.layers.provenance.licence`:
 
 ## Field `use:added.layers.provenance.model`
 
-Meaning: The added [provenance.model](fields.md) field.
+Meaning: The added [provenance.model](fields.md#provenancemodel) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
@@ -3473,7 +3473,7 @@ Applicability: For `added.layers.provenance.model`:
 
 ## Field `use:added.layers.provenance.origin_method`
 
-Meaning: The added [provenance.origin_method](fields.md) field.
+Meaning: The added [provenance.origin_method](fields.md#provenanceorigin_method) field.
 
 Representation: use [source object](serialized-types.md#contract-ec778b7b3047c1c4) with a nonblank JSON string value.
 
@@ -3487,7 +3487,7 @@ Applicability: For `added.layers.provenance.origin_method`:
 
 ## Field `use:added.layers.provenance.original_artifact`
 
-Meaning: The added [provenance.original_artifact](fields.md) field.
+Meaning: The added [provenance.original_artifact](fields.md#provenanceoriginal_artifact) field.
 
 Representation: use [source object](serialized-types.md#contract-99e41c30d946f032) with value [Logical:ByteArtifact](serialized-types.md#contract-5a488a9ff0ff0358) form.
 
@@ -3515,7 +3515,7 @@ Applicability: For `added.layers.provenance.parent_refs[]`:
 
 ## Field `use:added.layers.provenance.registration`
 
-Meaning: The added [provenance.registration](fields.md) field.
+Meaning: The added [provenance.registration](fields.md#provenanceregistration) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
@@ -3533,7 +3533,7 @@ Applicability: For `added.layers.provenance.registration`:
 
 ## Field `use:added.layers.provenance.transformation`
 
-Meaning: The added [provenance.transformation](fields.md) field.
+Meaning: The added [provenance.transformation](fields.md#provenancetransformation) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) representation.
@@ -3551,7 +3551,7 @@ Applicability: For `added.layers.provenance.transformation`:
 
 ## Field `use:added.layers.provenance.translation`
 
-Meaning: The added [provenance.translation](fields.md) field.
+Meaning: The added [provenance.translation](fields.md#provenancetranslation) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: the [$defs/Logical:TranslationRecord](serialized-types.md#contract-c04b3c3ce45f6a16) representation.
@@ -3569,7 +3569,7 @@ Applicability: For `added.layers.provenance.translation`:
 
 ## Field `use:author.layers.appendix.experiment_plan`
 
-Meaning: The author [appendix.experiment_plan](fields.md) field.
+Meaning: The author [appendix.experiment_plan](fields.md#appendixexperiment_plan) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextOrArtifact](serialized-types.md#contract-1dd04ce622a66c35) form.
 
@@ -3583,7 +3583,7 @@ Applicability: For `author.layers.appendix.experiment_plan`:
 
 ## Field `use:author.layers.appendix.limitations`
 
-Meaning: The author [appendix.limitations](fields.md) field.
+Meaning: The author [appendix.limitations](fields.md#appendixlimitations) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextAndAttribution](serialized-types.md#contract-c9b7ddb008296d7a) form.
 
@@ -3597,7 +3597,7 @@ Applicability: For `author.layers.appendix.limitations`:
 
 ## Field `use:author.layers.appendix.rationale`
 
-Meaning: The author [appendix.rationale](fields.md) field.
+Meaning: The author [appendix.rationale](fields.md#appendixrationale) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -3611,7 +3611,7 @@ Applicability: For `author.layers.appendix.rationale`:
 
 ## Field `use:author.layers.appendix.source_extensions`
 
-Meaning: The author [appendix.source_extensions](fields.md) field.
+Meaning: The author [appendix.source_extensions](fields.md#appendixsource_extensions) field.
 
 Representation: Use Form 1.
 - Form 1: anyOf [Form 2, Form 3].
@@ -3828,7 +3828,7 @@ Applicability: For `author.layers.core.atoms[].statement`:
 
 ## Field `use:author.layers.core.base_rate`
 
-Meaning: The author [core.base_rate](fields.md) field.
+Meaning: The author [core.base_rate](fields.md#corebase_rate) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `as_of`, `denominator`, `rate`, `reference_class`, `source`; required `as_of`, `denominator`, `rate`, `reference_class`, `source`; `as_of` follows Form 3; `denominator` follows Form 4; `rate` follows Form 5; `reference_class` follows Form 6; `source` follows Form 7; additional properties forbidden.
@@ -3897,7 +3897,7 @@ Applicability: For `author.layers.core.explains`:
 
 ## Field `use:author.layers.core.explanandum`
 
-Meaning: The author [core.explanandum](fields.md) field.
+Meaning: The author [core.explanandum](fields.md#coreexplanandum) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -3911,7 +3911,7 @@ Applicability: For `author.layers.core.explanandum`:
 
 ## Field `use:author.layers.core.falsification_condition`
 
-Meaning: The author [core.falsification_condition](fields.md) field.
+Meaning: The author [core.falsification_condition](fields.md#corefalsification_condition) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -3925,7 +3925,7 @@ Applicability: For `author.layers.core.falsification_condition`:
 
 ## Field `use:author.layers.core.first_proposed`
 
-Meaning: The author [core.first_proposed](fields.md) field.
+Meaning: The author [core.first_proposed](fields.md#corefirst_proposed) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `basis`, `date`, `note`, `precision`, `search_scope_ref`, `source_ref`; required `basis`, `date`, `precision`, `source_ref`; `basis` is one of `"author_statement"`, `"bounded_search"`; `precision` is one of `"year"`, `"month"`, `"day"`; allOf [Form 3, Form 4, Form 5, Form 6]; `basis` follows Form 7; `date` follows Form 8; `note` follows Form 9; `precision` follows Form 10; `search_scope_ref` follows Form 11; `source_ref` follows Form 12; additional properties forbidden.
@@ -3960,7 +3960,7 @@ Applicability: For `author.layers.core.first_proposed`:
 
 ## Field `use:author.layers.core.kind`
 
-Meaning: The author [core.kind](fields.md) field.
+Meaning: The author [core.kind](fields.md#corekind) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -3988,7 +3988,7 @@ Applicability: For `author.layers.core.names[]`:
 
 ## Field `use:author.layers.core.novelty_assessment`
 
-Meaning: The author [core.novelty_assessment](fields.md) field.
+Meaning: The author [core.novelty_assessment](fields.md#corenovelty_assessment) field.
 
 Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
 - Form 1: type "object"; members `as_of`, `new_content`, `prior_claim_refs`, `review_ref`, `search_scope_ref`, `shared_content`, `status`; required `status`; `status` is one of `"claimed"`, `"bounded_search"`, `"expert_review"`, `"known_result"`; allOf [Form 5, Form 6, Form 7]; `as_of` follows Form 8; `new_content` follows Form 9; `prior_claim_refs` follows Form 10; `review_ref` follows Form 11; `search_scope_ref` follows Form 11; `shared_content` follows Form 9; `status` follows Form 12; additional properties forbidden.
@@ -4052,7 +4052,7 @@ Applicability: For `author.layers.core.opens`:
 
 ## Field `use:author.layers.core.potential_benefit`
 
-Meaning: The author [core.potential_benefit](fields.md) field.
+Meaning: The author [core.potential_benefit](fields.md#corepotential_benefit) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `beneficiaries_or_system`, `causal_bridge`, `constraints`, `horizon`, `magnitude`, `outcome`, `target_refs`; required `outcome`; `beneficiaries_or_system` follows Form 3; `causal_bridge` follows Form 3; `constraints` follows Form 4; `horizon` follows Form 3; `magnitude` follows Form 3; `outcome` follows Form 3; `target_refs` follows Form 5; additional properties forbidden.
@@ -4093,7 +4093,7 @@ Applicability: For `author.layers.core.reinterprets`:
 
 ## Field `use:author.layers.core.scope`
 
-Meaning: The author [core.scope](fields.md) field.
+Meaning: The author [core.scope](fields.md#corescope) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -4107,7 +4107,7 @@ Applicability: For `author.layers.core.scope`:
 
 ## Field `use:author.layers.core.statement`
 
-Meaning: The author [core.statement](fields.md) field.
+Meaning: The author [core.statement](fields.md#corestatement) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -4121,7 +4121,7 @@ Applicability: For `author.layers.core.statement`:
 
 ## Field `use:author.layers.core.testability`
 
-Meaning: The author [core.testability](fields.md) field.
+Meaning: The author [core.testability](fields.md#coretestability) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `cheapest_test`, `in_practice`, `in_principle`, `justification`; required `in_principle`, `justification`; `in_practice` is one of `"feasible_now"`, `"needs_new_method"`, `"not_feasible"`, `"unclear"`; `in_principle` is one of `"testable"`, `"not_testable"`, `"unclear"`; `cheapest_test` follows Form 3; `in_practice` follows Form 4; `in_principle` follows Form 5; `justification` follows Form 6; additional properties forbidden.
@@ -4885,7 +4885,7 @@ Applicability: For `author.layers.evidence.references[].identifier`:
 
 ## Field `use:author.layers.mechanism.black_box`
 
-Meaning: The author [mechanism.black_box](fields.md) field.
+Meaning: The author [mechanism.black_box](fields.md#mechanismblack_box) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: anyOf [Form 3, Form 4].
@@ -5124,7 +5124,7 @@ Applicability: For `author.layers.mechanism.steps[].subject_ref`:
 
 ## Field `use:author.layers.mechanism.summary`
 
-Meaning: The author [mechanism.summary](fields.md) field.
+Meaning: The author [mechanism.summary](fields.md#mechanismsummary) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Text](serialized-types.md#contract-c78b699a312e5abe) form.
 
@@ -6008,7 +6008,7 @@ Applicability: For `author.layers.predictions[].threshold`:
 
 ## Field `use:author.layers.profile.biomarker.role`
 
-Meaning: The author [profile.biomarker.role](fields.md) field.
+Meaning: The author [profile.biomarker.role](fields.md#profilebiomarkerrole) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -6022,7 +6022,7 @@ Applicability: For `author.layers.profile.biomarker.role`:
 
 ## Field `use:author.layers.profile.biomarker.validation`
 
-Meaning: The author [profile.biomarker.validation](fields.md) field.
+Meaning: The author [profile.biomarker.validation](fields.md#profilebiomarkervalidation) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:EvidenceAssessment](serialized-types.md#contract-e12951d7204531dd) form.
 
@@ -6050,7 +6050,7 @@ Applicability: For `author.layers.profile.combination.components[]`:
 
 ## Field `use:author.layers.profile.combination.effect`
 
-Meaning: The author [profile.combination.effect](fields.md) field.
+Meaning: The author [profile.combination.effect](fields.md#profilecombinationeffect) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Assessment](serialized-types.md#contract-30f44253cd772007) form.
 
@@ -6064,7 +6064,7 @@ Applicability: For `author.layers.profile.combination.effect`:
 
 ## Field `use:author.layers.profile.combination.reference_model`
 
-Meaning: The author [profile.combination.reference_model](fields.md) field.
+Meaning: The author [profile.combination.reference_model](fields.md#profilecombinationreference_model) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -6078,7 +6078,7 @@ Applicability: For `author.layers.profile.combination.reference_model`:
 
 ## Field `use:author.layers.profile.dose_response.endpoint_ref`
 
-Meaning: The author [profile.dose_response.endpoint_ref](fields.md) field.
+Meaning: The author [profile.dose_response.endpoint_ref](fields.md#profiledose_responseendpoint_ref) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Reference](serialized-types.md#contract-2fdc5f73fbc53d22) form.
 
@@ -6092,7 +6092,7 @@ Applicability: For `author.layers.profile.dose_response.endpoint_ref`:
 
 ## Field `use:author.layers.profile.dose_response.range`
 
-Meaning: The author [profile.dose_response.range](fields.md) field.
+Meaning: The author [profile.dose_response.range](fields.md#profiledose_responserange) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:QuantityInterval](serialized-types.md#contract-3d9142ac58c48f21) form.
 
@@ -6106,7 +6106,7 @@ Applicability: For `author.layers.profile.dose_response.range`:
 
 ## Field `use:author.layers.profile.dose_response.shape`
 
-Meaning: The author [profile.dose_response.shape](fields.md) field.
+Meaning: The author [profile.dose_response.shape](fields.md#profiledose_responseshape) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -6120,7 +6120,7 @@ Applicability: For `author.layers.profile.dose_response.shape`:
 
 ## Field `use:author.layers.profile.dose_response.x_axis`
 
-Meaning: The author [profile.dose_response.x_axis](fields.md) field.
+Meaning: The author [profile.dose_response.x_axis](fields.md#profiledose_responsex_axis) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextAndQuantity](serialized-types.md#contract-04b60e40fa130fa3) form.
 
@@ -6134,7 +6134,7 @@ Applicability: For `author.layers.profile.dose_response.x_axis`:
 
 ## Field `use:author.layers.profile.function_process`
 
-Meaning: The author [profile.function_process](fields.md) field.
+Meaning: The author [profile.function_process](fields.md#profilefunction_process) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextOrTerm](serialized-types.md#contract-cb58de0e2486216c) form.
 
@@ -6148,7 +6148,7 @@ Applicability: For `author.layers.profile.function_process`:
 
 ## Field `use:author.layers.profile.harm`
 
-Meaning: The author [profile.harm](fields.md) field.
+Meaning: The author [profile.harm](fields.md#profileharm) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:PredictionOrOutcomeReference](serialized-types.md#contract-85e151bcbfad144d) form.
 
@@ -6162,7 +6162,7 @@ Applicability: For `author.layers.profile.harm`:
 
 ## Field `use:author.layers.profile.human_testability`
 
-Meaning: The author [profile.human_testability](fields.md) field.
+Meaning: The author [profile.human_testability](fields.md#profilehuman_testability) field.
 
 Representation: Use Form 1 or Form 2.
 - Form 1: type "object"; members `ethical_constraints`, `feasible`, `prerequisites`, `regulatory_path`; required ; `feasible` is one of `"yes"`, `"with_conditions"`, `"no"`, `"unknown"`; allOf [Form 3]; `ethical_constraints` follows Form 4; `feasible` follows Form 5; `prerequisites` follows Form 4; `regulatory_path` follows Form 6; additional properties forbidden; minProperties `1`.
@@ -6186,7 +6186,7 @@ Applicability: For `author.layers.profile.human_testability`:
 
 ## Field `use:author.layers.profile.transfer_scope`
 
-Meaning: The author [profile.transfer_scope](fields.md) field.
+Meaning: The author [profile.transfer_scope](fields.md#profiletransfer_scope) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextAndEvidence](serialized-types.md#contract-d1a323ac0d7f86a3) form.
 
@@ -6200,7 +6200,7 @@ Applicability: For `author.layers.profile.transfer_scope`:
 
 ## Field `use:author.layers.provenance.author_type`
 
-Meaning: The author [provenance.author_type](fields.md) field.
+Meaning: The author [provenance.author_type](fields.md#provenanceauthor_type) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -6214,7 +6214,7 @@ Applicability: For `author.layers.provenance.author_type`:
 
 ## Field `use:author.layers.provenance.claim_author`
 
-Meaning: The author [provenance.claim_author](fields.md) field.
+Meaning: The author [provenance.claim_author](fields.md#provenanceclaim_author) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:AgentReference](serialized-types.md#contract-41131028258d38eb) form.
 
@@ -6256,7 +6256,7 @@ Applicability: For `author.layers.provenance.field_sources[]`:
 
 ## Field `use:author.layers.provenance.foreknowledge`
 
-Meaning: The author [provenance.foreknowledge](fields.md) field.
+Meaning: The author [provenance.foreknowledge](fields.md#provenanceforeknowledge) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) form.
 
@@ -6270,7 +6270,7 @@ Applicability: For `author.layers.provenance.foreknowledge`:
 
 ## Field `use:author.layers.provenance.generation_heuristic`
 
-Meaning: The author [provenance.generation_heuristic](fields.md) field.
+Meaning: The author [provenance.generation_heuristic](fields.md#provenancegeneration_heuristic) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TextOrTerm](serialized-types.md#contract-cb58de0e2486216c) form.
 
@@ -6317,7 +6317,7 @@ Applicability: For `author.layers.provenance.inspiration_refs[]`:
 
 ## Field `use:author.layers.provenance.licence`
 
-Meaning: The author [provenance.licence](fields.md) field.
+Meaning: The author [provenance.licence](fields.md#provenancelicence) field.
 
 Representation: Use Form 1 or Form 2 or Form 3.
 - Form 1: the [$defs/Logical:RightsRecord](serialized-types.md#contract-cfd2a09e683ae269) representation.
@@ -6339,7 +6339,7 @@ Applicability: For `author.layers.provenance.licence`:
 
 ## Field `use:author.layers.provenance.model`
 
-Meaning: The author [provenance.model](fields.md) field.
+Meaning: The author [provenance.model](fields.md#provenancemodel) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) form.
 
@@ -6353,7 +6353,7 @@ Applicability: For `author.layers.provenance.model`:
 
 ## Field `use:author.layers.provenance.origin_method`
 
-Meaning: The author [provenance.origin_method](fields.md) field.
+Meaning: The author [provenance.origin_method](fields.md#provenanceorigin_method) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:Term](serialized-types.md#contract-c16dd742a8e70155) form.
 
@@ -6367,7 +6367,7 @@ Applicability: For `author.layers.provenance.origin_method`:
 
 ## Field `use:author.layers.provenance.original_artifact`
 
-Meaning: The author [provenance.original_artifact](fields.md) field.
+Meaning: The author [provenance.original_artifact](fields.md#provenanceoriginal_artifact) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:ByteArtifact](serialized-types.md#contract-5a488a9ff0ff0358) form.
 
@@ -6395,7 +6395,7 @@ Applicability: For `author.layers.provenance.parent_refs[]`:
 
 ## Field `use:author.layers.provenance.registration`
 
-Meaning: The author [provenance.registration](fields.md) field.
+Meaning: The author [provenance.registration](fields.md#provenanceregistration) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) form.
 
@@ -6409,7 +6409,7 @@ Applicability: For `author.layers.provenance.registration`:
 
 ## Field `use:author.layers.provenance.transformation`
 
-Meaning: The author [provenance.transformation](fields.md) field.
+Meaning: The author [provenance.transformation](fields.md#provenancetransformation) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:SourceBoundRecord](serialized-types.md#contract-c246a8f0984cca3a) form.
 
@@ -6423,7 +6423,7 @@ Applicability: For `author.layers.provenance.transformation`:
 
 ## Field `use:author.layers.provenance.translation`
 
-Meaning: The author [provenance.translation](fields.md) field.
+Meaning: The author [provenance.translation](fields.md#provenancetranslation) field.
 
 Representation: use [source object](serialized-types.md#contract-5a2d697748b112ac) with value [Logical:TranslationRecord](serialized-types.md#contract-c04b3c3ce45f6a16) form.
 
