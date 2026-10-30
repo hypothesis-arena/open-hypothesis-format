@@ -425,3 +425,74 @@ def test_each_admission_call_reads_current_schema_bytes(tmp_path, monkeypatch):
     assert errors
     assert all(row['code'] == 'REF_INPUT_SCHEMA' for row in errors)
     assert any('must_supply_in_this_test' in row['message'] for row in errors)
+
+
+def requires_chain(count, cycle=False):
+    document = copy.deepcopy(load(ROOT / 'tests/fixtures/fictional/native-profile-1.4/card.json'))
+    atoms = document['added']['layers']['core']['atoms']
+    template = copy.deepcopy(atoms[0])
+    source = next(iter(document['added']['sources']))
+    if count:
+        atoms[0]['requires'] = {'value': ['a_chain_0'], 'src': source}
+    for i in range(count):
+        node = copy.deepcopy(template)
+        node['id'] = 'a_chain_' + str(i)
+        if i + 1 < count or cycle:
+            target = 'a_chain_' + str(i + 1 if i + 1 < count else 0)
+            node['requires'] = {'value': [target], 'src': source}
+        atoms.append(node)
+    return document
+
+
+@pytest.mark.parametrize('count', [0, 8, 1100, 5000])
+def test_flat_requires_chain_completes_without_recursion(count):
+    result = check_refs.check(requires_chain(count))
+    assert result['valid'], result['errors']
+    assert not result['errors']
+
+
+def test_long_requires_cycle_gives_one_exact_cycle_error():
+    result = check_refs.check(requires_chain(1100, cycle=True))
+    expected = 'requires forms a cycle: ' + ' -> '.join(
+        ['a_chain_' + str(i) for i in range(1100)] + ['a_chain_0'])
+    assert not result['valid']
+    assert result['errors'] == [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms',
+                                 'message': expected}]
+
+
+@pytest.mark.parametrize('cycle', [False, True])
+def test_cli_long_requires_graph_checks_the_following_valid_file(tmp_path, monkeypatch, capsys, cycle):
+    path = tmp_path / 'requires-graph.json'
+    path.write_text(json.dumps(requires_chain(1100, cycle=cycle)))
+    load(path)  # The JSON structure is shallow even though the graph is long.
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == int(cycle)
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    results = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in results] == [not cycle, True]
+    if cycle:
+        assert [row['code'] for row in results[0]['errors']] == ['REF_ATOM_LINK']
+    else:
+        assert not results[0]['errors']
+
+
+@pytest.mark.parametrize('atoms,expected', [([{'id': 'a1', 'requires': {'value': ['a2']}, 'contradicts': {'value': []}}, {'id': 'a2', 'requires': {'value': []}, 'contradicts': {'value': []}}, {'id': 'a3', 'requires': {'value': []}, 'contradicts': {'value': []}}], []), ([{'id': 'a1', 'requires': {'value': ['a1']}, 'contradicts': {'value': []}}], [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms[0].requires', 'message': 'An atom cannot require itself'}]), ([{'id': 'a1', 'requires': {'value': []}, 'contradicts': {'value': ['a1']}}], [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms[0].contradicts', 'message': 'An atom cannot contradict itself'}]), ([{'id': 'a1', 'requires': {'value': ['a2']}, 'contradicts': {'value': []}}, {'id': 'a2', 'requires': {'value': ['a3']}, 'contradicts': {'value': []}}, {'id': 'a3', 'requires': {'value': ['a1']}, 'contradicts': {'value': []}}], [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms', 'message': 'requires forms a cycle: a1 -> a2 -> a3 -> a1'}]), ([{'id': 'a1', 'requires': {'value': ['a2', 'a3']}, 'contradicts': {'value': []}}, {'id': 'a2', 'requires': {'value': ['a1', 'a3']}, 'contradicts': {'value': []}}, {'id': 'a3', 'requires': {'value': ['a1']}, 'contradicts': {'value': []}}], [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms', 'message': 'requires forms a cycle: a1 -> a2 -> a1'}, {'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms', 'message': 'requires forms a cycle: a1 -> a2 -> a3 -> a1'}]), ([{'id': 'a1', 'requires': {'value': ['a2', 'a3']}, 'contradicts': {'value': []}}, {'id': 'a2', 'requires': {'value': ['a3']}, 'contradicts': {'value': []}}, {'id': 'a3', 'requires': {'value': []}, 'contradicts': {'value': []}}], []), ([{'id': 'a1', 'requires': {'value': ['a2']}, 'contradicts': {'value': []}}, {'id': 'a2', 'requires': {'value': ['a1']}, 'contradicts': {'value': []}}, {'id': 'a3', 'requires': {'value': ['a4']}, 'contradicts': {'value': []}}, {'id': 'a4', 'requires': {'value': ['a3']}, 'contradicts': {'value': []}}], [{'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms', 'message': 'requires forms a cycle: a1 -> a2 -> a1'}, {'code': 'REF_ATOM_LINK', 'path': 'added.core.atoms', 'message': 'requires forms a cycle: a3 -> a4 -> a3'}]), ([{'id': 'a1', 'requires': {'value': ['missing']}, 'contradicts': {'value': []}}], [])],
+                         ids=['valid', 'requires_itself', 'contradicts_itself', 'requires_cycle', 'two_back_edges', 'shared_dag', 'disconnected_cycles', 'unknown_reference'])
+def test_requires_diagnostics_match_the_previous_bounded_cycle_cases(atoms, expected):
+    errors = []
+    check_refs.check_atom_links({'added': {'layers': {'core': {'atoms': atoms}}}}, errors)
+    assert json.dumps(errors, ensure_ascii=True, separators=(',', ':')) == json.dumps(
+        expected, ensure_ascii=True, separators=(',', ':'))
+
+
+def test_cli_parser_recursion_refuses_and_continues(tmp_path, monkeypatch, capsys):
+    path = tmp_path / 'parser-depth.json'
+    path.write_text('[' * 10000 + '0' + ']' * 10000)
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == 1
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    results = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in results] == [False, True]
+    assert results[0]['errors'][0]['code'] == 'REF_INPUT_READ'

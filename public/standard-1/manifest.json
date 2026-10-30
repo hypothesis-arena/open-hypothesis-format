@@ -489,13 +489,13 @@
     },
     "tools/check_refs.py": {
       "path": "public/standard-1/validator/tools/check_refs.py",
-      "sha256": "sha256:afee1ff592a4788fae2e9c90419294a5310776edd340f7efc37134c7cd4654b5",
-      "bytes": 51206,
+      "sha256": "sha256:0aab79ec9aa7fbf2c54fc78e1add84a98888b183e8d99adba1ccdd83484a3a64",
+      "bytes": 51578,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/check_refs.py",
-        "source_sha256": "sha256:afee1ff592a4788fae2e9c90419294a5310776edd340f7efc37134c7cd4654b5"
+        "source_sha256": "sha256:0aab79ec9aa7fbf2c54fc78e1add84a98888b183e8d99adba1ccdd83484a3a64"
       }
     },
     "tools/check_relations.py": {

@@ -319,22 +319,30 @@ def check_atom_links(card, errors):
                 errors.append(issue('REF_ATOM_LINK', f'added.core.atoms[{i}].{name}', f'An atom cannot {name[:-1]} itself'))
         requires[ident] = [ref for ref in unwrap(atom.get('requires')) or [] if ref != ident]
     state = {}
-
-    def visit(ident, trail):
-        if state.get(ident) == 'done':
-            return
-        if state.get(ident) == 'open':
-            errors.append(issue('REF_ATOM_LINK', 'added.core.atoms', 'requires forms a cycle: '
-                                + ' -> '.join(trail[trail.index(ident):] + [ident])))
-            return
-        state[ident] = 'open'
-        for target in requires.get(ident, []):
-            if target in requires:
-                visit(target, trail + [ident])
-        state[ident] = 'done'
-
-    for ident in requires:
-        visit(ident, [])
+    for start in requires:
+        if state.get(start) == 'done':
+            continue
+        state[start] = 'open'
+        trail = [start]
+        stack = [(start, iter(requires[start]))]
+        while stack:
+            ident, targets = stack[-1]
+            try:
+                target = next(targets)
+            except StopIteration:
+                state[ident] = 'done'
+                stack.pop()
+                trail.pop()
+                continue
+            if target not in requires or state.get(target) == 'done':
+                continue
+            if state.get(target) == 'open':
+                errors.append(issue('REF_ATOM_LINK', 'added.core.atoms', 'requires forms a cycle: '
+                                    + ' -> '.join(trail[trail.index(target):] + [target])))
+                continue
+            state[target] = 'open'
+            trail.append(target)
+            stack.append((target, iter(requires[target])))
 
 
 def check_independence(card, errors):
