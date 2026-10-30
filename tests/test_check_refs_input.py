@@ -234,10 +234,12 @@ def test_unrelated_programming_errors_are_not_swallowed(monkeypatch):
         check_refs.check(card())
 
 
-@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400],
-                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal'])
+@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400, 'equal_to_length'],
+                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal', 'equal_to_length'])
 def test_schema_valid_unresolvable_array_pointer_refuses(token):
     document = card()
+    if token == 'equal_to_length':
+        token = str(len(document['added']['layers']['core']['atoms']))
     document['added']['integrity']['entailment'][0]['pointer'] = '/added/layers/core/atoms/' + token
     assert not check_refs.input_errors(document)
     before_limit = sys.get_int_max_str_digits()
@@ -249,10 +251,12 @@ def test_schema_valid_unresolvable_array_pointer_refuses(token):
     assert sys.get_int_max_str_digits() == before_limit
 
 
-@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400],
-                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal'])
+@pytest.mark.parametrize('token', ['not-an-index', '²', '9' * 4400, 'equal_to_length'],
+                         ids=['ordinary_unresolved', 'unicode_digit', 'oversized_decimal', 'equal_to_length'])
 def test_cli_bad_array_pointer_refuses_and_continues(tmp_path, monkeypatch, capsys, token):
     document = card()
+    if token == 'equal_to_length':
+        token = str(len(document['added']['layers']['core']['atoms']))
     document['added']['integrity']['entailment'][0]['pointer'] = '/added/layers/core/atoms/' + token
     assert not check_refs.input_errors(document)
     path = tmp_path / 'bad-pointer.json'
@@ -496,3 +500,20 @@ def test_cli_parser_recursion_refuses_and_continues(tmp_path, monkeypatch, capsy
     results = [json.loads(line) for line in captured.out.splitlines()]
     assert [row['valid'] for row in results] == [False, True]
     assert results[0]['errors'][0]['code'] == 'REF_INPUT_READ'
+
+
+def test_last_array_index_remains_resolvable_in_api_and_cli(tmp_path, monkeypatch, capsys):
+    document = card()
+    last = len(document['added']['layers']['core']['atoms']) - 1
+    document['added']['integrity']['entailment'][0]['pointer'] = (
+        '/added/layers/core/atoms/' + str(last) + '/statement')
+    assert not check_refs.input_errors(document)
+    assert check_refs.check(document)['valid']
+    path = tmp_path / 'last-array-index.json'
+    path.write_text(json.dumps(document))
+    monkeypatch.setattr(sys, 'argv', ['check_refs', str(path), str(FIXTURE)])
+    assert check_refs.main() == 0
+    captured = capsys.readouterr()
+    assert not captured.err and 'Traceback' not in captured.out
+    rows = [json.loads(line) for line in captured.out.splitlines()]
+    assert [row['valid'] for row in rows] == [True, True]
