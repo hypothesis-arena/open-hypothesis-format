@@ -1,4 +1,5 @@
 """Logical type meanings preserve each selected value representation."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -87,3 +88,19 @@ def test_logical_type_names_do_not_assert_an_implicit_completed_check():
         assert not name.startswith(('Verified', 'Validated', 'Confirmed', 'Checked')), name
     assert 'type:$defs/Logical:SourceQuotation' in index['entries']
     assert '## Type `type:$defs/Logical:SourceQuotation`' in (ROOT / 'spec/serialized-types.md').read_text()
+
+
+def test_selected_companion_context_binds_current_sources_without_reusing_a_reference_record():
+    from tools.companions.context import Context, REGISTRY_PATH
+    from tools.companions.errors import ContractError
+
+    assert REGISTRY_PATH == 'spec/companion-policies/context-2.json'
+    context = Context.from_repo()
+    registry = read(REGISTRY_PATH)
+    for name, record in registry['source_files'].items():
+        raw = (ROOT / record['path']).read_bytes()
+        assert len(raw) == record['bytes']
+        assert 'sha256:' + hashlib.sha256(raw).hexdigest() == context.identity['sources'][name]
+    reference = (ROOT / 'spec/companion-policies/context-1.json').read_bytes()
+    with pytest.raises(ContractError, match='^COMPANION_CONTEXT'):
+        Context(reference, {}, {})
