@@ -44,7 +44,7 @@ card a finding is a warning; another licence has the SPDX id form (`check_licenc
 hypothesis is listed once in each zone, compared without letter case and with each run of whitespace read as
 one space (`check_names`). The completeness
 level is computed by `check_completeness.py` and compared with the declared one.
-It assumes a card that already passes `tools/validate.py`.
+The public entry point checks the card schema before inspecting references.
 """
 import argparse
 import datetime
@@ -55,12 +55,17 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from jsonschema import Draft202012Validator  # noqa: E402
+
 import check_completeness  # noqa: E402
 from check_gaps import filled, named_profiles, resolve_pointer, unwrap  # noqa: E402
 from check_ledger import by_member, check_class, checks_classes, logical_path, own_versions  # noqa: E402
-from strict_json import load  # noqa: E402
+from strict_dates import format_checker, self_check  # noqa: E402
+from strict_json import load, loads  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+_INPUT_SCHEMA_BYTES = None
+_INPUT_VALIDATOR = None
 ZONES = ('author', 'added')
 COMPARABLE = ('system', 'endpoint', 'form', 'epistemic_status')
 VERSIONED = re.compile(r'h_[a-z0-9-]+@[1-9][0-9]*')
@@ -651,7 +656,44 @@ def check_quotes(card, errors, warnings):
                                       f'the quote names a {member.replace("_", " ")} the line does not record'))
 
 
+def refusal(errors):
+    """The same result shape for input admission and reference failures."""
+    return {'valid': False, 'errors': errors, 'warnings': [], 'external': [],
+            'comparable': [], 'not_comparable': [], 'completeness': None}
+
+
+def input_errors(card):
+    """Admit the complete card before any semantic helper can dereference it.
+
+    Cache only the validator construction, keyed by the actual local schema bytes.
+    Schema/configuration errors remain programmer errors, not malformed-card refusals.
+    """
+    global _INPUT_SCHEMA_BYTES, _INPUT_VALIDATOR
+    raw = (ROOT / 'schema/hypothesis-1.schema.json').read_bytes()
+    if raw != _INPUT_SCHEMA_BYTES:
+        schema = loads(raw)
+        self_check()
+        _INPUT_VALIDATOR = Draft202012Validator(schema, format_checker=format_checker())
+        _INPUT_SCHEMA_BYTES = raw
+    try:
+        errors = sorted(_INPUT_VALIDATOR.iter_errors(card),
+                        key=lambda error: (tuple(str(x) for x in error.absolute_path), error.message))
+    except RecursionError:
+        return [issue('REF_INPUT_NESTING', '/', 'Input nesting exceeds the supported parser/validator depth')]
+    return [issue('REF_INPUT_SCHEMA',
+                  '/' + '/'.join(str(x).replace('~', '~0').replace('/', '~1')
+                                 for x in error.absolute_path), error.message)
+            for error in errors]
+
+
 def check(card, taxa=None, release=None, licences=None):
+    errors = input_errors(card)
+    if errors:
+        return refusal(errors)
+    return _check_admitted(card, taxa, release, licences)
+
+
+def _check_admitted(card, taxa=None, release=None, licences=None):
     errors, warnings, external, comparable, not_comparable = [], [], [], [], []
     fields = {}
     if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3', '1.4'):
@@ -861,11 +903,33 @@ def main():
     parser.add_argument('cards', type=Path, nargs='+')
     parser.add_argument('--taxa', type=Path, help='further taxon rows for human_proximity, such as taxa.json')
     args = parser.parse_args()
-    taxa = load(args.taxa)['taxa'] if args.taxa else None
+    taxa = None
+    if args.taxa:
+        try:
+            document = load(args.taxa)
+        except (OSError, ValueError, RecursionError) as error:
+            print(json.dumps({'card': str(args.taxa), **refusal([
+                issue('REF_INPUT_READ', '/', str(error))])}, ensure_ascii=True))
+            return 1
+        rows = document.get('taxa') if isinstance(document, dict) else None
+        if not isinstance(rows, list) or any(
+                not isinstance(row, dict) or not isinstance(row.get('id'), str)
+                or (row.get('proximity') is not None and not isinstance(row.get('proximity'), str))
+                for row in rows):
+            print(json.dumps({'card': str(args.taxa), **refusal([
+                issue('REF_INPUT_TAXA', '/taxa', 'Expected taxon rows with string id and proximity or null')])},
+                ensure_ascii=True))
+            return 1
+        taxa = rows
     failed = False
     for path in args.cards:
-        result = check(load(path), taxa)
-        print(json.dumps({'card': str(path), **result}, ensure_ascii=False))
+        try:
+            card = load(path)
+        except (OSError, ValueError, RecursionError) as error:
+            result = refusal([issue('REF_INPUT_READ', '/', str(error))])
+        else:
+            result = check(card, taxa)
+        print(json.dumps({'card': str(path), **result}, ensure_ascii=True))
         failed |= not result['valid']
     return int(failed)
 
