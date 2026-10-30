@@ -118,13 +118,13 @@ def verify(standard, extractor, expected_standard, server=None):
                 raise PairError("checkout origin differs")
     verify_files(standard, s["normative_commit"], s["files"])
     verify_files(extractor, ec, e["files"])
-    deps = load(read_file(extractor, "references/native-profile-dependencies-2.json"))
+    deps = load(read_file(extractor, "references/native-profile-dependencies-3.json"))
     if deps["standard_commit"] != s["normative_commit"] or any(
             s["files"].get(name) != digest for name, digest in deps["files"].items()):
         raise PairError("producer normative dependencies differ")
-    if s["version"] != "1.4.0" or read_file(standard, "VERSION") != b"1.4.0\n":
+    if s["version"] != "1.4.1" or read_file(standard, "VERSION") != b"1.4.1\n":
         raise PairError("standard version differs")
-    definition = load(read_file(standard, "spec/renderer-profiles/native-relational-2.json"))
+    definition = load(read_file(standard, "spec/renderer-profiles/native-relational-3.json"))
     if (definition["id"] != selector["id"] or definition["epoch"] != selector["epoch"]
             or definition["target_projection"] != m["target_projection_api"]
             or definition["checker_binding"] != m["native_binding"]

@@ -75,12 +75,21 @@ LINE_FIELD = re.compile(r'^/added/layers/evidence/lines/(\d+)/(direction|study_t
 # Judged against the target: "supports" needs an object. Indirectness is sent alone: with
 # the target added, the checker read the target as a claim the passage must support.
 WITH_TARGET = ('direction',)
+ELEMENT_SOURCE_RECORD = re.compile(
+    r'^/added/layers/(?:core/(uncertainties|alternative_explanations|opens|explains)/value/[0-9]+'
+    r'|evidence/excluded/[0-9]+)$')
+
+
+def _own_source_record(pointer, node):
+    """These typed record forms may bind a passage without a value wrapper."""
+    return isinstance(node, dict) and 'src' in node and bool(ELEMENT_SOURCE_RECORD.fullmatch(pointer))
 
 
 def skip(pointer, node):
     if pointer.startswith(SKIP_PREFIXES) or pointer == '/added/layers/core/first_proposed':
         return True
-    return 'value' not in node  # an evidence line object: its fields are checked one by one
+    # An evidence line is checked through its fields; a sourced core record is itself a value.
+    return 'value' not in node and not _own_source_record(pointer, node)
 
 
 def _value(node):
@@ -471,6 +480,8 @@ def checked_value(card, pointer, node):
                                              if k not in ('id', 'target_ref', 'direction')
                                              and k not in SOURCE_METADATA}
         return value
+    if _own_source_record(pointer, node):
+        return _semantic(node, record=True)
     return node.get('value')
 
 
