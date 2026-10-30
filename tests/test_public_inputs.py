@@ -195,8 +195,8 @@ def test_cards_have_meaningful_mutation_controls(mutation):
 
 def test_public_renderer_dependency_pins_and_new_selector():
     inputs = profile()
-    definition = json.loads(inputs.read('spec/renderer-profiles/native-relational-1.json'))
-    old = json.loads((ROOT / 'spec/renderer-profiles/native-relational-1.json').read_bytes())
+    definition = json.loads(inputs.read('spec/renderer-profiles/native-relational-2.json'))
+    old = json.loads((ROOT / 'spec/renderer-profiles/native-relational-2.json').read_bytes())
     assert {k: v for k, v in definition.items() if k != 'dependencies'} == {
         k: v for k, v in old.items() if k != 'dependencies'}
     for name, pin in definition['dependencies'].items():
@@ -232,7 +232,7 @@ def test_copied_validator_is_identical_and_reads_only_public_view(tmp_path, monk
 
 def test_companion_registry_is_rebound_but_default_context_is_not_changed():
     inputs = profile()
-    registry = json.loads(inputs.read('spec/companion-policies/context-1.json'))
+    registry = json.loads(inputs.read('spec/companion-policies/context-2.json'))
     for record in registry['source_files'].values():
         raw = inputs.read(record['path'])
         assert (record['sha256'], record['bytes']) == (digest(raw), len(raw))
@@ -241,9 +241,9 @@ def test_companion_registry_is_rebound_but_default_context_is_not_changed():
     from tools.companions.context import Context
     from tools.companions.errors import ContractError
     with pytest.raises(ContractError, match='COMPANION_CONTEXT'):
-        Context(inputs.read('spec/companion-policies/context-1.json'), {}, {})
+        Context(inputs.read('spec/companion-policies/context-2.json'), {}, {})
     assert Context.from_repo(ROOT).identity['registry_sha256'] != digest(
-        inputs.read('spec/companion-policies/context-1.json'))
+        inputs.read('spec/companion-policies/context-2.json'))
 
 
 @pytest.fixture
@@ -290,10 +290,10 @@ def test_public_companion_accepts_only_the_selected_registry_and_exact_bytes(pub
     view, modules = public_companions
     Context = modules['context'].Context
     context = Context.from_repo(view)
-    assert context.identity['registry_sha256'] == digest(profile().read('spec/companion-policies/context-1.json'))
+    assert context.identity['registry_sha256'] == digest(profile().read('spec/companion-policies/context-2.json'))
     assert len(context.source('catalogue')['fields']) == 220
     with pytest.raises(ValueError, match='COMPANION_CONTEXT'):
-        Context((ROOT / 'spec/companion-policies/context-1.json').read_bytes(), {}, {})
+        Context((ROOT / 'spec/companion-policies/context-2.json').read_bytes(), {}, {})
     (view / 'spec/field-catalogue.json').unlink()
     with pytest.raises(ValueError, match='COMPANION'):
         Context.from_repo(view)
@@ -451,20 +451,20 @@ def test_derived_context_digest_refusal_has_complete_matching_inputs(
         public_companions, entrypoint, foreign):
     view, modules = public_companions
     Context = modules['context'].Context
-    public = (view / 'spec/companion-policies/context-1.json').read_bytes()
+    public = (view / 'spec/companion-policies/context-2.json').read_bytes()
     sources, policies = complete_registry_inputs(public, view)
     accepted = Context(public, sources, policies)
     assert accepted.identity['registry_sha256'] == digest(public)
     assert Context.from_repo(view).identity == accepted.identity
     if foreign == 'private':
         wrong_root = ROOT
-        wrong = (ROOT / 'spec/companion-policies/context-1.json').read_bytes()
+        wrong = (ROOT / 'spec/companion-policies/context-2.json').read_bytes()
     else:
         wrong_root = view
         changed = json.loads(public)
         changed['release'] = 'invented-tampered-release'
         wrong = json.dumps(changed).encode()
-        (view / 'spec/companion-policies/context-1.json').write_bytes(wrong)
+        (view / 'spec/companion-policies/context-2.json').write_bytes(wrong)
     # Every remaining source/policy digest matches this registry. Empty maps or
     # mismatched public/private catalogues must not mask a missing digest gate.
     sources, policies = complete_registry_inputs(wrong, wrong_root)
@@ -480,10 +480,10 @@ def test_derived_context_digest_refusal_has_complete_matching_inputs(
 def test_original_context_rejects_public_registry_with_complete_inputs(public_companions):
     from tools.companions.context import Context
     view, _ = public_companions
-    private = (ROOT / 'spec/companion-policies/context-1.json').read_bytes()
+    private = (ROOT / 'spec/companion-policies/context-2.json').read_bytes()
     sources, policies = complete_registry_inputs(private, ROOT)
     assert Context(private, sources, policies).identity == Context.from_repo(ROOT).identity
-    public = (view / 'spec/companion-policies/context-1.json').read_bytes()
+    public = (view / 'spec/companion-policies/context-2.json').read_bytes()
     sources, policies = complete_registry_inputs(public, view)
     with pytest.raises(ValueError, match='COMPANION_CONTEXT') as failure:
         Context(public, sources, policies)

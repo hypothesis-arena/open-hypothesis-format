@@ -1,7 +1,7 @@
 {
   "format": "ohf-public-normative-inventory/1",
-  "source_commit": "0b6f5ef1003f696220d8bb0b8316260825e4a10c",
-  "source_catalogue_sha256": "sha256:69bda386b2ac3d2678846127dac905834ed609fc8c149e1ac6f80f5032b80d6b",
+  "source_commit": "4585daaf9c3d9a81f6c34c40f1f998a487b6dfd9",
+  "source_catalogue_sha256": "sha256:e0c1d0ff12eb01588ab11adc7f073b223ac107cebffa0585068d75cda8cd0d71",
   "field_count": 220,
   "catalogue_metadata": {
     "status": "release",
@@ -1304,7 +1304,7 @@
       "layer": "4 Evidence",
       "path": "evidence.lines[].quote",
       "definition": "Exact quoted text with byte/text locator, verification state and reuse basis.",
-      "logical_type": "VerifiedQuotation",
+      "logical_type": "SourceQuotation",
       "vocabulary": "OHF quotation contract",
       "basis": "ohf",
       "field_class": "searchable",

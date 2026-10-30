@@ -1,0 +1,41 @@
+{
+  "fixture_kind": "synthetic_contract_only",
+  "notice": "Invented Git identities and producer-recipe digest for rejection tests; not a recorded checkout, actual run, source verification or paired acceptance.",
+  "format": "ohf-renderer-pair-association/1",
+  "batches": [
+    "driver",
+    "schema-context",
+    "proofs-history",
+    "types-loader",
+    "epoch2",
+    "io",
+    "scenario"
+  ],
+  "standard": {
+    "repository": "open-hypothesis-format",
+    "normative_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "normative_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "version": "1.4.0",
+    "files": {
+      "schema/hypothesis-1.schema.json": "sha256:2c613e230b4e621902d40a68c9db1dd03bc6fe06edf1726304ba467051964fcc"
+    }
+  },
+  "extractor": {
+    "repository": "synthetic-extractor",
+    "commit": "cccccccccccccccccccccccccccccccccccccccc",
+    "tree": "dddddddddddddddddddddddddddddddddddddddd",
+    "rules_sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "files": {
+      "scripts/tests/native_profile_ci_driver.py": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  "selector": {
+    "id": "ohf-native-relational@1",
+    "epoch": 2,
+    "definition_sha256": "sha256:3cd40193d4c1ec178f801f511f045a7e958a66e9a9d06e6dfe786b82bac07747"
+  },
+  "recipe": "scripts/tests/native_profile_ci_driver.py",
+  "validation_entrypoint": "native_profile.validate_files -> validate_bundle",
+  "target_projection_api": "ohf-target-projection/1",
+  "native_binding": "ohf-native-checker-binding/1"
+}

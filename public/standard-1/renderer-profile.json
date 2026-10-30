@@ -7,9 +7,9 @@
   "checker_binding": "ohf-native-checker-binding/1",
   "validation_scope": "Validation checks structure and bindings; it does not assess scientific content.",
   "dependencies": {
-    "schema/hypothesis-1.schema.json": "sha256:d23598ef7e723bee2e3f882cfd1f4f7a620fd3d8253b1c24b6316ca63e8ebe1c",
+    "schema/hypothesis-1.schema.json": "sha256:2c613e230b4e621902d40a68c9db1dd03bc6fe06edf1726304ba467051964fcc",
     "schema/native-renderer-selector-1.schema.json": "sha256:4ab7d39f8e9647d44ade4f2f63582951de43c48a674728db97a96398145095e0",
-    "spec/field-catalogue.json": "sha256:06aa042b5399929ca596143d2ae29cacbae4c53101770093a08b288a89a7190f",
+    "spec/field-catalogue.json": "sha256:edcd31c520f9d9b3281dace96c6e33a9116c6920c24a763b4ae7ed2690dd2f9a",
     "tools/check_ledger.py": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c",
     "tools/validate.py": "sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194",
     "tools/strict_dates.py": "sha256:a91b4513e3ec302403f00abbd2b15359af4f22c835defd33eb855a54fbb0531c",
