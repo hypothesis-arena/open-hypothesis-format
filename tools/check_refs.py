@@ -44,7 +44,7 @@ card a finding is a warning; another licence has the SPDX id form (`check_licenc
 hypothesis is listed once in each zone, compared without letter case and with each run of whitespace read as
 one space (`check_names`). The completeness
 level is computed by `check_completeness.py` and compared with the declared one.
-It assumes a card that already passes `tools/validate.py`.
+The public entry point checks the card schema before inspecting references.
 """
 import argparse
 import datetime
@@ -55,10 +55,13 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from jsonschema import Draft202012Validator  # noqa: E402
+
 import check_completeness  # noqa: E402
 from check_gaps import filled, named_profiles, resolve_pointer, unwrap  # noqa: E402
 from check_ledger import by_member, check_class, checks_classes, logical_path, own_versions  # noqa: E402
-from strict_json import load  # noqa: E402
+from strict_dates import format_checker, self_check  # noqa: E402
+from strict_json import load, loads  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ZONES = ('author', 'added')
@@ -316,22 +319,30 @@ def check_atom_links(card, errors):
                 errors.append(issue('REF_ATOM_LINK', f'added.core.atoms[{i}].{name}', f'An atom cannot {name[:-1]} itself'))
         requires[ident] = [ref for ref in unwrap(atom.get('requires')) or [] if ref != ident]
     state = {}
-
-    def visit(ident, trail):
-        if state.get(ident) == 'done':
-            return
-        if state.get(ident) == 'open':
-            errors.append(issue('REF_ATOM_LINK', 'added.core.atoms', 'requires forms a cycle: '
-                                + ' -> '.join(trail[trail.index(ident):] + [ident])))
-            return
-        state[ident] = 'open'
-        for target in requires.get(ident, []):
-            if target in requires:
-                visit(target, trail + [ident])
-        state[ident] = 'done'
-
-    for ident in requires:
-        visit(ident, [])
+    for start in requires:
+        if state.get(start) == 'done':
+            continue
+        state[start] = 'open'
+        trail = [start]
+        stack = [(start, iter(requires[start]))]
+        while stack:
+            ident, targets = stack[-1]
+            try:
+                target = next(targets)
+            except StopIteration:
+                state[ident] = 'done'
+                stack.pop()
+                trail.pop()
+                continue
+            if target not in requires or state.get(target) == 'done':
+                continue
+            if state.get(target) == 'open':
+                errors.append(issue('REF_ATOM_LINK', 'added.core.atoms', 'requires forms a cycle: '
+                                    + ' -> '.join(trail[trail.index(target):] + [target])))
+                continue
+            state[target] = 'open'
+            trail.append(target)
+            stack.append((target, iter(requires[target])))
 
 
 def check_independence(card, errors):
@@ -536,7 +547,12 @@ def release_context(root=ROOT):
 
 
 def release_tuple(version):
-    return tuple(int(part) for part in version.split('.'))
+    """Compare decimal release components without constructing unbounded integers."""
+    parts = version.split('.')
+    if any(re.fullmatch(r'[0-9]+', part) is None for part in parts):
+        raise ValueError('Release components must be decimal integers')
+    numbers = (part.lstrip('0') or '0' for part in parts)
+    return tuple((len(number), number) for number in numbers)
 
 
 def check_release(card, errors, release=None):
@@ -651,7 +667,40 @@ def check_quotes(card, errors, warnings):
                                       f'the quote names a {member.replace("_", " ")} the line does not record'))
 
 
+def refusal(errors):
+    """The same result shape for input admission and reference failures."""
+    return {'valid': False, 'errors': errors, 'warnings': [], 'external': [],
+            'comparable': [], 'not_comparable': [], 'completeness': None}
+
+
+def input_errors(card):
+    """Admit the complete card before any semantic helper can dereference it.
+
+    Construct a validator for each call from the current local schema bytes.
+    Schema/configuration errors remain programmer errors, not malformed-card refusals.
+    """
+    schema = loads((ROOT / 'schema/hypothesis-1.schema.json').read_bytes())
+    self_check()
+    validator = Draft202012Validator(schema, format_checker=format_checker())
+    try:
+        errors = sorted(validator.iter_errors(card),
+                        key=lambda error: (tuple(str(x) for x in error.absolute_path), error.message))
+    except RecursionError:
+        return [issue('REF_INPUT_NESTING', '/', 'Input nesting exceeds the supported parser/validator depth')]
+    return [issue('REF_INPUT_SCHEMA',
+                  '/' + '/'.join(str(x).replace('~', '~0').replace('/', '~1')
+                                 for x in error.absolute_path), error.message)
+            for error in errors]
+
+
 def check(card, taxa=None, release=None, licences=None):
+    errors = input_errors(card)
+    if errors:
+        return refusal(errors)
+    return _check_admitted(card, taxa, release, licences)
+
+
+def _check_admitted(card, taxa=None, release=None, licences=None):
     errors, warnings, external, comparable, not_comparable = [], [], [], [], []
     fields = {}
     if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3', '1.4'):
@@ -861,11 +910,33 @@ def main():
     parser.add_argument('cards', type=Path, nargs='+')
     parser.add_argument('--taxa', type=Path, help='further taxon rows for human_proximity, such as taxa.json')
     args = parser.parse_args()
-    taxa = load(args.taxa)['taxa'] if args.taxa else None
+    taxa = None
+    if args.taxa:
+        try:
+            document = load(args.taxa)
+        except (OSError, ValueError, RecursionError) as error:
+            print(json.dumps({'card': str(args.taxa), **refusal([
+                issue('REF_INPUT_READ', '/', str(error))])}, ensure_ascii=True))
+            return 1
+        rows = document.get('taxa') if isinstance(document, dict) else None
+        if not isinstance(rows, list) or any(
+                not isinstance(row, dict) or not isinstance(row.get('id'), str)
+                or (row.get('proximity') is not None and not isinstance(row.get('proximity'), str))
+                for row in rows):
+            print(json.dumps({'card': str(args.taxa), **refusal([
+                issue('REF_INPUT_TAXA', '/taxa', 'Expected taxon rows with string id and proximity or null')])},
+                ensure_ascii=True))
+            return 1
+        taxa = rows
     failed = False
     for path in args.cards:
-        result = check(load(path), taxa)
-        print(json.dumps({'card': str(path), **result}, ensure_ascii=False))
+        try:
+            card = load(path)
+        except (OSError, ValueError, RecursionError) as error:
+            result = refusal([issue('REF_INPUT_READ', '/', str(error))])
+        else:
+            result = check(card, taxa)
+        print(json.dumps({'card': str(path), **result}, ensure_ascii=True))
         failed |= not result['valid']
     return int(failed)
 
