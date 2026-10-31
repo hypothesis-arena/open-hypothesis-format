@@ -1,7 +1,7 @@
 {
   "format": "ohf-public-normative-inventory/1",
-  "source_commit": "4585daaf9c3d9a81f6c34c40f1f998a487b6dfd9",
-  "source_catalogue_sha256": "sha256:e0c1d0ff12eb01588ab11adc7f073b223ac107cebffa0585068d75cda8cd0d71",
+  "source_commit": "c57254f4b950926d20b8b6924de738c1b901524d",
+  "source_catalogue_sha256": "sha256:8b88dad50daf24a7f17e35e5d24147a7d0b9a68ab7f4134564179cc790138ca1",
   "field_count": 220,
   "catalogue_metadata": {
     "status": "release",
@@ -1120,7 +1120,7 @@
     {
       "layer": "3 Predictions and estimands",
       "path": "predictions[].predictive_uncertainty",
-      "definition": "Author-stated predictive interval or event probability with target and scale.",
+      "definition": "Declared predictive interval or event probability with target and scale; its source binding identifies who stated it.",
       "logical_type": "DistributionOrAssessment",
       "vocabulary": "Explicit method/coverage or elicitation",
       "basis": "ohf",

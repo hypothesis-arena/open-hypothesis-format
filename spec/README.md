@@ -28,6 +28,8 @@ Every card states `standard_version`, the version of the card format: `"1.0"`, `
 
 Logical paths describe scientific concepts. Their serialization in a card adds provenance wrappers: an author value has a source `locator`, and an added value has a `src` that points to a source record. The [mapping](mapping.md) gives the card path for each logical path.
 
+An element of `core.uncertainties[]`, `core.alternative_explanations[]`, `core.opens[]`, `core.explains[]` or `evidence.excluded[]` with its own `src` is a separate passage-check item, even without a `value` member. Its checked content is the record without source metadata, and its passage is the one that its own `src` names. Where the enclosing list has a sourced wrapper, that list is still checked in full against the wrapper's `src`; a child check does not replace that check or authorize removing items from its input. An element without its own `src` remains part of the enclosing list check.
+
 Where the schema restricts a value to a fixed list, the restriction applies in both zones. The exceptions are restricted only in the added zone: `core.kind`, `core.atoms[].operator` and `mechanism.steps[].sign`. Their author-zone value is a passage of the source as written. Other fixed-list fields, such as `core.atoms[].modality` and the assessments, exist only in the added zone.
 
 Some catalogue paths are not stored in an individual card:
@@ -97,11 +99,11 @@ Besides the layers, a card holds these members. All are required unless marked o
 | `added.by`, `added.at` | The converter that wrote the added zone, and when. From OHF 1.3 `added.by.standard_release` may name the release of the standard the card was built and checked against. |
 | `added.cutoff_date` | The date up to which the converter's knowledge and searches reach, or null when unknown. |
 | `added.sources` | The source records that added values point to through `src`: source, locator, access time and tool. |
-| `added.budget` | The model calls, HTTP requests and tokens spent on the added zone; token counts may be null. |
+| `added.budget` | Model calls, HTTP requests and tokens used to produce the card; the selected release determines the null and reason rules below. |
 | `added.completeness` | The completeness level, the layers present and what the next level still needs. |
 | `added.challenge_search` | Optional. The search for evidence against the hypothesis; see [completeness](#completeness). |
 
-A card for a hypothesis that a person wrote without a generation tool still states `author.generation`, `added.by` and `added.budget`, because the schema requires them. With `author.generator.kind` `human`, every member of `author.generation` is null, which means not applicable: there was no generation run. When the added zone was written without a language model, `added.by.model` is `"none"`, `added.budget.model_calls` is 0 and the token counts are null; these too mean not applicable, not unknown. HTTP requests are counted as for any card. The fixture `tests/fixtures/fictional/fx_nine.json` follows this convention.
+A card for a hypothesis that a person wrote without a generation tool still states `author.generation`, `added.by` and `added.budget`, because the schema requires them. With `author.generator.kind` `human`, every member of `author.generation` is null, which means not applicable: there was no generation run. Under the retained accounting rules, without the explicit 1.4.1 selector, an added zone written without a language model uses `added.by.model` `"none"`, `added.budget.model_calls` 0 and null token counts; these mean not applicable, not unknown. HTTP requests are counted as for any card. The fixture `tests/fixtures/fictional/fx_nine.json` follows this retained convention. With the explicit 1.4.1 selector, `added.by.model` `"none"` describes only the added-zone converter and does not determine any whole-card total. Earlier language-model work must be included in the totals; incomplete totals are null with the applicable reason. A null token count may use `not_applicable_no_language_model` only when no language model was used anywhere in the complete card-producing scope, under [Budget accounting](#budget-accounting).
 
 **Source licence.** `author.source.license` gives the licence of the source as an SPDX identifier, and `rights_basis` says what it rests on. It is the licence that the retrieved source record states at `retrieved_at`, not a claim about the licence under which the work was first published: a publisher or archive may restate it later. A Creative Commons Attribution licence that the article's own record (its permissions) names without a version is `LicenseRef-CC-BY-version-not-stated`; the version is not guessed. It is an Attribution licence only when the record names no NonCommercial, NoDerivatives or ShareAlike term. The CC BY versions do not ask for the same attribution, so whoever reuses a source under it follows a conservative OHF rule meant to meet the requirements of any version: give the authors, the title, the source, a link to the licence and a note that the material was changed and how, and keep every copyright, licence and disclaimer notice the source supplies. The example cards quote sources under `CC-BY-1.0`, `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0`, `CC-BY-4.0`, `LicenseRef-CC-BY-version-not-stated` or, from OHF 1.2, `LicenseRef-public-domain-term` (`tests/test_examples.py`). Which `LicenseRef-` ids OHF defines, and from which release, is checked as described under [OHF 1.3](#ohf-13).
 
@@ -295,6 +297,27 @@ OHF 1.3 is a minor version. Every new member is optional. 1.0, 1.1 and 1.2 cards
 
 ## OHF 1.4
 
-A card declaring `standard_version: "1.4"` follows the field and vocabulary rules selected by that format. Known `model_calls`, `http_requests`, `input_tokens` and `output_tokens` are nonnegative; token nulls stay null, and unavailable required call/request totals cannot be replaced with zero. JSON Schema treats integral numbers such as 1.0 as integers.
+A card declaring `standard_version: "1.4"` follows the field and vocabulary rules selected by that format. Known `model_calls`, `http_requests`, `input_tokens` and `output_tokens` are nonnegative; token nulls stay null, and unavailable required call/request totals cannot be replaced with zero. JSON Schema treats integral numbers such as 1.0 as integers. See [Budget accounting](#budget-accounting) for the explicitly selected patch-release rule.
 
 [Direction target binding](target-projection.md) preserves complete scientific target conditions in the check input and requires each active format 1.4 direction history entry to bind that projection. [The native relational renderer profile](native-renderer-profile.md) defines an explicit external selector, supported roster and refusal contract. The standard validates its selector shape and fictional card and tests bare-reader refusal of the native complete-value encodings. Producer conformance to the selected profile is checked separately. Validation checks structure and bindings; it does not assess scientific content.
+
+
+## Budget accounting
+
+For a card declaring format `1.4` and an explicit `added.by.standard_release.version` of `1.4.1` or a later `1.4` patch, each of `model_calls`, `http_requests`, `input_tokens` and `output_tokens` is a nonnegative integer total or null with a reason. The totals cover the complete production of the card, including retries and all contributing production steps. A count of one converter run is partial when other contributing work is not covered. A partial observation does not stand in the total field; its value and origin may be retained in a separate observation or migration record.
+
+A builder never writes fixed literal defaults or guessed totals. If a complete counter is available, the writer supplies its integer result. With no complete counter, the total is null with the reason that applies. Zero means a complete count of zero; it never stands for an unknown or partial total. The checker verifies the declaration shape, not whether a producer could count or whether its counter covered the complete work.
+
+`added.budget.unknown_reasons` is a closed object. Its keys are exactly the total fields whose values are null. Every null has its own reason; a known integer has no reason entry. An empty reason object is omitted. Each value is one of:
+
+| Reason | Meaning |
+| --- | --- |
+| `producer_runtime_does_not_expose` | The runtime does not expose the counter needed for the complete producing scope. |
+| `partial_count` | An observed counter covers only part of the producing work and the complete total is unavailable. |
+| `counter_failed` | Counter collection failed, leaving no complete total for the producing work. |
+| `count_origin_unestablished` | When importing an existing record, the retained evidence does not establish a counted total for the complete producing scope. |
+| `not_applicable_no_language_model` | The token count is inapplicable because no language model was used in producing the card. |
+
+`count_origin_unestablished` is restricted to importing existing records; a new builder uses its counters or the reason they cannot give a complete total. An absent historical counter origin does not establish runtime unavailability. `not_applicable_no_language_model` is permitted only for token counts, with `added.by.model` `none` and a known `model_calls` total of zero. The writer must establish that no language model was used in the complete card-producing scope; the converter's model field alone does not establish that scope. HTTP requests remain accounted for independently.
+
+Without an explicit release, or with release `1.4.0`, a format `1.4` card retains its integer call/request totals and nullable tokens and does not carry `unknown_reasons`. Formats `1.0`–`1.3` retain their selected rules. The tool's own version does not select a new rule for a card. A malformed release, a release of another minor format or a release unknown to the checker is refused by the release rules. JSON Schema treats an integral number such as `1.0` as an integer, and refuses a boolean or numeric string as a count. This accounting declaration does not change the source content or the scientific values of the card.

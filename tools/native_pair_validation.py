@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 BATCHES = ["driver", "schema-context", "proofs-history", "types-loader", "epoch2", "io", "scenario"]
-MANIFEST = "tests/fixtures/fictional/paired-public-contract-2.json"
+MANIFEST = "tests/fixtures/fictional/paired-public-contract-3.json"
 
 class PairError(ValueError):
     pass
@@ -244,12 +244,12 @@ class Validator:
                     raise PairError('checkout origin differs')
         self.verify_files(standard, s['normative_commit'], s['files'])
         self.verify_files(extractor, ec, e['files'])
-        deps = load(read_file(extractor, 'references/native-profile-dependencies-2.json'))
+        deps = load(read_file(extractor, 'references/native-profile-dependencies-3.json'))
         if deps['standard_commit'] != s['normative_commit'] or any((s['files'].get(name) != digest for name, digest in deps['files'].items())):
             raise PairError('producer normative dependencies differ')
-        if s['version'] != '1.4.0' or read_file(standard, 'VERSION') != b'1.4.0\n':
+        if s['version'] != '1.4.1' or read_file(standard, 'VERSION') != b'1.4.1\n':
             raise PairError('standard version differs')
-        definition = load(read_file(standard, 'spec/renderer-profiles/native-relational-2.json'))
+        definition = load(read_file(standard, 'spec/renderer-profiles/native-relational-3.json'))
         if definition['id'] != selector['id'] or definition['epoch'] != selector['epoch'] or definition['target_projection'] != m['target_projection_api'] or (definition['checker_binding'] != m['native_binding']) or (definition['standard_release'] != s['version']) or any((s['files'].get(name) != digest for name, digest in definition['dependencies'].items())):
             raise PairError('profile definition association differs')
         canonical_definition = json.dumps(definition, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()

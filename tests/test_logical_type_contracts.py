@@ -9,6 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MEANINGS = {
+    'DistributionOrAssessment': 'Declared predictive interval or event probability with target and scale; its source binding identifies who stated it.',
     'QuantityAndSource': 'Source-literal amount or count, with its source binding retained by the surrounding record.',
     'TextAndSource': 'Source-literal procedure or justification, with the source binding supplied by its surrounding value.',
     'IntervalAndSource': 'Confidence interval for a reported estimate, retained as source-literal text or a structured record; only the structured form requires lower/upper endpoints, confidence level, contrast and scale.',
@@ -94,7 +95,7 @@ def test_selected_companion_context_binds_current_sources_without_reusing_a_refe
     from tools.companions.context import Context, REGISTRY_PATH
     from tools.companions.errors import ContractError
 
-    assert REGISTRY_PATH == 'spec/companion-policies/context-2.json'
+    assert REGISTRY_PATH == 'spec/companion-policies/context-3.json'
     context = Context.from_repo()
     registry = read(REGISTRY_PATH)
     for name, record in registry['source_files'].items():

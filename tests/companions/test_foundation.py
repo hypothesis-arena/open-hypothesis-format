@@ -141,7 +141,7 @@ def test_context_checks_actual_source_and_policy_bytes_before_use():
     with pytest.raises(ContractError, match='POLICY'):
         Context(registry_bytes, sources, {PROFILE: b'{}'})
     assert 'CHANGELOG' not in registry_bytes.decode()
-    assert ctx.identity['release'] == '1.4.0'
+    assert ctx.identity['release'] == '1.4.1'
     assert ctx.source('schema')['properties']['standard_version']['enum'][-1] == '1.4'
 
 

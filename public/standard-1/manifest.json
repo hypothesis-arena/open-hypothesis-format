@@ -2,17 +2,17 @@
   "format": "ohf-public-input-profile/1",
   "id": "ohf-public-standard@1",
   "standard_version": "1.4",
-  "normative_inventory_sha256": "sha256:f9a7601e2fe7cc5fc554d53b647267c1d96bb371a0e915ae5dfc40f3f0b391ff",
+  "normative_inventory_sha256": "sha256:f538aca1c5e77a6af601482e394d6f80c3a0be766b5440f4976e50062a132b5e",
   "artifacts": {
     "VERSION": {
       "path": "VERSION",
-      "sha256": "sha256:78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+      "sha256": "sha256:7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
       "bytes": 6,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "VERSION",
-        "source_sha256": "sha256:78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7"
+        "source_sha256": "sha256:7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d"
       }
     },
     "examples/cards/toy-counter.json": {
@@ -69,7 +69,7 @@
     },
     "examples/public-renderer-selector.json": {
       "path": "public/standard-1/selector.json",
-      "sha256": "sha256:a4fe6224f098671758052686059bb8f47dd03cdcf95514c7f4d7ffcf114fccd6",
+      "sha256": "sha256:3813b9586eebe0b3e26a544e5d74ee2b69df16cdbb979439d116627a54d025b5",
       "bytes": 150,
       "role": "derived",
       "origin": {
@@ -132,13 +132,13 @@
     },
     "schema/hypothesis-1.schema.json": {
       "path": "schema/hypothesis-1.schema.json",
-      "sha256": "sha256:2c613e230b4e621902d40a68c9db1dd03bc6fe06edf1726304ba467051964fcc",
-      "bytes": 642909,
+      "sha256": "sha256:30b03bc777b7d16b578f56f220f419e8b6886868144494758a1cbe8740fa0314",
+      "bytes": 654394,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "schema/hypothesis-1.schema.json",
-        "source_sha256": "sha256:2c613e230b4e621902d40a68c9db1dd03bc6fe06edf1726304ba467051964fcc"
+        "source_sha256": "sha256:30b03bc777b7d16b578f56f220f419e8b6886868144494758a1cbe8740fa0314"
       }
     },
     "schema/hypothesis-relations-1.schema.json": {
@@ -187,13 +187,13 @@
     },
     "spec/README.md": {
       "path": "spec/README.md",
-      "sha256": "sha256:2afe7a2ad4905ca43d9fada7760a4ddd6004048a1aae59da3c1364cf7541a5a5",
-      "bytes": 49387,
+      "sha256": "sha256:fa725e05dc8d0efa60550cfb0cf30a1067a092af227c4be1f70cda605efa5a99",
+      "bytes": 53796,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/README.md",
-        "source_sha256": "sha256:2afe7a2ad4905ca43d9fada7760a4ddd6004048a1aae59da3c1364cf7541a5a5"
+        "source_sha256": "sha256:fa725e05dc8d0efa60550cfb0cf30a1067a092af227c4be1f70cda605efa5a99"
       }
     },
     "spec/companion-policies/applicability-1.json": {
@@ -253,8 +253,8 @@
     },
     "spec/field-catalogue.json": {
       "path": "public/standard-1/field-catalogue.json",
-      "sha256": "sha256:edcd31c520f9d9b3281dace96c6e33a9116c6920c24a763b4ae7ed2690dd2f9a",
-      "bytes": 126036,
+      "sha256": "sha256:25dacbece7a90980e06d1033ed1798a62452331ff9617b7e81a00bfbf10501ac",
+      "bytes": 126076,
       "role": "normative",
       "origin": {
         "kind": "authored_public_input",
@@ -263,8 +263,8 @@
     },
     "spec/field-reference.json": {
       "path": "public/standard-1/field-reference.json",
-      "sha256": "sha256:e9112eb28818386009b055f1f9d20023bb4ba5bbc1c52aaea26221c36b9f8ae6",
-      "bytes": 126350,
+      "sha256": "sha256:62b8e817ed22997a4e7d51e212a5a753ef0faf0854506a1fbe91998fbb73201b",
+      "bytes": 126390,
       "role": "normative",
       "origin": {
         "kind": "authored_public_input",
@@ -273,8 +273,8 @@
     },
     "spec/fields.md": {
       "path": "public/standard-1/fields.md",
-      "sha256": "sha256:ee7f9756a7237990e1ba93c78f6efcd925017edc0a3132c77e4a3738edad9ce2",
-      "bytes": 96446,
+      "sha256": "sha256:ecdb63f2249f9a20694fd523b7b687f56d48bfb44a87dfd0f423b737413ea46e",
+      "bytes": 96486,
       "role": "derived",
       "origin": {
         "kind": "authored_public_input",
@@ -338,8 +338,8 @@
     },
     "spec/normative-inventory.json": {
       "path": "public/standard-1/normative-inventory.json",
-      "sha256": "sha256:f9a7601e2fe7cc5fc554d53b647267c1d96bb371a0e915ae5dfc40f3f0b391ff",
-      "bytes": 95693,
+      "sha256": "sha256:f538aca1c5e77a6af601482e394d6f80c3a0be766b5440f4976e50062a132b5e",
+      "bytes": 95733,
       "role": "normative",
       "origin": {
         "kind": "authored_public_input",
@@ -348,24 +348,24 @@
     },
     "spec/serialized-field-contracts.json": {
       "path": "spec/serialized-field-contracts.json",
-      "sha256": "sha256:00f5b6c3bcd8cc700708a14e68d36a986310515ac622f2ed42707df17582ca46",
-      "bytes": 6330969,
+      "sha256": "sha256:df2d8dbbd14b1e7fad3634e09893a0504cf4ac8a5b4e0d82d7c445a127bf82bf",
+      "bytes": 6362080,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-field-contracts.json",
-        "source_sha256": "sha256:00f5b6c3bcd8cc700708a14e68d36a986310515ac622f2ed42707df17582ca46"
+        "source_sha256": "sha256:df2d8dbbd14b1e7fad3634e09893a0504cf4ac8a5b4e0d82d7c445a127bf82bf"
       }
     },
     "spec/serialized-fields.md": {
       "path": "spec/serialized-fields.md",
-      "sha256": "sha256:e5d1f74ac2e99c3d6205812a4e6a4a7e311a4c1917367482e74c1673f5eb545b",
-      "bytes": 99432,
+      "sha256": "sha256:16d6d78b966c55b92ca59a9165adfcdc402dbb83fa1244bb0ba45fc3277b79cc",
+      "bytes": 118669,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-fields.md",
-        "source_sha256": "sha256:e5d1f74ac2e99c3d6205812a4e6a4a7e311a4c1917367482e74c1673f5eb545b"
+        "source_sha256": "sha256:16d6d78b966c55b92ca59a9165adfcdc402dbb83fa1244bb0ba45fc3277b79cc"
       }
     },
     "tools/__init__.py": {
@@ -447,13 +447,13 @@
     },
     "tools/check_ledger.py": {
       "path": "public/standard-1/validator/tools/check_ledger.py",
-      "sha256": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c",
-      "bytes": 41690,
+      "sha256": "sha256:59fe640123a9e970cce4933f560bf6d0d6c16ea0f72036f085381150c615b0a2",
+      "bytes": 42245,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/check_ledger.py",
-        "source_sha256": "sha256:7f9f10b5f42138b63ba049429c453fa8e7b724bf7e1f79f8166f689ba3e9fa6c"
+        "source_sha256": "sha256:59fe640123a9e970cce4933f560bf6d0d6c16ea0f72036f085381150c615b0a2"
       }
     },
     "tools/check_mapping.py": {
@@ -546,17 +546,17 @@
     },
     "tools/companions/context.py": {
       "path": "public/standard-1/companions-derived/tools/companions/context.py",
-      "sha256": "sha256:98304067d810d69e7759ef775e07249d699b04801315b6986169b3f9c18fdddf",
+      "sha256": "sha256:212cf1ce4015c446d7bb363410608ede1bf0ecd7faddd83aa1b58696dbe46ad3",
       "bytes": 4149,
       "role": "validator",
       "origin": {
         "kind": "public_derived_constants",
         "source_path": "tools/companions/context.py",
-        "source_sha256": "sha256:ee122632ea774262ca9af639581438453498209b91113c5c2d82cf3948a95436",
+        "source_sha256": "sha256:970913ecf9fee21179a354c9e2b4eaae9bc6e020e171774d5be4175e1a3a7c01",
         "replacements": {
           "REGISTRY_SHA256": {
-            "from": "REGISTRY_SHA256 = 'sha256:716ca390f01fda760223de54f55b7c84d1ae1106e6b7ec963b9b34ffbdc08320'",
-            "to": "REGISTRY_SHA256 = 'sha256:b4829e15862e9e0d99d3daf5606b6cca6a1562136ee99aed599fad8e1fd77110'"
+            "from": "REGISTRY_SHA256 = 'sha256:818be525ca21ee9d8da9af6007de10ef9af034ab1bdfc268f2b6b32f04e6faab'",
+            "to": "REGISTRY_SHA256 = 'sha256:0169e109621e5cb832da3c2f933a74960adcc2df00fb2d82dac080c014011045'"
           }
         }
       }
@@ -673,13 +673,13 @@
     },
     "tools/native_pair_validation.py": {
       "path": "public/standard-1/validator/tools/native_pair_validation.py",
-      "sha256": "sha256:1863c0867c7cfea6b5b86daa35c895a2011bab5d79d0858eaedf873c3e9e8652",
+      "sha256": "sha256:5d7c1b6642298a9f5859883798c868ed54a40f503e3ecaa05c7c2a65fecc5d4a",
       "bytes": 16133,
       "role": "validator",
       "origin": {
         "kind": "byte_identical_copy",
         "source_path": "tools/native_pair_validation.py",
-        "source_sha256": "sha256:1863c0867c7cfea6b5b86daa35c895a2011bab5d79d0858eaedf873c3e9e8652"
+        "source_sha256": "sha256:5d7c1b6642298a9f5859883798c868ed54a40f503e3ecaa05c7c2a65fecc5d4a"
       }
     },
     "tools/public_inputs.py": {
@@ -838,13 +838,13 @@
     },
     "spec/serialized-types.md": {
       "path": "spec/serialized-types.md",
-      "sha256": "sha256:5c955fdc7b7bfb6fcdca05e1ecae9d0c891c736126d8fc1647020c8b1e80909e",
-      "bytes": 294241,
+      "sha256": "sha256:5672fe94ef225dd8e3fe8384748cc2b7a1b24df3586ae33dc72ec2e956c15030",
+      "bytes": 295503,
       "role": "normative",
       "origin": {
         "kind": "byte_identical",
         "source_path": "spec/serialized-types.md",
-        "source_sha256": "sha256:5c955fdc7b7bfb6fcdca05e1ecae9d0c891c736126d8fc1647020c8b1e80909e"
+        "source_sha256": "sha256:5672fe94ef225dd8e3fe8384748cc2b7a1b24df3586ae33dc72ec2e956c15030"
       }
     },
     "spec/serialized-uses.md": {
@@ -859,7 +859,7 @@
       }
     },
     "spec/companion-policies/context-2.json": {
-      "path": "public/standard-1/companion-context.json",
+      "path": "public/standard-1/companion-context-2.json",
       "sha256": "sha256:b4829e15862e9e0d99d3daf5606b6cca6a1562136ee99aed599fad8e1fd77110",
       "bytes": 3166,
       "role": "derived",
@@ -869,7 +869,7 @@
       }
     },
     "spec/renderer-profiles/native-relational-2.json": {
-      "path": "public/standard-1/renderer-profile.json",
+      "path": "public/standard-1/renderer-profile-2.json",
       "sha256": "sha256:9c626be8274416538693e73caa7b5dfa678d0ae9f12accf04c22969b4473fc98",
       "bytes": 3932,
       "role": "derived",
@@ -897,6 +897,47 @@
             "to": null
           }
         }
+      }
+    },
+    "schema/companion-envelope-3.schema.json": {
+      "path": "public/standard-1/companion-envelope-3.schema.json",
+      "sha256": "sha256:c62ff1e397ae7b004886e7d97f66e00c7bc46de53fbea8c35984c695e2e5732f",
+      "bytes": 52048,
+      "role": "derived",
+      "origin": {
+        "kind": "public_derived_context_schema",
+        "source_path": "schema/companion-envelope-3.schema.json",
+        "source_sha256": "sha256:3b33c2c657e4b3d4e69417b646071af37e7e46c72c6ded41ebfcc46ba8c09ab9",
+        "replacements": {
+          "/properties/validation_context/properties/release/const": {
+            "from": "1.4.1",
+            "to": "public-inputs@1"
+          },
+          "/properties/validation_context/properties/commit/const": {
+            "from": "c57254f4b950926d20b8b6924de738c1b901524d",
+            "to": null
+          }
+        }
+      }
+    },
+    "spec/renderer-profiles/native-relational-3.json": {
+      "path": "public/standard-1/renderer-profile.json",
+      "sha256": "sha256:2c099db80b8c1455db99b5582b6349809c0f87179509c5e2cb32a901c93ccc02",
+      "bytes": 3932,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
+      }
+    },
+    "spec/companion-policies/context-3.json": {
+      "path": "public/standard-1/companion-context.json",
+      "sha256": "sha256:0169e109621e5cb832da3c2f933a74960adcc2df00fb2d82dac080c014011045",
+      "bytes": 3166,
+      "role": "derived",
+      "origin": {
+        "kind": "authored_public_input",
+        "profile": "ohf-public-standard@1"
       }
     }
   },

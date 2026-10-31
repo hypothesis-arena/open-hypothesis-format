@@ -17,8 +17,8 @@ A caller explicitly requests a profile. A missing requested component gives `REQ
 policy gives an unsupported-policy error. Input bytes remain available to their
 caller when evaluation refuses.
 
-[The context registry](companion-policies/context-2.json) selects OHF 1.4.0 at
-`4585daaf9c3d9a81f6c34c40f1f998a487b6dfd9`. It lists the raw byte hashes and sizes
+[The context registry](companion-policies/context-3.json) selects OHF 1.4.1 from
+the exact source snapshot named in its `commit` member. It lists the raw byte hashes and sizes
 of the schema, catalogue, mapping, profiles, gap policy, logical types and validator
 sources. These bytes are verified before use. A caller's hash label is insufficient.
 The selected context is distinct from the card's declared minor version, an
@@ -376,7 +376,7 @@ card, old validation outcome or an existing renderer profile.
 
 Measured, declared, derived and unavailable are distinct bases. This profile permits only the declared partial whole-run lower bound copied from one earlier same-unit phase observation. It does not sum overlapping phases or convert units. A phase with six GET requests does not establish a historical whole-run total. Known totals cannot contradict inventoried attempts or distinct logical task ids in their scope. Retries/fallbacks retain same-task/same-unit lineage; failed and timed-out attempts remain activity. A complete four-unit attempt inventory does not establish a complete logical-task inventory.
 
-Existing card budget semantics are unchanged. In a 1.4 card written without a language model, model="none", model_calls=0 and null token counts record not applicable. Importing those scalars alone creates no measured-zero execution observation. They remain raw legacy references; an independent companion unknown observation is null, with its own unit/scope/reason/provenance. Unavailable required card call/request totals cannot be replaced with zero, and a companion cannot repair a card that fails its selected schema.
+Card budgets follow their explicitly selected [accounting rule](README.md#budget-accounting). A 1.4 card without the 1.4.1 accounting selector retains its model="none", model_calls=0 and null-token convention for production without a language model. With the 1.4.1 selector, null totals have the required per-field reasons, and the no-language-model token reason concerns the complete card-producing scope. Importing those scalars alone creates no measured-zero execution observation. They remain raw legacy references; an independent companion unknown observation is null, with its own unit/scope/reason/provenance. Unavailable required card call/request totals cannot be replaced with zero, and a companion cannot repair a card that fails its selected schema.
 
 Portable observation validity, audited accounting completeness, run outcome and resource permission are separate results. The audited assertion profile requires measured known whole-run totals for every listed unit, a finalized run and complete asserted attempt inventory. A failed run may have complete accounting. Declared/partial/unknown or phase-only evidence does not become audited completeness. Assertions and measurement-source truth remain distinct. Continuations preserve previous artifacts, observations, provenance, raw fragments, attempts and old validation outcomes; same-scope refinement is unsupported until a separately versioned supersession rule is selected.
 
@@ -396,7 +396,7 @@ record reference-only provenance through the common retention rules.
 A run supplies `id`, `phase_ids`, `outcome`, `attempt_coverage`,
 `attestation_refs` and `attempts`. Observation scopes contain `run_id` and `phase`;
 `"*"` denotes the whole run. Each unit/scope has at most one observation. The
-closed payload shape is in the [envelope schema](../schema/companion-envelope-2.schema.json).
+closed payload shape is in the [envelope schema](../schema/companion-envelope-3.schema.json).
 Semantic checks additionally enforce lineage, logical-task floors, compatible
 phase totals and provenance references. Counts accept integer tokens and exact
 integral decimal tokens. Normalization to an integer occurs only in the derived
@@ -534,7 +534,7 @@ provenance remains explicitly incomplete retention, never verified source truth.
 The descriptor's local version, a publication version, a data-unit version and
 the card's declared format are separate identities. `scope.endpoint` is an opaque
 supplied scope label, not a resolving card path or an automatic endpoint match.
-The closed wire shape is in the [envelope schema](../schema/companion-envelope-2.schema.json).
+The closed wire shape is in the [envelope schema](../schema/companion-envelope-3.schema.json).
 
 Select `--require ohf-data-dependence/1` in the common companion CLI or
 `tools.companions.api.evaluate`. Diagnostics and actual card-schema shape are

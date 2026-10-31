@@ -15,12 +15,12 @@ def snapshots(tmp_path):
     definition = {'id': 'ohf-native-relational@1', 'epoch': 2,
                   'target_projection': 'ohf-target-projection/1',
                   'checker_binding': 'ohf-native-checker-binding/1',
-                  'standard_release': '1.4.0', 'dependencies': {}}
-    sf = {'VERSION': b'1.4.0\n', 'schema/hypothesis-1.schema.json': b'{}',
-          'spec/renderer-profiles/native-relational-2.json': wire(definition)}
+                  'standard_release': '1.4.1', 'dependencies': {}}
+    sf = {'VERSION': b'1.4.1\n', 'schema/hypothesis-1.schema.json': b'{}',
+          'spec/renderer-profiles/native-relational-3.json': wire(definition)}
     pins = {name: sha(raw) for name, raw in sf.items()}
     ef = {'SKILL.md': b'Invented producer rules; no checker ran.\n',
-          'references/native-profile-dependencies-2.json': wire({'standard_commit': sc, 'files': pins}),
+          'references/native-profile-dependencies-3.json': wire({'standard_commit': sc, 'files': pins}),
           'scripts/tool.py': b'# invented producer\n',
           'scripts/tests/native_profile_ci_driver.py': b'# invented receipt recipe\n'}
     ef['references/native-profile-dependencies.json'] = wire({'standard_commit': 'e' * 40, 'files': pins})
@@ -30,10 +30,10 @@ def snapshots(tmp_path):
     rules = sha(''.join(name + ' ' + sha(ef[name]) + '\n' for name in selected).encode())
     manifest = {'format': 'ohf-renderer-pair-association/1',
         'standard': {'repository': 'open-hypothesis-format', 'normative_commit': sc,
-                     'normative_tree': st, 'version': '1.4.0', 'files': pins},
+                     'normative_tree': st, 'version': '1.4.1', 'files': pins},
         'extractor': {'repository': 'synthetic-extractor', 'commit': ec, 'tree': et,
                       'rules_sha256': rules, 'files': {name: sha(ef[name]) for name in (
-                          'references/native-profile-dependencies-2.json', 'scripts/tests/native_profile_ci_driver.py')}},
+                          'references/native-profile-dependencies-3.json', 'scripts/tests/native_profile_ci_driver.py')}},
         'selector': {'id': definition['id'], 'epoch': 2, 'definition_sha256': sha(wire(definition))},
         'recipe': 'scripts/tests/native_profile_ci_driver.py', 'batches': BATCHES,
         'target_projection_api': definition['target_projection'], 'native_binding': definition['checker_binding'],
@@ -81,7 +81,7 @@ def test_full_public_snapshot_verification_has_a_real_positive(snapshots):
 def test_full_public_snapshot_verification_refuses_distinguishing_mutations(snapshots, mutation):
     standard, extractor, commit, rules, manifest, dirty, reader = snapshots
     if mutation == 'working':
-        (standard / 'VERSION').write_bytes(b'1.4.0\nchanged')
+        (standard / 'VERSION').write_bytes(b'1.4.1\nchanged')
     elif mutation == 'dirty':
         dirty.add(standard)
     elif mutation == 'extra_rule':
@@ -103,7 +103,7 @@ def test_full_public_snapshot_verification_refuses_distinguishing_mutations(snap
 def test_selected_dependency_record_requires_the_bound_standard_snapshot(snapshots):
     standard, extractor, commit, rules, manifest, dirty, reader = snapshots
     ef = reader.files[extractor]
-    selected = 'references/native-profile-dependencies-2.json'
+    selected = 'references/native-profile-dependencies-3.json'
     ef[selected] = ef['references/native-profile-dependencies.json']
     (extractor / selected).write_bytes(ef[selected])
     manifest['extractor']['files'][selected] = sha(ef[selected])
@@ -118,11 +118,11 @@ def test_selected_dependency_record_requires_the_bound_standard_snapshot(snapsho
 def test_selected_definition_requires_the_bound_dependency_set(snapshots):
     standard, extractor, commit, rules, manifest, dirty, reader = snapshots
     sf, ef = reader.files[standard], reader.files[extractor]
-    selected = 'spec/renderer-profiles/native-relational-2.json'
+    selected = 'spec/renderer-profiles/native-relational-3.json'
     sf[selected] = sf['spec/renderer-profiles/native-relational-1.json']
     (standard / selected).write_bytes(sf[selected])
     manifest['standard']['files'][selected] = sha(sf[selected])
-    deps = 'references/native-profile-dependencies-2.json'
+    deps = 'references/native-profile-dependencies-3.json'
     ef[deps] = reader.wire({'standard_commit': commit, 'files': manifest['standard']['files']})
     (extractor / deps).write_bytes(ef[deps])
     manifest['extractor']['files'][deps] = sha(ef[deps])
@@ -163,3 +163,44 @@ def test_ci_preflight_selects_the_same_bound_successor_records(snapshots, monkey
     monkeypatch.setattr(module.subprocess, 'run', ancestor)
     heads, result = module.verify(standard, extractor, commit)
     assert result['pair'] == heads and result['rules_sha256'] == rules
+
+def test_public_contract_selection_matches_repository_release_and_native_selector():
+    from tests.test_association_selection import load_helper
+
+    root = Path(__file__).resolve().parents[1]
+    release = (root / 'VERSION').read_text().strip()
+    selected = json.loads((root / load_helper().MANIFEST).read_bytes())
+    definition = json.loads((root / 'spec/renderer-profiles/native-relational-3.json').read_bytes())
+    contract = json.loads((root / MANIFEST).read_bytes())
+    assert contract['standard']['version'] == release
+    assert definition['standard_release'] == release == selected['standard']['version']
+    canonical = json.dumps(definition, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+    assert contract['selector'] == selected['selector']
+    assert contract['selector']['definition_sha256'] == sha(canonical)
+    # This also checks the constructor default, rather than supplying a self-consistent override.
+    assert Validator(lambda *args: None).MANIFEST == MANIFEST
+
+
+@pytest.mark.parametrize('field', ['manifest_version', 'VERSION'])
+def test_public_snapshot_refuses_retained_release_before_profile_validation(snapshots, field):
+    standard, extractor, commit, rules, manifest, dirty, reader = snapshots
+    if field == 'manifest_version':
+        manifest['standard']['version'] = '1.4.0'
+    else:
+        # One semantic mutation; rebind its digest closure to reach the version guard.
+        sf, ef = reader.files[standard], reader.files[extractor]
+        sf['VERSION'] = b'1.4.0\n'
+        (standard / 'VERSION').write_bytes(sf['VERSION'])
+        manifest['standard']['files']['VERSION'] = sha(sf['VERSION'])
+        deps = 'references/native-profile-dependencies-3.json'
+        ef[deps] = reader.wire({'standard_commit': commit,
+                               'files': manifest['standard']['files']})
+        (extractor / deps).write_bytes(ef[deps])
+        manifest['extractor']['files'][deps] = sha(ef[deps])
+        manifest['extractor']['rules_sha256'] = Validator(reader).rules_hash(
+            extractor, manifest['extractor']['commit'])
+    raw = reader.wire(manifest)
+    reader.files[standard][MANIFEST] = raw
+    (standard / MANIFEST).write_bytes(raw)
+    with pytest.raises(PairError, match='^standard version differs$'):
+        Validator(reader).verify(standard, extractor, commit)

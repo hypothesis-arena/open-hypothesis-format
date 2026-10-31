@@ -887,7 +887,7 @@ Example value: Invented illustration for predictions[].effect_modifiers[] (Quali
 
 ### `predictions[].predictive_uncertainty`
 
-Author-stated predictive interval or event probability with target and scale.
+Declared predictive interval or event probability with target and scale; its source binding identifies who stated it.
 
 Type: `DistributionOrAssessment`. Vocabulary: Explicit method/coverage or elicitation. Basis: `ohf`. Class: `author_only`. Check: `passage`.
 

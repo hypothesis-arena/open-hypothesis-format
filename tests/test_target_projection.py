@@ -352,7 +352,7 @@ def test_changed_evidence_conditions_invalidate_the_direction(field):
     assert any(e.startswith(DIRECTION + ':') for e in ledger.check(card, old))
 
 
-@pytest.mark.parametrize('counter', list(BUDGET['properties']))
+@pytest.mark.parametrize('counter', BUDGET['required'])
 @pytest.mark.parametrize('value,valid', [(0, True), (1, True), (1.0, True), (-1, False), (1.5, False), (True, False)])
 def test_known_budget_counter_domain(counter, value, valid):
     budget = {'model_calls': 0, 'http_requests': 0, 'input_tokens': 0, 'output_tokens': 0}

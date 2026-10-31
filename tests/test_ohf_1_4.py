@@ -37,7 +37,7 @@ def codes(result, kind='errors'):
 
 
 def test_release_and_explicit_versions():
-    assert (ROOT / 'VERSION').read_text() == '1.4.0\n'
+    assert (ROOT / 'VERSION').read_text() == '1.4.1\n'
     assert SCHEMA['properties']['standard_version']['enum'] == ['1.0','1.1','1.2','1.3','1.4']
     c = card(); assert not validation_errors(SCHEMA,c)
     assert c['content_hash'] == content_hash(c)
