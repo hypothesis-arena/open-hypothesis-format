@@ -59,7 +59,7 @@ from jsonschema import Draft202012Validator  # noqa: E402
 
 import check_completeness  # noqa: E402
 from check_gaps import filled, named_profiles, resolve_pointer, unwrap  # noqa: E402
-from check_ledger import by_member, check_class, checks_classes, logical_path, own_versions  # noqa: E402
+from check_ledger import by_member, check_class, checks_classes, logical_path, own_versions, source_mode_errors, require_source_modes  # noqa: E402
 from strict_dates import format_checker, self_check  # noqa: E402
 from strict_json import load, loads  # noqa: E402
 
@@ -162,7 +162,8 @@ def sourced(node):
 def walk(node, logical, path):
     """Yield (logical path, card path, node) for a node and everything in it, looking through wrappers."""
     yield logical, path, node
-    value = node['value'] if sourced(node) else node
+    child_list = logical in tuple('core.' + name for name in ('uncertainties', 'alternative_explanations', 'opens', 'explains')) and path.startswith('added.') and isinstance(node, dict) and set(node) == {'value'}
+    value = node['value'] if sourced(node) or child_list else node
     if isinstance(value, dict):
         for key, item in value.items():
             yield from walk(item, f'{logical}.{key}', f'{path}.{key}')
@@ -172,6 +173,8 @@ def walk(node, logical, path):
 
 
 def zone_nodes(card, zone):
+    if zone == 'added':
+        require_source_modes(card)
     for layer, content in layers(card, zone).items():
         yield from walk(content, layer, f'{zone}.{layer}')
 
@@ -687,10 +690,11 @@ def input_errors(card):
                         key=lambda error: (tuple(str(x) for x in error.absolute_path), error.message))
     except RecursionError:
         return [issue('REF_INPUT_NESTING', '/', 'Input nesting exceeds the supported parser/validator depth')]
-    return [issue('REF_INPUT_SCHEMA',
+    schema_errors = [issue('REF_INPUT_SCHEMA',
                   '/' + '/'.join(str(x).replace('~', '~0').replace('/', '~1')
                                  for x in error.absolute_path), error.message)
             for error in errors]
+    return schema_errors or source_mode_errors(card)
 
 
 def check(card, taxa=None, release=None, licences=None):

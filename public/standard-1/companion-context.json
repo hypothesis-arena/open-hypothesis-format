@@ -5,8 +5,8 @@
   "source_files": {
     "schema": {
       "path": "schema/hypothesis-1.schema.json",
-      "sha256": "sha256:30b03bc777b7d16b578f56f220f419e8b6886868144494758a1cbe8740fa0314",
-      "bytes": 654394
+      "sha256": "sha256:ae1769a44c19bb575d2e4c7c903e756386b1831945b3bd788028c71f36c5c951",
+      "bytes": 665707
     },
     "catalogue": {
       "path": "spec/field-catalogue.json",
@@ -77,8 +77,8 @@
     }
   },
   "envelope_schema": {
-    "path": "schema/companion-envelope-3.schema.json",
-    "sha256": "sha256:c62ff1e397ae7b004886e7d97f66e00c7bc46de53fbea8c35984c695e2e5732f",
+    "path": "schema/companion-envelope-4.schema.json",
+    "sha256": "sha256:0fe812484902609ddf127d40a5babd12146f3e5261ef6dfef15468af080d642b",
     "bytes": 52048
   }
 }

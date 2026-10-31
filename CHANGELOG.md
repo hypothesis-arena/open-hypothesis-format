@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- Widen admission for format 1.4 cards explicitly selecting known release 1.4.2: the added-zone core uncertainty, alternative, open-question and explanation lists may omit their parent source only as a nonempty value-only wrapper whose every record has its own valid, resolved source. These lists have no parent passage item or assessment. A present parent source still binds the complete original list; earlier selectors retain their rules. Element checks do not establish exhaustive source coverage.
+
 ## 1.4.1
 
 - The model-call and HTTP-request values in the v1.3.1 examples have not been established as observed counts.

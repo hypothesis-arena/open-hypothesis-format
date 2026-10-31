@@ -74,20 +74,27 @@ Applicability: For `added.layers.appendix.source_extensions`:
 
 Meaning: The added [core.alternative_explanations](fields.md) field.
 
-Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: type "array"; items Form 5; minItems `1`.
-- Form 2: the [$defs/added:core.alternative_explanations[]](serialized-types.md#contract-a74f0228af839550) representation.
-- Form 3: members `value`; `value` follows Form 4.
-- Form 4: items Form 6.
-- Form 5: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `shared_observation_refs`, `src`, `unresolved_reason`; required `claim_or_ref`; additional properties forbidden.
-- Form 6: not Form 7.
-- Form 7: anyOf [Form 8, Form 9].
-- Form 8: required `src`.
-- Form 9: required `id`.
-- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
-- field follows Form 2.
-- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
+- Form 1: oneOf [Form 3, Form 7].
+- Form 2: type "array"; items Form 8; minItems `1`.
+- Form 3: the [$defs/added:core.alternative_explanations[]](serialized-types.md#contract-a74f0228af839550) representation.
+- Form 4: members `value`; `value` follows Form 5.
+- Form 5: items Form 9.
+- Form 6: type "array"; items Form 10; minItems `1`.
+- Form 7: the [$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146) representation.
+- Form 8: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `shared_observation_refs`, `src`, `unresolved_reason`; required `claim_or_ref`; additional properties forbidden.
+- Form 9: not Form 11.
+- Form 10: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `shared_observation_refs`, `src`, `unresolved_reason`; required `claim_or_ref`, `src`; additional properties forbidden.
+- Form 11: anyOf [Form 12, Form 13].
+- Form 12: required `src`.
+- Form 13: required `id`.
+- field follows Form 1.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 1 at `added.layers.core.alternative_explanations`, which matches the referenced form `#/$defs/added%3Acore.alternative_explanations%5B%5D`.
+- value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- value follows Form 6 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 2 at `added.layers.core.alternative_explanations`, which matches the referenced form `#/$defs/added%3Acore.alternative_explanations%5B%5D%3Achildren`.
 
 Applicability: For `added.layers.core.alternative_explanations`:
 - Formats: `1.0–1.4`.
@@ -405,23 +412,30 @@ Applicability: For `added.layers.core.context[]`:
 
 Meaning: The added [core.explains](fields.md) field.
 
-Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: type "array"; items Form 5; minItems `1`.
-- Form 2: the [$defs/added:core.explains[]](serialized-types.md#contract-b101f15c66c4c26f) representation.
-- Form 3: members `value`; `value` follows Form 4.
-- Form 4: items Form 6.
-- Form 5: type "object"; members `atom_refs`, `id`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `src`, `status`; required `id`, `mode`, `observation`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 7, Form 8]; then Form 9 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 10 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
-- Form 6: not Form 11.
-- Form 7: required `atom_refs`.
-- Form 8: required `prediction_refs`.
-- Form 9: required `rival_ref`.
-- Form 10: not Form 9.
-- Form 11: anyOf [Form 12].
-- Form 12: required `src`.
-- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
-- field follows Form 2.
-- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
+- Form 1: oneOf [Form 3, Form 7].
+- Form 2: type "array"; items Form 8; minItems `1`.
+- Form 3: the [$defs/added:core.explains[]](serialized-types.md#contract-b101f15c66c4c26f) representation.
+- Form 4: members `value`; `value` follows Form 5.
+- Form 5: items Form 9.
+- Form 6: type "array"; items Form 10; minItems `1`.
+- Form 7: the [$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c) representation.
+- Form 8: type "object"; members `atom_refs`, `id`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `src`, `status`; required `id`, `mode`, `observation`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 11, Form 12]; then Form 13 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 14 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
+- Form 9: not Form 15.
+- Form 10: type "object"; members `atom_refs`, `id`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `src`, `status`; required `id`, `mode`, `observation`, `src`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 11, Form 12]; then Form 13 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 14 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
+- Form 11: required `atom_refs`.
+- Form 12: required `prediction_refs`.
+- Form 13: required `rival_ref`.
+- Form 14: not Form 13.
+- Form 15: anyOf [Form 16].
+- Form 16: required `src`.
+- field follows Form 1.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 1 at `added.layers.core.explains`, which matches the referenced form `#/$defs/added%3Acore.explains%5B%5D`.
+- value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- value follows Form 6 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 2 at `added.layers.core.explains`, which matches the referenced form `#/$defs/added%3Acore.explains%5B%5D%3Achildren`.
 
 Applicability: For `added.layers.core.explains`:
 - Formats: `1.0–1.4`.
@@ -572,19 +586,26 @@ Applicability: For `added.layers.core.novelty_assessment`:
 
 Meaning: The added [core.opens](fields.md) field.
 
-Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: type "array"; items Form 5; minItems `1`.
-- Form 2: the [$defs/added:core.opens[]](serialized-types.md#contract-997116e471edfeea) representation.
-- Form 3: members `value`; `value` follows Form 4.
-- Form 4: items Form 6.
-- Form 5: type "object"; members `atom_refs`, `enabling_method`, `id`, `new_question`, `src`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `why_not_askable_today`; additional properties forbidden.
-- Form 6: not Form 7.
-- Form 7: anyOf [Form 8].
-- Form 8: required `src`.
-- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
-- field follows Form 2.
-- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
+- Form 1: oneOf [Form 3, Form 7].
+- Form 2: type "array"; items Form 8; minItems `1`.
+- Form 3: the [$defs/added:core.opens[]](serialized-types.md#contract-997116e471edfeea) representation.
+- Form 4: members `value`; `value` follows Form 5.
+- Form 5: items Form 9.
+- Form 6: type "array"; items Form 10; minItems `1`.
+- Form 7: the [$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994) representation.
+- Form 8: type "object"; members `atom_refs`, `enabling_method`, `id`, `new_question`, `src`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `why_not_askable_today`; additional properties forbidden.
+- Form 9: not Form 11.
+- Form 10: type "object"; members `atom_refs`, `enabling_method`, `id`, `new_question`, `src`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `src`, `why_not_askable_today`; additional properties forbidden.
+- Form 11: anyOf [Form 12].
+- Form 12: required `src`.
+- field follows Form 1.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 1 at `added.layers.core.opens`, which matches the referenced form `#/$defs/added%3Acore.opens%5B%5D`.
+- value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- value follows Form 6 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 2 at `added.layers.core.opens`, which matches the referenced form `#/$defs/added%3Acore.opens%5B%5D%3Achildren`.
 
 Applicability: For `added.layers.core.opens`:
 - Formats: `1.0–1.4`.
@@ -694,19 +715,26 @@ Applicability: For `added.layers.core.testability`:
 
 Meaning: The added [core.uncertainties](fields.md) field.
 
-Representation: Use Form 1 or Form 2 or Form 3 or Form 4.
-- Form 1: type "array"; items Form 5; minItems `1`.
-- Form 2: the [$defs/added:core.uncertainties[]](serialized-types.md#contract-ebecbcdb25591864) representation.
-- Form 3: members `value`; `value` follows Form 4.
-- Form 4: items Form 6.
-- Form 5: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `question`, `resolution_test_ref`, `src`, `target_ref`; required `id`, `question`; additional properties forbidden.
-- Form 6: not Form 7.
-- Form 7: anyOf [Form 8].
-- Form 8: required `src`.
-- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 1.
-- field follows Form 2.
-- field follows Form 3 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
-- value follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+Representation: Use Form 1 or Form 2 or Form 3 or Form 4 or Form 5 or Form 6.
+- Form 1: oneOf [Form 3, Form 7].
+- Form 2: type "array"; items Form 8; minItems `1`.
+- Form 3: the [$defs/added:core.uncertainties[]](serialized-types.md#contract-ebecbcdb25591864) representation.
+- Form 4: members `value`; `value` follows Form 5.
+- Form 5: items Form 9.
+- Form 6: type "array"; items Form 10; minItems `1`.
+- Form 7: the [$defs/added:core.uncertainties[]:children](serialized-types.md#contract-792af9e0a1edfa8f) representation.
+- Form 8: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `question`, `resolution_test_ref`, `src`, `target_ref`; required `id`, `question`; additional properties forbidden.
+- Form 9: not Form 11.
+- Form 10: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `question`, `resolution_test_ref`, `src`, `target_ref`; required `id`, `question`, `src`; additional properties forbidden.
+- Form 11: anyOf [Form 12].
+- Form 12: required `src`.
+- field follows Form 1.
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 3 in 1.0, 1.1, 1.2, 1.3, 1.4 when it is false that [has `standard_version`, `added` and if `added` is present, it has `added.by` and if `added.by` is present, it has `added.by.standard_release` and if `added.by.standard_release` is present, it has `added.by.standard_release.version` and if `added.by.standard_release.version` is present, it is one of `"1.4.2"` and if `standard_version` is present, it equals `"1.4"`].
+- field follows Form 4 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- use [source object](serialized-types.md#contract-f0cc6fb5733b2627) with value Form 2 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 1 at `added.layers.core.uncertainties`, which matches the referenced form `#/$defs/added%3Acore.uncertainties%5B%5D`.
+- value follows Form 5 in 1.0 when [has `standard_version` and if `standard_version` is present, it equals `"1.0"`].
+- value follows Form 6 in 1.0, 1.1, 1.2, 1.3, 1.4 in oneOf option 2 at `added.layers.core.uncertainties`, which matches the referenced form `#/$defs/added%3Acore.uncertainties%5B%5D%3Achildren`.
 
 Applicability: For `added.layers.core.uncertainties`:
 - Formats: `1.0–1.4`.

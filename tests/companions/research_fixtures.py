@@ -84,7 +84,7 @@ def example(mode, origin='ai_addition'):
 
 
 def saved(mode):
-    data = json.loads((Path(__file__).with_name('fixtures') / ('research-' + mode + '-3.json')).read_bytes())
+    data = json.loads((Path(__file__).with_name('fixtures') / ('research-' + mode + '-4.json')).read_bytes())
     return data['envelope'], {k:v.encode('utf-8') for k,v in data['artifacts'].items()}, context()
 
 

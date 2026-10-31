@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'tests/fixtures/fictional/native-profile-1.4'
 SCHEMA=json.loads((ROOT/'schema/hypothesis-1.schema.json').read_text())
 SELECTOR_SCHEMA=json.loads((ROOT/'schema/native-renderer-selector-1.schema.json').read_text())
-DEFINITION=json.loads((ROOT/'spec/renderer-profiles/native-relational-3.json').read_text())
+DEFINITION=json.loads((ROOT/'spec/renderer-profiles/native-relational-4.json').read_text())
 
 
 def load(name):
@@ -21,12 +21,12 @@ def load(name):
 
 def test_definition_pins_are_exact_and_acyclic():
     assert DEFINITION['id']=='ohf-native-relational@1' and DEFINITION['epoch']==2
-    assert DEFINITION['standard_version']=='1.4' and DEFINITION['standard_release']=='1.4.1'
+    assert DEFINITION['standard_version']=='1.4' and DEFINITION['standard_release']=='1.4.2'
     assert 'definition_sha256' not in DEFINITION
     for path,expected in DEFINITION['dependencies'].items():
         assert path in {'schema/hypothesis-1.schema.json','schema/native-renderer-selector-1.schema.json','spec/field-catalogue.json','tools/check_ledger.py','tools/validate.py','tools/strict_dates.py','tools/strict_json.py','tools/content_hash.py','requirements.txt'}
         assert 'sha256:'+hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==expected
-    selector=load('selector-3.json')
+    selector=load('selector-4.json')
     assert not validation_errors(SELECTOR_SCHEMA,selector)
     assert type(selector['epoch']) is int
     assert selector['definition_sha256']==ledger.value_sha256(DEFINITION)
@@ -38,12 +38,12 @@ def test_definition_pins_are_exact_and_acyclic():
     lambda s:s.update(extra='notallowed'),lambda s:s.update(definition_sha256='invalid'),
 ])
 def test_selector_schema_refuses_wrong_shapes(edit):
-    s=load('selector-3.json');edit(s)
+    s=load('selector-4.json');edit(s)
     assert validation_errors(SELECTOR_SCHEMA,s)
 
 
 def test_selector_schema_numeric_shape_is_not_native_strict_identity():
-    s=load('selector-3.json');s['epoch']=2.0
+    s=load('selector-4.json');s['epoch']=2.0
     assert not validation_errors(SELECTOR_SCHEMA,s)  # JSON Schema mathematical integer.
     assert type(s['epoch']) is not int  # Exact consumer identity is separate, not native conformance here.
 
