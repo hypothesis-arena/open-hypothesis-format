@@ -76,7 +76,7 @@ jobs:
           repository: ol/ohf-extractor
           token: ${{ secrets.OHF_EXTRACTOR_READ_TOKEN }}
           github-server-url: ${{ github.server_url }}
-          ref: 827bcf20eb2a1c3a58b7e5bf2b82052e22103e67
+          ref: c6683b5b2068e8575b9e7a22fa8b09a04f1ee517
           path: extractor-pair
           persist-credentials: false
       - name: Verify the pair before importing producer code
@@ -102,7 +102,7 @@ jobs:
             wall_budget=$(.pair-venv/bin/python -I -B extractor-pair/scripts/tests/native_profile_ci_driver.py --wall-budget "$batch")
             timeout "${wall_budget}s" nice -n 15 .pair-venv/bin/python -I -B extractor-pair/scripts/tests/native_profile_ci_driver.py \
               --pair pair-ci/heads.json --output "pair-ci/$batch" --batch "$batch" \
-              --expected-rules sha256:3c7255420361c48951692f24a994b410dfb53d881e0f160f10ebb88f429b8ada
+              --expected-rules sha256:b81cbb39ea07ef8d040505a3e44791e4b80f5163b127e70c6ec2360d4738084b
           done
       - name: Report paired evidence
         run: |

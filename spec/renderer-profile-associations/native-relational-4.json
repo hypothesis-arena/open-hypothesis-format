@@ -2,8 +2,8 @@
   "format": "ohf-renderer-pair-association/1",
   "standard": {
     "repository": "ol/open-hypothesis-format",
-    "normative_commit": "58b236a51c410b2800f4d37a1b7ce6e503ec16f1",
-    "normative_tree": "9dfdad0a66e6eaf2f776f357e2f5f58384259ad0",
+    "normative_commit": "bf1f582f977c2ac65e5537ebd9f1b1b19ae328d3",
+    "normative_tree": "bac900f8df5c38a3ddd7efe118fce59ee0fd7931",
     "version": "1.4.2",
     "files": {
       "VERSION": "sha256:b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee",
@@ -36,14 +36,14 @@
   },
   "extractor": {
     "repository": "ol/ohf-extractor",
-    "commit": "827bcf20eb2a1c3a58b7e5bf2b82052e22103e67",
-    "tree": "9de4b159a9941d1cd004ccbe03fe28c6c3124d78",
-    "rules_sha256": "sha256:3c7255420361c48951692f24a994b410dfb53d881e0f160f10ebb88f429b8ada",
+    "commit": "c6683b5b2068e8575b9e7a22fa8b09a04f1ee517",
+    "tree": "ea6589f80f010d616d4d4c5fdc1b4c055b23a95d",
+    "rules_sha256": "sha256:b81cbb39ea07ef8d040505a3e44791e4b80f5163b127e70c6ec2360d4738084b",
     "files": {
       "scripts/tests/native_profile_ci_driver.py": "sha256:e922993441e5c9b9de64ec5cb3c935fa5efb922c53fdcbba3845fe161d15639d",
       "scripts/tests/native_profile_ci.py": "sha256:6bb621e594cc3e6198b083eca41ff3a6b9003210c1e56c7bd50bdf70f2ceedb9",
       "requirements.txt": "sha256:5268c52ef28111ddb2a65f76ae2299655f40b2f753445e94efff01519da50a97",
-      "references/native-profile-dependencies-4.json": "sha256:23f2caa416ddff09030f0bc81a2bb0242e11a5415691a5c3b3e42d81254e96df",
+      "references/native-profile-dependencies-4.json": "sha256:f130de4169f95e28aa15e81861301f1c7aa473cf2ec16a382806b91f7e665edf",
       "references/native-renderer-profile-4.json": "sha256:80b8c026c959b415758c1b0d3ccb2d26a62ba78a50888cd8fb25b90e0202cd46"
     }
   },
