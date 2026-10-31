@@ -201,3 +201,49 @@ def test_all_four_totals_remain_required(key):
     del raw['added']['budget'][key]
     found = errors(raw)
     assert any(e.validator == 'required' and key in e.message for e in found)
+
+
+def test_converter_metadata_recipe_is_scoped_to_the_selected_accounting_rules():
+    text = (ROOT / 'spec/README.md').read_text()
+    for statement in (
+        'Under the retained accounting rules, without the explicit 1.4.1 selector, an added zone written without a language model uses',
+        'With the explicit 1.4.1 selector, `added.by.model` `"none"` describes only the added-zone converter and does not determine any whole-card total.',
+        'Earlier language-model work must be included in the totals; incomplete totals are null with the applicable reason.',
+        'A null token count may use `not_applicable_no_language_model` only when no language model was used anywhere in the complete card-producing scope,',
+    ):
+        assert statement in text
+    assert ('When the added zone was written without a language model, '
+            '`added.by.model` is `"none"`, `added.budget.model_calls` is 0') not in text
+
+
+@pytest.mark.parametrize('release', [None, '1.4.0'])
+def test_retained_no_model_converter_convention_is_schema_valid(release):
+    raw = card(release)
+    raw['added']['by']['model'] = 'none'
+    raw['added']['budget'] = {'model_calls': 0, 'http_requests': 1,
+                              'input_tokens': None, 'output_tokens': None}
+    assert not errors(raw)
+    assert 'unknown_reasons' not in raw['added']['budget']
+
+
+def test_no_model_converter_allows_earlier_whole_card_language_model_work():
+    # An invented declaration; schema admission does not establish the count's truth.
+    raw = card('1.4.1')
+    raw['added']['by']['model'] = 'none'
+    raw['added']['budget'] = {'model_calls': 7, 'http_requests': 3,
+                              'input_tokens': 11, 'output_tokens': 13}
+    assert not errors(raw)
+    assert raw['added']['budget']['model_calls'] == 7
+    assert (raw['added']['budget']['input_tokens'],
+            raw['added']['budget']['output_tokens']) == (11, 13)
+
+
+def test_no_model_converter_does_not_turn_partial_whole_card_counts_into_zero():
+    raw = card('1.4.1')
+    raw['added']['by']['model'] = 'none'
+    for key in ('model_calls', 'input_tokens', 'output_tokens'):
+        unknown(raw, key, 'partial_count')
+    assert not errors(raw)
+    assert all(raw['added']['budget'][key] is None
+               for key in ('model_calls', 'input_tokens', 'output_tokens'))
+    assert set(raw['added']['budget']['unknown_reasons'].values()) == {'partial_count'}
