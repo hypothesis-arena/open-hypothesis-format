@@ -17,7 +17,7 @@ A caller explicitly requests a profile. A missing requested component gives `REQ
 policy gives an unsupported-policy error. Input bytes remain available to their
 caller when evaluation refuses.
 
-[The context registry](companion-policies/context-3.json) selects OHF 1.4.1 from
+[The context registry](companion-policies/context-4.json) selects OHF 1.4.2 from
 the exact source snapshot named in its `commit` member. It lists the raw byte hashes and sizes
 of the schema, catalogue, mapping, profiles, gap policy, logical types and validator
 sources. These bytes are verified before use. A caller's hash label is insufficient.

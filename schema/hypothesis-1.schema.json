@@ -4669,22 +4669,50 @@
                   ]
                 },
                 "uncertainties": {
-                  "$ref": "#/$defs/added%3Acore.uncertainties%5B%5D"
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/added%3Acore.uncertainties%5B%5D"
+                    },
+                    {
+                      "$ref": "#/$defs/added%3Acore.uncertainties%5B%5D%3Achildren"
+                    }
+                  ]
                 },
                 "alternative_explanations": {
-                  "$ref": "#/$defs/added%3Acore.alternative_explanations%5B%5D"
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/added%3Acore.alternative_explanations%5B%5D"
+                    },
+                    {
+                      "$ref": "#/$defs/added%3Acore.alternative_explanations%5B%5D%3Achildren"
+                    }
+                  ]
                 },
                 "base_rate": {
                   "$ref": "#/$defs/extended%3Aadded%3Acore.base_rate"
                 },
                 "explains": {
-                  "$ref": "#/$defs/added%3Acore.explains%5B%5D"
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/added%3Acore.explains%5B%5D"
+                    },
+                    {
+                      "$ref": "#/$defs/added%3Acore.explains%5B%5D%3Achildren"
+                    }
+                  ]
                 },
                 "reinterprets": {
                   "$ref": "#/$defs/added%3Acore.reinterprets%5B%5D"
                 },
                 "opens": {
-                  "$ref": "#/$defs/added%3Acore.opens%5B%5D"
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/added%3Acore.opens%5B%5D"
+                    },
+                    {
+                      "$ref": "#/$defs/added%3Acore.opens%5B%5D%3Achildren"
+                    }
+                  ]
                 },
                 "testability": {
                   "$ref": "#/$defs/added%3Acore.testability"
@@ -13709,6 +13737,74 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "standard_version": {
+            "const": "1.4"
+          },
+          "added": {
+            "properties": {
+              "by": {
+                "properties": {
+                  "standard_release": {
+                    "properties": {
+                      "version": {
+                        "enum": [
+                          "1.4.2"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "version"
+                    ]
+                  }
+                },
+                "required": [
+                  "standard_release"
+                ]
+              }
+            },
+            "required": [
+              "by"
+            ]
+          }
+        },
+        "required": [
+          "standard_version",
+          "added"
+        ]
+      },
+      "then": true,
+      "else": {
+        "properties": {
+          "added": {
+            "properties": {
+              "layers": {
+                "properties": {
+                  "core": {
+                    "properties": {
+                      "uncertainties": {
+                        "$ref": "#/$defs/added%3Acore.uncertainties%5B%5D"
+                      },
+                      "alternative_explanations": {
+                        "$ref": "#/$defs/added%3Acore.alternative_explanations%5B%5D"
+                      },
+                      "opens": {
+                        "$ref": "#/$defs/added%3Acore.opens%5B%5D"
+                      },
+                      "explains": {
+                        "$ref": "#/$defs/added%3Acore.explains%5B%5D"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -19979,6 +20075,329 @@
         "count_origin_unestablished",
         "not_applicable_no_language_model"
       ]
+    },
+    "added:core.uncertainties[]:children": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "target_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "consequence": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "resolution_test_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "assessment_status": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "src"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "added:core.alternative_explanations[]:children": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_or_ref": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "literal"
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "reference"
+                      },
+                      "ref": {
+                        "$ref": "#/$defs/reference"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "ref"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "shared_observation_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/reference"
+                },
+                "minItems": 0
+              },
+              "distinguishing_prediction_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/reference"
+                },
+                "minItems": 0
+              },
+              "unresolved_reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "claim_or_ref",
+              "src"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "added:core.opens[]:children": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "new_question": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "why_not_askable_today": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "enabling_method": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "atom_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "new_question",
+              "why_not_askable_today",
+              "atom_refs",
+              "src"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "added:core.explains[]:children": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "observation_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "status": {
+                "enum": [
+                  "unexplained",
+                  "contested",
+                  "explained_by_rival",
+                  "explained"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "direct",
+                  "consequence"
+                ]
+              },
+              "rival_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "atom_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "prediction_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "observation",
+              "status",
+              "mode",
+              "src"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "atom_refs"
+                ]
+              },
+              {
+                "required": [
+                  "prediction_refs"
+                ]
+              }
+            ],
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "explained_by_rival"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rival_ref"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "rival_ref"
+                ]
+              }
+            }
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
     }
   }
 }

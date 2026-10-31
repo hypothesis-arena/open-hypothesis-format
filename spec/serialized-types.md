@@ -2893,6 +2893,393 @@ Representation: Use Form 1.
 Applicability: Applies wherever this contract is selected; using fields state their applicability.
 - Using fields: [`budget.unknown_reasons.http_requests`][r6493689f], [`budget.unknown_reasons.input_tokens`][rb31fe366], [`budget.unknown_reasons.model_calls`][rc389e8b5], [`budget.unknown_reasons.output_tokens`][r9d9caf24].
 
+<a id="contract-65fc8171f9ed0fd0"></a>
+
+## Field `type:added:core.uncertainties[]:children/value`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`.
+- Form 2: type "object"; members `assessment_status`, `consequence`, `id`, `kind`, `question`, `resolution_test_ref`, `src`, `target_ref`; required `id`, `question`, `src`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.uncertainties[]:children](serialized-types.md#contract-792af9e0a1edfa8f).
+- Using fields: [`added: added.core.uncertainties`][rce21d76a].
+
+<a id="contract-1de8f1f5db130aec"></a>
+
+## Field `type:added:core.uncertainties[]:children:value[]/id`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.uncertainties[]:children](serialized-types.md#contract-792af9e0a1edfa8f).
+- Using fields: [`core.uncertainties.id`][r8296628e].
+
+<a id="contract-bca24bc6675b958c"></a>
+
+## Field `type:added:core.uncertainties[]:children:value[]/question`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.uncertainties[]:children](serialized-types.md#contract-792af9e0a1edfa8f).
+- Using fields: [`core.uncertainties.question`][raf4ab4da].
+
+<a id="contract-9683dc5ff1bc9f4d"></a>
+
+## Field `type:added:core.uncertainties[]:children:value[]/src`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.uncertainties[]:children](serialized-types.md#contract-792af9e0a1edfa8f).
+- Using fields: [`added: added.core.uncertainties`][rce21d76a].
+
+<a id="contract-707d105627d19a8c"></a>
+
+## Field `type:added:core.alternative_explanations[]:children/value`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`.
+- Form 2: type "object"; members `claim_or_ref`, `distinguishing_prediction_refs`, `id`, `shared_observation_refs`, `src`, `unresolved_reason`; required `claim_or_ref`, `src`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`added: added.core.alternative_explanations`][r4eb1a5db].
+
+<a id="contract-6d55163f68daed7e"></a>
+
+## Field `type:added:core.alternative_explanations[]:children:value[]/claim_or_ref`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: oneOf [Form 2, Form 3].
+- Form 2: type "object"; members `kind`, `text`; required `kind`, `text`; `kind` equals `"literal"`; additional properties forbidden.
+- Form 3: type "object"; members `kind`, `ref`; required `kind`, `ref`; `kind` equals `"reference"`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`core.alternative_explanations.claim_or_ref`][rbf924606].
+
+<a id="contract-d01fd292c99ff62c"></a>
+
+## Field `type:added:core.alternative_explanations[]:children:value[]/src`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`added: added.core.alternative_explanations`][r4eb1a5db].
+
+<a id="contract-52c8ad971bb4162e"></a>
+
+## Field `type:added:core.alternative_explanations[]:children:value[].claim_or_ref/kind`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1 or Form 2.
+- Form 1: const "literal".
+- Form 2: const "reference".
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`alternative_explanations.claim_or_ref.kind`][r4df70336].
+
+<a id="contract-ae8f92e595e47adb"></a>
+
+## Field `type:added:core.alternative_explanations[]:children:value[].claim_or_ref/text`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`alternative_explanations.claim_or_ref.text`][rd05da540].
+
+<a id="contract-34af3eaa6e29aa9c"></a>
+
+## Field `type:added:core.alternative_explanations[]:children:value[].claim_or_ref/ref`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.alternative_explanations[]:children](serialized-types.md#contract-885ec0c94f441146).
+- Using fields: [`alternative_explanations.claim_or_ref.ref`][r2447f800].
+
+<a id="contract-f4de5dc85cae9e9e"></a>
+
+## Field `type:added:core.explains[]:children/value`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`.
+- Form 2: type "object"; members `atom_refs`, `id`, `mode`, `observation`, `observation_ref`, `prediction_refs`, `rival_ref`, `src`, `status`; required `id`, `mode`, `observation`, `src`, `status`; `mode` is one of `"direct"`, `"consequence"`; `status` is one of `"unexplained"`, `"contested"`, `"explained_by_rival"`, `"explained"`; anyOf [Form 3, Form 4]; then Form 5 when [if `this record.status` is present, it equals `"explained_by_rival"`]; else Form 6 unless [if `this record.status` is present, it equals `"explained_by_rival"`]; additional properties forbidden.
+- Form 3: required `atom_refs`.
+- Form 4: required `prediction_refs`.
+- Form 5: required `rival_ref`.
+- Form 6: not Form 5.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`added: added.core.explains`][r7ebfb159].
+
+<a id="contract-5d32fe6629d6363e"></a>
+
+## Field `type:added:core.explains[]:children:value[]/id`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.id`][rf9e63d13].
+
+<a id="contract-6005e9aadc0fc8d9"></a>
+
+## Field `type:added:core.explains[]:children:value[]/observation`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.observation`][rc02d206a].
+
+<a id="contract-71c465754e8a7f15"></a>
+
+## Field `type:added:core.explains[]:children:value[]/status`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: enum ["unexplained","contested","explained_by_rival","explained"].
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.status`][ra17df375].
+
+<a id="contract-a960e82f0fd4084b"></a>
+
+## Field `type:added:core.explains[]:children:value[]/mode`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: enum ["direct","consequence"].
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.mode`][re9dac243].
+
+<a id="contract-019c94aecd9547cb"></a>
+
+## Field `type:added:core.explains[]:children:value[]/src`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`added: added.core.explains`][r7ebfb159].
+
+<a id="contract-d1a09dc23752903a"></a>
+
+## Field `type:added:core.explains[]:children:value[]/atom_refs`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`; uniqueItems `true`.
+- Form 2: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.atom_refs`][r50cfa1c4].
+
+<a id="contract-c03288c7b6096712"></a>
+
+## Field `type:added:core.explains[]:children:value[]/prediction_refs`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`; uniqueItems `true`.
+- Form 2: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.prediction_refs`][rd4a5d8df].
+
+<a id="contract-e0422aab6e83ddee"></a>
+
+## Field `type:added:core.explains[]:children:value[]/rival_ref`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: the [$defs/reference](serialized-types.md#contract-fcabd8185281480c) representation.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.explains[]:children](serialized-types.md#contract-1b2f65f7e69c552c).
+- Using fields: [`core.explains.rival_ref`][r5caf4c5c].
+
+<a id="contract-087bac279d94c80a"></a>
+
+## Field `type:added:core.opens[]:children/value`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`.
+- Form 2: type "object"; members `atom_refs`, `enabling_method`, `id`, `new_question`, `src`, `why_not_askable_today`; required `atom_refs`, `id`, `new_question`, `src`, `why_not_askable_today`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`added: added.core.opens`][r81fba494].
+
+<a id="contract-4614ed494fc39e0f"></a>
+
+## Field `type:added:core.opens[]:children:value[]/id`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`core.opens.id`][rf06dbd97].
+
+<a id="contract-7c5c6bd8ef8085d6"></a>
+
+## Field `type:added:core.opens[]:children:value[]/new_question`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`core.opens.new_question`][r42b63854].
+
+<a id="contract-5e3f56d2a69e26bc"></a>
+
+## Field `type:added:core.opens[]:children:value[]/why_not_askable_today`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`core.opens.why_not_askable_today`][rf5c7232d].
+
+<a id="contract-19666f9fcd2f1b3e"></a>
+
+## Field `type:added:core.opens[]:children:value[]/atom_refs`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "array"; items Form 2; minItems `1`; uniqueItems `true`.
+- Form 2: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`core.opens.atom_refs`][r7cc11262].
+
+<a id="contract-f92b1b77602955b8"></a>
+
+## Field `type:added:core.opens[]:children:value[]/src`
+
+Meaning: The selected core list form retains its existing record meaning. The child-only form requires its own source on every record and forbids a parent source or assessment; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "string"; minLength `1`; pattern `"\\S"`.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Member forms: [type:$defs/added:core.opens[]:children](serialized-types.md#contract-ef4885b922dee994).
+- Using fields: [`added: added.core.opens`][r81fba494].
+
+<a id="contract-792af9e0a1edfa8f"></a>
+
+## Type `type:$defs/added:core.uncertainties[]:children`
+
+Meaning: Child-only added uncertainties list: a nonempty value-only record array, every record with its own valid resolved source, without a parent passage claim or assessment. Requires the explicit known 1.4.2 release selector; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "object"; members `value`; required `value`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Using fields: [`added: added.core.uncertainties`][rce21d76a].
+
+<a id="contract-885ec0c94f441146"></a>
+
+## Type `type:$defs/added:core.alternative_explanations[]:children`
+
+Meaning: Child-only added alternative_explanations list: a nonempty value-only record array, every record with its own valid resolved source, without a parent passage claim or assessment. Requires the explicit known 1.4.2 release selector; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "object"; members `value`; required `value`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Using fields: [`added: added.core.alternative_explanations`][r4eb1a5db].
+
+<a id="contract-1b2f65f7e69c552c"></a>
+
+## Type `type:$defs/added:core.explains[]:children`
+
+Meaning: Child-only added explains list: a nonempty value-only record array, every record with its own valid resolved source, without a parent passage claim or assessment. Requires the explicit known 1.4.2 release selector; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "object"; members `value`; required `value`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Using fields: [`added: added.core.explains`][r7ebfb159].
+
+<a id="contract-ef4885b922dee994"></a>
+
+## Type `type:$defs/added:core.opens[]:children`
+
+Meaning: Child-only added opens list: a nonempty value-only record array, every record with its own valid resolved source, without a parent passage claim or assessment. Requires the explicit known 1.4.2 release selector; see [Child-sourced core lists](README.md#child-sourced-core-lists).
+
+Representation: Use Form 1.
+- Form 1: type "object"; members `value`; required `value`; additional properties forbidden.
+
+Applicability: Applies wherever this contract is selected; using fields state their applicability.
+- Using fields: [`added: added.core.opens`][r81fba494].
+
 ## Link index
 
 [r00704707]: serialized-uses.md#contract-00704707a32d9d04
@@ -3005,6 +3392,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r4284eef5]: serialized-uses.md#contract-4284eef5501ccbe3
 [r42ab80c5]: serialized-scientific-fields.md#contract-42ab80c5b940f54a
 [r42abe999]: serialized-uses.md#contract-42abe9992805e1b2
+[r42b63854]: serialized-scientific-fields.md#contract-42b63854adada601
 [r434fabbb]: serialized-uses.md#contract-434fabbbafdbec4b
 [r46e3a951]: serialized-uses.md#contract-46e3a951915ff4c6
 [r46e3c7b3]: serialized-uses.md#contract-46e3c7b3f407e795
@@ -3020,12 +3408,14 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r4cec09ab]: serialized-uses.md#contract-4cec09ab9da1cec0
 [r4d161d65]: serialized-uses.md#contract-4d161d65489ffb3d
 [r4d36ba21]: serialized-scientific-fields.md#contract-4d36ba21ea4d5361
+[r4df70336]: serialized-scientific-fields.md#contract-4df703366186b923
 [r4eb1a5db]: serialized-uses.md#contract-4eb1a5dbc9a8ee6c
 [r4f43adde]: serialized-uses.md#contract-4f43adde52ac98f8
 [r4f72dfdc]: serialized-uses.md#contract-4f72dfdc0f8023f2
 [r4ff23520]: serialized-uses.md#contract-4ff2352077358103
 [r502f7cf8]: serialized-uses.md#contract-502f7cf85fdb1f11
 [r503758b6]: serialized-uses.md#contract-503758b6b9e8dc13
+[r50cfa1c4]: serialized-scientific-fields.md#contract-50cfa1c45cc7be4a
 [r50d5aed1]: serialized-uses.md#contract-50d5aed17a17c496
 [r51b0135b]: serialized-uses.md#contract-51b0135baeb5c089
 [r52b6009c]: serialized-uses.md#contract-52b6009ccdc6258e
@@ -3100,6 +3490,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r797ce0a7]: serialized-uses.md#contract-797ce0a70b5a0ff4
 [r7bbc68d0]: serialized-uses.md#contract-7bbc68d023fc6a37
 [r7c1796d5]: serialized-uses.md#contract-7c1796d5945a4058
+[r7cc11262]: serialized-scientific-fields.md#contract-7cc1126298940be6
 [r7d17c823]: serialized-uses.md#contract-7d17c823a6a57af0
 [r7e103fd0]: serialized-uses.md#contract-7e103fd053de734d
 [r7e82f561]: serialized-scientific-fields.md#contract-7e82f561954e5373
@@ -3111,6 +3502,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [r811a1548]: serialized-uses.md#contract-811a1548549b8e43
 [r817d70ce]: serialized-uses.md#contract-817d70cebbeff55a
 [r81fba494]: serialized-uses.md#contract-81fba494c677efad
+[r8296628e]: serialized-scientific-fields.md#contract-8296628ecceba309
 [r83900c62]: serialized-uses.md#contract-83900c625e66024b
 [r83bbb45e]: serialized-uses.md#contract-83bbb45e83cc3cf4
 [r844f45e8]: serialized-uses.md#contract-844f45e81d9a23c0
@@ -3165,6 +3557,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [ra0fe4ad6]: serialized-scientific-fields.md#contract-a0fe4ad63a4aefc9
 [ra1367499]: serialized-fields.md#contract-a1367499bded2510
 [ra163528f]: serialized-uses.md#contract-a163528f51583eef
+[ra17df375]: serialized-scientific-fields.md#contract-a17df3751ac21f4b
 [ra193e83f]: serialized-uses.md#contract-a193e83fea4d9476
 [ra21b760c]: serialized-uses.md#contract-a21b760c00c5697b
 [ra3973029]: serialized-uses.md#contract-a39730299ea0dd4f
@@ -3188,6 +3581,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rae2f16b8]: serialized-uses.md#contract-ae2f16b81db95db7
 [rae5a8ebd]: serialized-uses.md#contract-ae5a8ebd93f423c5
 [raea12432]: serialized-uses.md#contract-aea12432eadb02bf
+[raf4ab4da]: serialized-scientific-fields.md#contract-af4ab4da3d626fa0
 [rafcf02ec]: serialized-uses.md#contract-afcf02ec698bec74
 [rb0949681]: serialized-uses.md#contract-b094968162ed1450
 [rb0a83226]: serialized-uses.md#contract-b0a83226c075a297
@@ -3214,6 +3608,8 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rbe3b125f]: serialized-uses.md#contract-be3b125fddf57255
 [rbe906830]: serialized-uses.md#contract-be906830f54043a7
 [rbf403e3b]: serialized-uses.md#contract-bf403e3b87cbb548
+[rbf924606]: serialized-scientific-fields.md#contract-bf9246063608c431
+[rc02d206a]: serialized-scientific-fields.md#contract-c02d206a9c33f0f4
 [rc0670a59]: serialized-uses.md#contract-c0670a597cb62a92
 [rc16d44b8]: serialized-uses.md#contract-c16d44b8e5ab636b
 [rc2db5ad3]: serialized-uses.md#contract-c2db5ad3165c6bfb
@@ -3233,8 +3629,10 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rce21d76a]: serialized-uses.md#contract-ce21d76abb5dc181
 [rcf93377c]: serialized-scientific-fields.md#contract-cf93377cdf8957cc
 [rd02e1cf4]: serialized-uses.md#contract-d02e1cf4cc4f8743
+[rd05da540]: serialized-scientific-fields.md#contract-d05da5402e65ef0b
 [rd183da1e]: serialized-uses.md#contract-d183da1ef313ec04
 [rd426ca4a]: serialized-uses.md#contract-d426ca4a85af70ab
+[rd4a5d8df]: serialized-scientific-fields.md#contract-d4a5d8df21ec07f6
 [rd664e4ce]: serialized-uses.md#contract-d664e4ce47657ae4
 [rd6effd0c]: serialized-uses.md#contract-d6effd0cd2f20b96
 [rd72c2226]: serialized-uses.md#contract-d72c2226c05e2558
@@ -3268,6 +3666,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [re8d4e327]: serialized-uses.md#contract-e8d4e327339c67be
 [re915d380]: serialized-uses.md#contract-e915d380ccf093b5
 [re9b46a83]: serialized-uses.md#contract-e9b46a8315a6fa55
+[re9dac243]: serialized-scientific-fields.md#contract-e9dac24311b3ef54
 [rea6f96b6]: serialized-uses.md#contract-ea6f96b62a10fce0
 [reb60823a]: serialized-uses.md#contract-eb60823a785603c0
 [rebef7f3d]: serialized-uses.md#contract-ebef7f3d0ce11b44
@@ -3277,6 +3676,7 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [ree9f2378]: serialized-scientific-fields.md#contract-ee9f2378599c75a0
 [ref928399]: serialized-uses.md#contract-ef928399db410f53
 [refac0341]: serialized-uses.md#contract-efac0341881ccd28
+[rf06dbd97]: serialized-scientific-fields.md#contract-f06dbd973acd368a
 [rf0ab970d]: serialized-uses.md#contract-f0ab970d7914bf17
 [rf0f7f91a]: serialized-uses.md#contract-f0f7f91abfaa2eaa
 [rf1e132f2]: serialized-uses.md#contract-f1e132f2bc911ecd
@@ -3287,8 +3687,10 @@ Applicability: Applies wherever this contract is selected; using fields state th
 [rf3a2c1c3]: serialized-uses.md#contract-f3a2c1c31b66e4f2
 [rf4c2f8a0]: serialized-uses.md#contract-f4c2f8a0b2924fba
 [rf52a2fd4]: serialized-uses.md#contract-f52a2fd4d94aabcc
+[rf5c7232d]: serialized-scientific-fields.md#contract-f5c7232d27dc9f33
 [rf67b203c]: serialized-uses.md#contract-f67b203c8426539a
 [rf73fa9e2]: serialized-uses.md#contract-f73fa9e2cf16371a
+[rf9e63d13]: serialized-scientific-fields.md#contract-f9e63d13c448b304
 [rfa749201]: serialized-uses.md#contract-fa749201239ed641
 [rfb3cd935]: serialized-scientific-fields.md#contract-fb3cd935a98ad4c5
 [rfd548984]: serialized-scientific-fields.md#contract-fd54898404e3fe2d

@@ -2554,3 +2554,7 @@ Reference to the comparison context binding the pool, criterion version and prot
 Type: `Reference`. Vocabulary: OHF pool / versioned criterion / protocol context. Basis: `ohf`. Class: `system`. Check: `card`.
 
 Example value: pool-example / criterion@1 / protocol@1
+
+### Child-only added core list form
+
+For `core.uncertainties`, `core.alternative_explanations`, `core.opens` and `core.explains`, see [Child-sourced core lists](README.md#child-sourced-core-lists) for the explicit known 1.4.2 selector, required sources on every element, forbidden parent assessment, and retained parent-source form. This does not change the author-zone records or the scientific meanings of the fields.
