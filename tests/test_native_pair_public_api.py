@@ -163,3 +163,44 @@ def test_ci_preflight_selects_the_same_bound_successor_records(snapshots, monkey
     monkeypatch.setattr(module.subprocess, 'run', ancestor)
     heads, result = module.verify(standard, extractor, commit)
     assert result['pair'] == heads and result['rules_sha256'] == rules
+
+def test_public_contract_selection_matches_repository_release_and_native_selector():
+    from tests.test_association_selection import load_helper
+
+    root = Path(__file__).resolve().parents[1]
+    release = (root / 'VERSION').read_text().strip()
+    selected = json.loads((root / load_helper().MANIFEST).read_bytes())
+    definition = json.loads((root / 'spec/renderer-profiles/native-relational-3.json').read_bytes())
+    contract = json.loads((root / MANIFEST).read_bytes())
+    assert contract['standard']['version'] == release
+    assert definition['standard_release'] == release == selected['standard']['version']
+    canonical = json.dumps(definition, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+    assert contract['selector'] == selected['selector']
+    assert contract['selector']['definition_sha256'] == sha(canonical)
+    # This also checks the constructor default, rather than supplying a self-consistent override.
+    assert Validator(lambda *args: None).MANIFEST == MANIFEST
+
+
+@pytest.mark.parametrize('field', ['manifest_version', 'VERSION'])
+def test_public_snapshot_refuses_retained_release_before_profile_validation(snapshots, field):
+    standard, extractor, commit, rules, manifest, dirty, reader = snapshots
+    if field == 'manifest_version':
+        manifest['standard']['version'] = '1.4.0'
+    else:
+        # One semantic mutation; rebind its digest closure to reach the version guard.
+        sf, ef = reader.files[standard], reader.files[extractor]
+        sf['VERSION'] = b'1.4.0\n'
+        (standard / 'VERSION').write_bytes(sf['VERSION'])
+        manifest['standard']['files']['VERSION'] = sha(sf['VERSION'])
+        deps = 'references/native-profile-dependencies-3.json'
+        ef[deps] = reader.wire({'standard_commit': commit,
+                               'files': manifest['standard']['files']})
+        (extractor / deps).write_bytes(ef[deps])
+        manifest['extractor']['files'][deps] = sha(ef[deps])
+        manifest['extractor']['rules_sha256'] = Validator(reader).rules_hash(
+            extractor, manifest['extractor']['commit'])
+    raw = reader.wire(manifest)
+    reader.files[standard][MANIFEST] = raw
+    (standard / MANIFEST).write_bytes(raw)
+    with pytest.raises(PairError, match='^standard version differs$'):
+        Validator(reader).verify(standard, extractor, commit)

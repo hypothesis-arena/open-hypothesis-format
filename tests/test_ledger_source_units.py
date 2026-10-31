@@ -116,3 +116,16 @@ def test_src_presence_is_not_a_truthiness_filter(kind):
     assert set(items) == {parent, parent + '/value/0'}
     assert items[parent + '/value/0']['src'] == ''
     assert items[parent]['value'] == wrapper['value']
+
+@pytest.mark.parametrize('pointer', [
+    '/added/layers/core/uncertainties/value/0',
+    '/added/layers/core/alternative_explanations/value/0',
+    '/added/layers/core/opens/value/0',
+    '/added/layers/core/explains/value/0',
+    '/added/layers/evidence/excluded/0',
+])
+@pytest.mark.parametrize('node', [{}, {'value': 'Invented unsourced value.'}])
+def test_direct_record_source_classification_requires_its_own_src(pointer, node):
+    # Production callers supply src before this predicate; pin its direct API too.
+    assert not check_ledger._own_source_record(pointer, node)
+    assert check_ledger._own_source_record(pointer, {**node, 'src': 'invented-source'})

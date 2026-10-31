@@ -247,3 +247,39 @@ def test_no_model_converter_does_not_turn_partial_whole_card_counts_into_zero():
     assert all(raw['added']['budget'][key] is None
                for key in ('model_calls', 'input_tokens', 'output_tokens'))
     assert set(raw['added']['budget']['unknown_reasons'].values()) == {'partial_count'}
+
+@pytest.mark.parametrize('key', COUNTERS)
+def test_unlisted_estimated_reason_refuses_at_every_total(key):
+    raw = unknown(card(), key, 'estimated')
+    found = errors(raw)
+    assert any(e.validator == 'enum'
+               and list(e.absolute_path) == ['added', 'budget', 'unknown_reasons', key]
+               for e in found)
+
+
+def test_budget_reason_enum_matches_both_normative_tables():
+    import re
+
+    text = (ROOT / 'spec/README.md').read_text()
+    accounting = text.split('## Budget accounting\n', 1)[1].split('\n## ', 1)[0]
+    table = re.findall(r'^\|\s*`([^`]+)`\s*\|', accounting, re.M)
+    types = (ROOT / 'spec/serialized-types.md').read_text()
+    entry = types.split('## Type `type:$defs/BudgetNullReason`\n', 1)[1].split('\n## ', 1)[0]
+    forms = re.findall(r'\benum (\[[^\n]+?\])\.', entry)
+    assert len(forms) == 1
+    serialized = json.loads(forms[0])
+    schema = SCHEMA['$defs']['BudgetNullReason']['enum']
+    assert table and len(table) == len(set(table))
+    assert len(schema) == len(set(schema))
+    assert len(serialized) == len(set(serialized))
+    assert set(schema) == set(table) == set(serialized)
+
+
+def test_known_totals_require_empty_reason_object_to_be_omitted():
+    raw = card('1.4.1')
+    assert not errors(raw)
+    raw['added']['budget']['unknown_reasons'] = {}
+    found = errors(raw)
+    assert any(e.validator == 'minProperties'
+               and list(e.absolute_path) == ['added', 'budget', 'unknown_reasons']
+               for e in found)
