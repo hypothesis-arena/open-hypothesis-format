@@ -690,17 +690,15 @@ def input_errors(card):
                         key=lambda error: (tuple(str(x) for x in error.absolute_path), error.message))
     except RecursionError:
         return [issue('REF_INPUT_NESTING', '/', 'Input nesting exceeds the supported parser/validator depth')]
-    return [issue('REF_INPUT_SCHEMA',
+    schema_errors = [issue('REF_INPUT_SCHEMA',
                   '/' + '/'.join(str(x).replace('~', '~0').replace('/', '~1')
                                  for x in error.absolute_path), error.message)
             for error in errors]
+    return schema_errors or source_mode_errors(card)
 
 
 def check(card, taxa=None, release=None, licences=None):
     errors = input_errors(card)
-    if errors:
-        return refusal(errors)
-    errors = source_mode_errors(card)
     if errors:
         return refusal(errors)
     return _check_admitted(card, taxa, release, licences)
