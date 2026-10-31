@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
-MANIFEST = "spec/renderer-profile-associations/native-relational-3.json"
+MANIFEST = "spec/renderer-profile-associations/native-relational-4.json"
 BATCHES = ["driver", "schema-context", "proofs-history", "types-loader", "epoch2", "io", "scenario"]
 
 

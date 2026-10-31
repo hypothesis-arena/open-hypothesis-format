@@ -6,8 +6,8 @@ from types import SimpleNamespace
 from tests.test_native_pair_public_api import snapshots
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT = 'spec/renderer-profile-associations/native-relational-3.json'
-RETAINED = 'spec/renderer-profile-associations/native-relational-2.json'
+CURRENT = 'spec/renderer-profile-associations/native-relational-4.json'
+RETAINED = 'spec/renderer-profile-associations/native-relational-3.json'
 
 
 def load_helper():
@@ -18,7 +18,7 @@ def load_helper():
     return module
 
 
-def test_new_context_selects_association3_with_retained_association2_present(snapshots, monkeypatch):
+def test_new_context_selects_association4_with_retained_association3_present(snapshots, monkeypatch):
     standard, extractor, commit, rules, manifest, dirty, reader = snapshots
     helper = load_helper()
     manifest['standard']['repository'] = 'ol/open-hypothesis-format'

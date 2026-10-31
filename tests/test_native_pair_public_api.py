@@ -173,11 +173,9 @@ def test_public_contract_selection_matches_repository_release_and_native_selecto
     definition = json.loads((root / 'spec/renderer-profiles/native-relational-4.json').read_bytes())
     contract = json.loads((root / MANIFEST).read_bytes())
     assert contract['standard']['version'] == release
-    assert definition['standard_release'] == release
-    # This source candidate retains association3 until the coordinated E successor.
-    assert selected['standard']['version'] == '1.4.1'
+    assert definition['standard_release'] == release == selected['standard']['version']
     canonical = json.dumps(definition, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
-    assert selected['selector'] != contract['selector']  # retained association is not a new pair claim
+    assert selected['selector'] == contract['selector']
     assert contract['selector']['definition_sha256'] == sha(canonical)
     # This also checks the constructor default, rather than supplying a self-consistent override.
     assert Validator(lambda *args: None).MANIFEST == MANIFEST
