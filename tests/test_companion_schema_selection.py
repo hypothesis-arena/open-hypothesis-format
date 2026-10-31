@@ -25,14 +25,14 @@ def test_retained_context_schema_admits_saved_original():
 
 def test_successor_context_schema_admits_saved_successor():
     schema = envelope_schema()
-    assert not list(Draft202012Validator(schema).iter_errors(load(FIXTURES / 'envelope-3.json')))
+    assert not list(Draft202012Validator(schema).iter_errors(load(FIXTURES / 'envelope-4.json')))
 
 
 def test_context_explicitly_selects_exact_schema_bytes():
     raw = (ROOT / REGISTRY_PATH).read_bytes()
     assert raw_digest(raw) == Context.from_repo().identity['registry_sha256']
     record = json.loads(raw)['envelope_schema']
-    assert record['path'] == 'schema/companion-envelope-3.schema.json'
+    assert record['path'] == 'schema/companion-envelope-4.schema.json'
     supplied = (ROOT / record['path']).read_bytes()
     assert (raw_digest(supplied), len(supplied)) == (record['sha256'], record['bytes'])
     Draft202012Validator.check_schema(json.loads(supplied))
@@ -41,10 +41,10 @@ def test_context_explicitly_selects_exact_schema_bytes():
 @pytest.mark.parametrize('schema_name,envelope_name,expected', [
     ('companion-envelope-1.schema.json', 'envelope-2.json', {'commit'}),
     ('companion-envelope-2.schema.json', 'envelope.json', {'commit'}),
-    ('companion-envelope-1.schema.json', 'envelope-3.json', {'commit', 'release'}),
-    ('companion-envelope-2.schema.json', 'envelope-3.json', {'commit', 'release'}),
-    ('companion-envelope-3.schema.json', 'envelope.json', {'commit', 'release'}),
-    ('companion-envelope-3.schema.json', 'envelope-2.json', {'commit', 'release'}),
+    ('companion-envelope-1.schema.json', 'envelope-4.json', {'commit', 'release'}),
+    ('companion-envelope-2.schema.json', 'envelope-4.json', {'commit', 'release'}),
+    ('companion-envelope-4.schema.json', 'envelope.json', {'commit', 'release'}),
+    ('companion-envelope-4.schema.json', 'envelope-2.json', {'commit', 'release'}),
 ])
 def test_wrong_context_refuses_at_the_commit_constraint(schema_name, envelope_name, expected):
     schema = load(ROOT / 'schema' / schema_name)
@@ -76,7 +76,7 @@ def public_selection():
     identity = {'release': registry['release'], 'commit': registry['commit'],
                 'registry_sha256': raw_digest(raw),
                 'sources': {k: r['sha256'] for k, r in registry['source_files'].items()}}
-    envelope = load(FIXTURES / 'envelope-3.json')
+    envelope = load(FIXTURES / 'envelope-4.json')
     envelope['validation_context'] = identity
     return inputs, json.loads(supplied), envelope
 
@@ -89,7 +89,7 @@ def test_public_context_selects_its_exact_schema_derivative():
     original['properties']['validation_context']['properties']['release']['const'] = 'public-inputs@1'
     original['properties']['validation_context']['properties']['commit']['const'] = None
     assert json.dumps(schema, sort_keys=True) == json.dumps(original, sort_keys=True)
-    entry = inputs.artifacts['schema/companion-envelope-3.schema.json']
+    entry = inputs.artifacts['schema/companion-envelope-4.schema.json']
     assert entry['origin']['source_sha256'] == raw_digest((ROOT / entry['origin']['source_path']).read_bytes())
     assert entry['origin']['replacements'].keys() == {
         '/properties/validation_context/properties/release/const',
@@ -102,7 +102,7 @@ def test_public_and_private_contexts_cannot_substitute_for_each_other(wrong_sche
     if wrong_schema == 'private':
         schema, envelope = envelope_schema(), public_envelope
     else:
-        schema, envelope = public_schema, load(FIXTURES / 'envelope-3.json')
+        schema, envelope = public_schema, load(FIXTURES / 'envelope-4.json')
     errors = list(Draft202012Validator(schema).iter_errors(envelope))
     assert {tuple(e.absolute_path) for e in errors} == {
         ('validation_context', 'release'), ('validation_context', 'commit')}
@@ -116,9 +116,9 @@ def test_retained_second_context_keeps_its_saved_positive():
 
 def test_new_context_cannot_use_retained_schema_with_consistently_rehashed_pin():
     registry = load(ROOT / REGISTRY_PATH)
-    assert registry['envelope_schema']['path'] == 'schema/companion-envelope-3.schema.json'
+    assert registry['envelope_schema']['path'] == 'schema/companion-envelope-4.schema.json'
     retained = load(ROOT / 'schema/companion-envelope-2.schema.json')
-    current = load(FIXTURES / 'envelope-3.json')
+    current = load(FIXTURES / 'envelope-4.json')
     found = list(Draft202012Validator(retained).iter_errors(current))
     assert {tuple(error.absolute_path) for error in found} == {('validation_context', 'release'), ('validation_context', 'commit')}
     assert all(error.validator == 'const' for error in found)

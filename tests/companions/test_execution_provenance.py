@@ -621,12 +621,12 @@ def test_provenance_alias_ids_for_identical_immutable_bytes_refuse():
 
 
 def test_saved_execution_fixture_verifies_and_retains_card_and_declaration_bytes():
-    wire = (HERE/'execution-envelope-3.json').read_bytes()
+    wire = (HERE/'execution-envelope-4.json').read_bytes()
     artifacts = {'card':(HERE/'card.json').read_bytes(),
                  'declarations':(HERE/'execution-declarations.json').read_bytes()}
     from tests.companions.fixtures import context
-    assert companion.verify_report((HERE/'execution-report-3.json').read_bytes(), wire, artifacts,
+    assert companion.verify_report((HERE/'execution-report-4.json').read_bytes(), wire, artifacts,
                                    context(), required_profile=execution.PROFILE)
     for ident, raw in artifacts.items():
-        assert companion.source_bytes((HERE/'execution-report-3.json').read_bytes(), wire, artifacts,
+        assert companion.source_bytes((HERE/'execution-report-4.json').read_bytes(), wire, artifacts,
                                       context(), required_profile=execution.PROFILE, artifact_id=ident) == raw

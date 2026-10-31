@@ -36,8 +36,8 @@ def test_envelope_schema_checks_positive_and_missing_operation():
 def test_saved_fixture_uses_exact_disk_bytes_and_complete_diagnostic():
     fixture = ROOT / 'tests/companions/fixtures'
     artifacts = {k: (fixture / (k + '.json')).read_bytes() for k in ('card', 'declarations')}
-    wire = (fixture / 'envelope-3.json').read_bytes()
-    assert verify_report((fixture / 'report-3.json').read_bytes(), wire, artifacts, context(), required_profile=PROFILE)
+    wire = (fixture / 'envelope-4.json').read_bytes()
+    assert verify_report((fixture / 'report-4.json').read_bytes(), wire, artifacts, context(), required_profile=PROFILE)
     inventory = json.loads((fixture / 'size-inventory.json').read_bytes())
     layout = next(r for r in inventory['layouts'] if r['id'] == 'invented-coverage')
     assert layout['distinct_retained_bytes'] == sum(len(x) for x in artifacts.values())
@@ -126,7 +126,7 @@ def test_other_companion_roles_are_unsupported_without_denominator_union(profile
 
 def test_cli_check_pack_import_and_structured_refusal(tmp_path):
     env, artifacts, ctx = bundle()
-    wire = tmp_path / 'envelope-3.json'; wire.write_bytes(canonical(env))
+    wire = tmp_path / 'envelope-4.json'; wire.write_bytes(canonical(env))
     args = []
     for ident, raw in artifacts.items():
         file = tmp_path / (ident + '.json'); file.write_bytes(raw)

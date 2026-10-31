@@ -581,10 +581,10 @@ def test_saved_conflict_fixture_roundtrips_common_registry_and_raw_assertions():
     from tests.companions.fixtures import context
     from tools.companions.retention import export_bundle,import_bundle
     p=Path(__file__).with_name('fixtures');ctx=context()
-    wire=(p/'dependence-envelope-3.json').read_bytes()
+    wire=(p/'dependence-envelope-4.json').read_bytes()
     artifacts={'snapshot':(p/'dependence-snapshot.json').read_bytes(),
                'dependence-declarations':(p/'dependence-declarations.json').read_bytes()}
-    saved=(p/'dependence-report-3.json').read_bytes()
+    saved=(p/'dependence-report-4.json').read_bytes()
     assert companion.verify_report(saved,wire,artifacts,ctx,required_profile=engine.PROFILE)
     component=codec.loads(saved)['components'][0];diag=component['diagnostics'][0]['diagnostic']
     assert diag['pair_status']=='conflicting' and len(diag['signals']['conflicts'])==2

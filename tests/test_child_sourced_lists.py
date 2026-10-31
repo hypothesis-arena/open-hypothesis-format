@@ -271,3 +271,43 @@ def test_d18_concrete_applicability_and_source_contracts_are_checked():
     for name in FIELDS:
         assert 'type:$defs/added:core.' + name + '[]:children' in text
     assert 'every record with its own valid resolved source' in text
+
+
+@pytest.mark.parametrize('kind', FIELDS)
+def test_full_reference_checker_accepts_the_new_mode_with_each_record_bound(kind):
+    raw, _, pointer = card(kind)
+    template = copy.deepcopy(raw['added']['integrity']['entailment'][0])
+    for item in own_items(raw, pointer):
+        record = copy.deepcopy(template)
+        record.update(pointer=item['pointer'], basis='src')
+        raw['added']['integrity']['entailment'].append(record)
+    result = check_refs.check(raw)
+    assert result['valid'], result['errors']
+
+
+def test_alternative_target_id_and_pointer_have_the_same_source_bound_referent():
+    raw, wrapper, pointer = card('alternative_explanations')
+    by_id = ledger.target_statement(raw, {'target_ref': 'a1'})
+    by_pointer = ledger.target_statement(raw, {'target_ref': {'kind': 'card', 'pointer': pointer + '/value/0'}})
+    assert by_id['targets']['added']['record'] == by_pointer['targets']['added']['record']
+    assert by_id['targets']['added']['record']['claim_or_ref'] == wrapper['value'][0]['claim_or_ref']
+
+
+@pytest.mark.parametrize('release', ['1.4.99', '1.5.0'])
+def test_full_admission_refuses_unknown_release_even_with_a_sourced_parent(release):
+    raw, _, _ = card(release=release, parent=True)
+    assert not errors(raw)
+    result = check_refs.check(raw)
+    assert not result['valid'] and any(row['code'] in ('REF_RELEASE_UNKNOWN','REF_RELEASE_VERSION') for row in result['errors'])
+
+
+@pytest.mark.parametrize('release', [None, '1.4.1', '1.4.99'])
+def test_ledger_check_and_cli_refuse_an_ineligible_mode_before_loading_passages(release, tmp_path, capsys):
+    raw, _, _ = card(release=release)
+    found = ledger.check(raw, ledger.new_ledger(raw))
+    assert found and found[0].startswith('REF_SOURCE_MODE: /added/layers/core/uncertainties:')
+    path = tmp_path / 'invented-card.json'
+    path.write_text(json.dumps(raw))
+    assert ledger.main([str(path), str(tmp_path / 'absent-ledger.json'), str(tmp_path / 'no-source-workdir')]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result['valid'] is False and result['errors'][0]['code'] == 'REF_SOURCE_MODE'

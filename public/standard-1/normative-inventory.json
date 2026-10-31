@@ -1,6 +1,6 @@
 {
   "format": "ohf-public-normative-inventory/1",
-  "source_commit": "c57254f4b950926d20b8b6924de738c1b901524d",
+  "source_commit": "c46a6b072bf1a0929bc4fc8a69b4465798df9596",
   "source_catalogue_sha256": "sha256:8b88dad50daf24a7f17e35e5d24147a7d0b9a68ab7f4134564179cc790138ca1",
   "field_count": 220,
   "catalogue_metadata": {

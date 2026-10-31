@@ -41,8 +41,8 @@ SHA-256 of each source document is in the card.
 In an OHF 1.2 card only values whose catalogue check is `passage` are rebuilt, including each such
 member of a value checked member by member; records with basis `resolution` are not ledger entries.
 
-Runs on the standard library plus tools/content_hash.py and spec/field-catalogue.json of the OHF
-repository.
+Runs on the repository requirements, tools/content_hash.py and spec/field-catalogue.json.
+The explicitly selected child-only list gate also validates its schema fragment.
 Exit 0 only when every check passes.
 """
 import copy
@@ -80,6 +80,80 @@ ELEMENT_SOURCE_RECORD = re.compile(
     r'|evidence/excluded/[0-9]+)$')
 
 
+
+CHILD_SOURCE_LISTS = ('uncertainties', 'alternative_explanations', 'opens', 'explains')
+CHILD_SOURCE_POINTERS = tuple('/added/layers/core/' + name for name in CHILD_SOURCE_LISTS)
+
+
+class SourceModeError(ValueError):
+    """Structured direct-reader refusal; never infer release from the tool version."""
+    def __init__(self, errors):
+        self.errors = errors
+        self.code = errors[0]['code']
+        self.path = errors[0]['path']
+        super().__init__(self.code + ': ' + self.path + ': ' + errors[0]['message'])
+
+
+def source_mode_errors(card):
+    """Gate only the four new src-less forms, including direct ledger callers.
+
+    Existing parent-source forms are left to their existing admission checks.
+    This gate does not assess passage support or source exhaustiveness.
+    """
+    if not isinstance(card, dict):
+        return []
+    added = card.get('added')
+    if not isinstance(added, dict):
+        return []
+    layers = added.get('layers')
+    core = layers.get('core') if isinstance(layers, dict) else None
+    if not isinstance(core, dict):
+        return []
+    candidates = [(name, core[name]) for name in CHILD_SOURCE_LISTS
+                  if isinstance(core.get(name), dict) and 'src' not in core[name]]
+    if not candidates:
+        return []
+    from jsonschema import Draft202012Validator
+    root = Path(_repo_root())
+    schema = json.loads((root / 'schema/hypothesis-1.schema.json').read_text())
+    by = added.get('by')
+    release = by.get('standard_release') if isinstance(by, dict) else None
+    version = release.get('version') if isinstance(release, dict) else None
+    # Enumerate releases deliberately. Future patches need explicit admission.
+    selected = card.get('standard_version') == '1.4' and version in ('1.4.2',)
+    sources = added.get('sources')
+    source_ids = set(sources) if isinstance(sources, dict) else set()
+    errors = []
+    for name, wrapper in candidates:
+        path = '/added/layers/core/' + name
+        if not selected:
+            errors.append({'code': 'REF_SOURCE_MODE', 'path': path,
+                           'message': 'Child-only list requires explicit known release 1.4.2'})
+            continue
+        fragment = schema['$defs']['added:core.' + name + '[]:children']
+        failures = list(Draft202012Validator({'$defs': schema['$defs'], **fragment}).iter_errors(wrapper))
+        if failures:
+            errors.append({'code': 'REF_SOURCE_MODE', 'path': path,
+                           'message': 'Child-only list must be value-only, nonempty, with every record sourced'})
+            continue
+        for i, record in enumerate(wrapper['value']):
+            if record['src'] not in source_ids:
+                errors.append({'code': 'REF_SOURCE_MODE', 'path': path + '/value/' + str(i) + '/src',
+                               'message': 'Child source does not resolve to added.sources'})
+    return errors
+
+
+def require_source_modes(card):
+    errors = source_mode_errors(card)
+    if errors:
+        raise SourceModeError(errors)
+
+
+def _child_list_value(pointer, node):
+    return (pointer in CHILD_SOURCE_POINTERS and isinstance(node, dict)
+            and set(node) == {'value'} and isinstance(node['value'], list))
+
+
 def _own_source_record(pointer, node):
     """These typed record forms may bind a passage without a value wrapper."""
     return isinstance(node, dict) and 'src' in node and bool(ELEMENT_SOURCE_RECORD.fullmatch(pointer))
@@ -98,11 +172,14 @@ def _value(node):
 
 
 def _resolve(card, pointer):
+    require_source_modes(card)
     node = card
+    prefix = ''
     for token in pointer.split('/')[1:]:
         token = token.replace('~1', '/').replace('~0', '~')
         if not (isinstance(node, dict) and token in node):
-            node = _value(node)  # a pointer may also step over the `value` of a wrapper
+            node = node['value'] if _child_list_value(prefix, node) else _value(node)
+        prefix += '/' + token
         node = node[int(token)] if isinstance(node, list) else node[token]
     return node
 
@@ -137,7 +214,8 @@ def _records(layers, kind):
     if kind == 'step':
         return layers.get('mechanism', {}).get('steps', [])
     if kind == 'alternative':
-        return _value(layers.get('core', {}).get('alternative_explanations')) or []
+        node = layers.get('core', {}).get('alternative_explanations')
+        return node['value'] if _child_list_value('/added/layers/core/alternative_explanations', node) else (_value(node) or [])
     return []
 
 
@@ -314,6 +392,7 @@ def target_statement(card, line, *, _seen=frozenset(), _depth=0, _budget=None):
     and other wrapper bookkeeping do not change the scientific projection. External
     card references are explicitly unresolved, never a fabricated local statement.
     """
+    require_source_modes(card)
     if card.get('standard_version') != '1.4':
         return _released_target_statement(card, line)
     if _depth > MAX_TARGET_REFERENCE_DEPTH:
@@ -427,16 +506,19 @@ def logical_path(card, pointer):
     tokens = [t.replace('~1', '/').replace('~0', '~') for t in pointer.split('/')[1:]]
     if tokens[:2] != ['added', 'layers']:
         raise ValueError(f'{pointer}: not an added-zone pointer')
-    node, path = card['added']['layers'], ''
+    require_source_modes(card)
+    node, path, physical = card['added']['layers'], '', '/added/layers'
     for token in tokens[2:]:
-        wrapper = isinstance(node, dict) and 'value' in node and ('src' in node or 'locator' in node)
+        wrapper = (isinstance(node, dict) and 'value' in node and ('src' in node or 'locator' in node)) or _child_list_value(physical, node)
         if wrapper and token == 'value':
             node = node['value']
+            physical += '/value'
             continue
         if isinstance(node, list):
             node, path = node[int(token)], path + '[]'
         else:
             node, path = node[token], (f'{path}.{token}' if path else token)
+        physical += '/' + token
     return path
 
 
@@ -489,6 +571,7 @@ def sourced(card):
     """(pointer, node) of every added value that names a src and goes to the checker. In an
     OHF 1.2 card only values checked against a passage go to it; a value checked member by
     member gives one item for each such member, with the src of the value."""
+    require_source_modes(card)
     out = []
     classes = checks_classes(card)
 
@@ -715,6 +798,9 @@ def _active_for(key, item, record, history, passages, *, projection_binding=True
 def check(card, ledger, passages=None):
     """Errors, each with how to fix it. `passages` maps "<pointer>|src" to the passage text
     read from the source documents; without it, src passages are not checked."""
+    mode_errors = source_mode_errors(card)
+    if mode_errors:
+        return [row['code'] + ': ' + row['path'] + ': ' + row['message'] for row in mode_errors]
     errors = []
     if ledger is None:
         return [f'no entailment ledger (merge writes WORKDIR/{LEDGER_NAME}; re-run the entailment pass '
@@ -840,6 +926,10 @@ def main(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
     card = json.loads(Path(argv[0]).read_text())
+    mode_errors = source_mode_errors(card)
+    if mode_errors:
+        print(json.dumps({'valid': False, 'errors': mode_errors}, ensure_ascii=False))
+        return 1
     ledger = load(argv[1])
     passages = source_passages(card, argv[2]) if len(argv) == 3 else None
     errors = check(card, ledger, passages)

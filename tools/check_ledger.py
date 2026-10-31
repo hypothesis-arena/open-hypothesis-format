@@ -41,8 +41,8 @@ SHA-256 of each source document is in the card.
 In an OHF 1.2 card only values whose catalogue check is `passage` are rebuilt, including each such
 member of a value checked member by member; records with basis `resolution` are not ledger entries.
 
-Runs on the standard library plus tools/content_hash.py and spec/field-catalogue.json of the OHF
-repository.
+Runs on the repository requirements, tools/content_hash.py and spec/field-catalogue.json.
+The explicitly selected child-only list gate also validates its schema fragment.
 Exit 0 only when every check passes.
 """
 import copy
@@ -798,6 +798,9 @@ def _active_for(key, item, record, history, passages, *, projection_binding=True
 def check(card, ledger, passages=None):
     """Errors, each with how to fix it. `passages` maps "<pointer>|src" to the passage text
     read from the source documents; without it, src passages are not checked."""
+    mode_errors = source_mode_errors(card)
+    if mode_errors:
+        return [row['code'] + ': ' + row['path'] + ': ' + row['message'] for row in mode_errors]
     errors = []
     if ledger is None:
         return [f'no entailment ledger (merge writes WORKDIR/{LEDGER_NAME}; re-run the entailment pass '
@@ -923,6 +926,10 @@ def main(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
     card = json.loads(Path(argv[0]).read_text())
+    mode_errors = source_mode_errors(card)
+    if mode_errors:
+        print(json.dumps({'valid': False, 'errors': mode_errors}, ensure_ascii=False))
+        return 1
     ledger = load(argv[1])
     passages = source_passages(card, argv[2]) if len(argv) == 3 else None
     errors = check(card, ledger, passages)

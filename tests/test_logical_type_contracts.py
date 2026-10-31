@@ -95,7 +95,7 @@ def test_selected_companion_context_binds_current_sources_without_reusing_a_refe
     from tools.companions.context import Context, REGISTRY_PATH
     from tools.companions.errors import ContractError
 
-    assert REGISTRY_PATH == 'spec/companion-policies/context-3.json'
+    assert REGISTRY_PATH == 'spec/companion-policies/context-4.json'
     context = Context.from_repo()
     registry = read(REGISTRY_PATH)
     for name, record in registry['source_files'].items():
