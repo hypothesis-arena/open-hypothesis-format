@@ -311,3 +311,162 @@ def test_ledger_check_and_cli_refuse_an_ineligible_mode_before_loading_passages(
     assert ledger.main([str(path), str(tmp_path / 'absent-ledger.json'), str(tmp_path / 'no-source-workdir')]) == 1
     result = json.loads(capsys.readouterr().out)
     assert result['valid'] is False and result['errors'][0]['code'] == 'REF_SOURCE_MODE'
+
+
+# S2: direct readers need the format gate even when a caller omits full admission.
+NON_14_FORMATS = ('1.0', '1.1', '1.2', '1.3', '1.5', None, True, 1.4)
+
+
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('version', NON_14_FORMATS)
+def test_direct_source_mode_errors_require_format_14_as_well_as_release(kind, version):
+    raw, _, pointer = card(kind, '1.4.2')
+    raw['standard_version'] = version
+    found = ledger.source_mode_errors(raw)
+    assert found and {row['code'] for row in found} == {'REF_SOURCE_MODE'}
+    assert {row['path'] for row in found} == {pointer}
+
+
+@pytest.mark.parametrize('reader', ['sourced', 'resolve', 'logical_path', 'target_statement'])
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('version', NON_14_FORMATS)
+def test_each_direct_ledger_reader_requires_format_14(kind, version, reader):
+    raw, _, pointer = card(kind, '1.4.2')
+    raw['standard_version'] = version
+    calls = {
+        'sourced': lambda: ledger.sourced(raw),
+        'resolve': lambda: ledger._resolve(raw, pointer + '/value/0'),
+        'logical_path': lambda: ledger.logical_path(raw, pointer + '/value/0'),
+        'target_statement': lambda: ledger.target_statement(raw, {'target_ref': 'a_main'}),
+    }
+    try:
+        value = calls[reader]()
+    except ledger.SourceModeError as error:
+        assert error.code == 'REF_SOURCE_MODE' and error.path == pointer
+        assert error.errors and all(row['code'] == 'REF_SOURCE_MODE' for row in error.errors)
+    except Exception as error:
+        pytest.fail('Expected structured REF_SOURCE_MODE, got ' + type(error).__name__)
+    else:
+        pytest.fail('Expected REF_SOURCE_MODE before direct reader dispatch; got ' + repr(value))
+
+
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('version', NON_14_FORMATS)
+def test_direct_ledger_check_requires_format_14_before_hash_and_history(kind, version):
+    raw, _, pointer = card(kind, '1.4.2')
+    raw['standard_version'] = version
+    try:
+        found = ledger.check(raw, ledger.new_ledger(raw))
+    except Exception as error:
+        pytest.fail('Expected REF_SOURCE_MODE before ledger checks, got ' + type(error).__name__)
+    assert len(found) == 1
+    assert found[0].startswith('REF_SOURCE_MODE: ' + pointer + ':')
+
+
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('version', NON_14_FORMATS)
+def test_ledger_cli_requires_format_14_before_ledger_loading(kind, version, tmp_path, capsys):
+    raw, _, pointer = card(kind, '1.4.2')
+    raw['standard_version'] = version
+    source = tmp_path / 'invented-card.json'
+    source.write_text(json.dumps(raw))
+    ledger_path = tmp_path / 'invented-ledger.json'
+    ledger_path.write_text(json.dumps(ledger.new_ledger(raw)))
+    try:
+        result = ledger.main([str(source), str(ledger_path)])
+    except Exception as error:
+        pytest.fail('Expected structured CLI REF_SOURCE_MODE, got ' + type(error).__name__)
+    text = capsys.readouterr().out
+    assert result == 1 and text.startswith('{'), 'Expected structured JSON source-mode refusal: ' + text
+    report = json.loads(text)
+    assert report['valid'] is False and len(report['errors']) == 1
+    assert report['errors'][0]['code'] == 'REF_SOURCE_MODE'
+    assert report['errors'][0]['path'] == pointer
+
+
+@pytest.mark.parametrize('reader', ['sourced', 'resolve', 'logical_path', 'target_statement', 'check'])
+@pytest.mark.parametrize('kind', FIELDS)
+def test_valid_14_direct_reader_control_keeps_child_only_mode(kind, reader):
+    raw, wrapper, pointer = card(kind, '1.4.2')
+    assert ledger.source_mode_errors(raw) == []
+    if reader == 'sourced':
+        nodes = dict(ledger.sourced(raw))
+        assert pointer not in nodes and nodes[pointer + '/value/0'] == wrapper['value'][0]
+    elif reader == 'resolve':
+        assert ledger._resolve(raw, pointer + '/value/0') == wrapper['value'][0]
+    elif reader == 'logical_path':
+        assert ledger.logical_path(raw, pointer + '/value/0') == 'core.' + kind + '[]'
+    elif reader == 'target_statement':
+        assert ledger.target_statement(raw, {'target_ref': 'a_main'})['kind'] == 'atom'
+    else:
+        assert not any('REF_SOURCE_MODE' in row for row in ledger.check(raw, ledger.new_ledger(raw)))
+
+
+# S7: this helper recognizes a closed structural form; it does not admit a card.
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('extra', ['assessment', 'other'])
+def test_direct_child_list_classifier_requires_exact_value_only_members(kind, extra):
+    raw, wrapper, pointer = card(kind)
+    assert ledger._child_list_value(pointer, wrapper)
+    modified = copy.deepcopy(wrapper)
+    modified[extra] = {}
+    assert not ledger._child_list_value(pointer, modified)
+    assert not ledger._child_list_value(pointer.replace('/added/', '/author/'), wrapper)
+    assert not ledger._child_list_value('/added/layers/core/atoms', wrapper)
+
+
+def test_alternative_record_reader_preserves_author_locator_wrapper_and_rejects_normalising_extra_members():
+    raw, wrapper, _ = card('alternative_explanations')
+    plain_records = copy.deepcopy(wrapper['value'])
+    for row in plain_records:
+        row.pop('src')
+    # Valid author alternatives keep the value+locator wrapper. _records receives layers.
+    author_wrapper = {'value': plain_records, 'locator': 'Invented author passage locator.'}
+    fragment = SCHEMA['$defs']['author:core.alternative_explanations[]']
+    assert not list(Draft202012Validator({'$defs': SCHEMA['$defs'], **fragment}).iter_errors(author_wrapper))
+    author_layers = {'core': {'alternative_explanations': author_wrapper}}
+    assert ledger._records(author_layers, 'alternative') is plain_records
+    assert ledger._records(raw['added']['layers'], 'alternative') is wrapper['value']
+    unsupported = {'value': copy.deepcopy(plain_records), 'other': {}}
+    other_layers = {'core': {'alternative_explanations': unsupported}}
+    # Do not coerce a schema-invalid value-plus-extra object into a supported array.
+    assert ledger._records(other_layers, 'alternative') is unsupported
+
+
+# S8: source-less recognition belongs only to the added-zone walker.
+@pytest.mark.parametrize('kind', ['uncertainties', 'alternative_explanations'])
+def test_author_value_only_wrapper_is_not_projected_into_a_valid_identifier_namespace(kind):
+    raw, wrapper, _ = card(kind)
+    rows = copy.deepcopy(wrapper['value'])
+    for i, row in enumerate(rows):
+        row['id'] = 'unsupported_author_' + str(i)
+        row.pop('src')
+    raw['author']['layers']['core'][kind] = {'value': rows}
+    logical = 'core.' + kind
+    nodes = list(check_refs.walk(raw['author']['layers']['core'][kind], logical, 'author.' + logical))
+    assert not any(path == logical + '[].id' for path, _, _ in nodes)
+    found = check_refs.identifiers(raw, [])
+    namespace = 'uncertainty' if kind == 'uncertainties' else 'alternative'
+    assert not {'unsupported_author_0', 'unsupported_author_1'} & found[namespace]
+
+
+@pytest.mark.parametrize('kind', FIELDS)
+@pytest.mark.parametrize('shape', ['author_value_only', 'added_extra_member'])
+def test_schema_refused_source_shapes_never_dispatch_to_reference_helpers(kind, shape, monkeypatch):
+    raw, wrapper, _ = card(kind)
+    if shape == 'author_value_only':
+        raw['author']['layers']['core'][kind] = {'value': copy.deepcopy(wrapper['value'])}
+        path = '/author/layers/core/' + kind
+    else:
+        wrapper['other'] = {}
+        path = '/added/layers/core/' + kind
+        assert ledger.source_mode_errors(raw)[0]['code'] == 'REF_SOURCE_MODE'
+    assert errors(raw)
+    def forbidden(*args, **kwargs):
+        pytest.fail('Schema-refused input reached a reference/identifier helper')
+    monkeypatch.setattr(check_refs, 'identifiers', forbidden)
+    monkeypatch.setattr(check_refs, 'check_references', forbidden)
+    result = check_refs.check(raw)
+    assert result['valid'] is False
+    assert all(row['code'] == 'REF_INPUT_SCHEMA' for row in result['errors'])
+    assert any(row['path'].startswith(path) for row in result['errors'])
