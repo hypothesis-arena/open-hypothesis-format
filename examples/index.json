@@ -78,5 +78,37 @@
       "converter_version": "0.8.17",
       "acceptance": "accepted"
     }
+  },
+  "muller-child-sourced": {
+    "id": "h_muller-sheltering-child-sourced",
+    "version": 1,
+    "content_hash": "sha256:aef103ee49750b52934f4a3fb1ca0ba34bc8a58cffef066d9854374b59698f24",
+    "source": {
+      "kind": "paper",
+      "citation": "Mrnjavac A, Vicoso B, Connallon T. An Extension of Muller's Sheltering Hypothesis for the Evolution of Sex Chromosome Gene Content. Mol Biol Evol. 2025;42(8):msaf177",
+      "doi": "10.1093/molbev/msaf177",
+      "url": "https://doi.org/10.1093/molbev/msaf177",
+      "license": "CC-BY-4.0",
+      "rights_basis": "license",
+      "retrieved_at": "2026-10-19T19:10:10.236391+00:00",
+      "source_text_sha256": "sha256:aec24a2447826a7ba21328f44dd243644e621fc0eb07894800e2bf124eadf09e",
+      "language": "en"
+    },
+    "conversion": {
+      "converter": "ohf-child-sourced-example",
+      "converter_version": "1.0.0",
+      "converter_hash": "sha256:5c30423625974aa78ea6a181c33db34ac382757833d78d766ac59874becd1f15",
+      "model": "none",
+      "standard_release": {
+        "version": "1.4.2",
+        "commit": "0b1498d23b9ee287100cd48e4f3af54f9039d041"
+      }
+    },
+    "base": {
+      "path": "cards/muller-sheltering.json",
+      "version": 1,
+      "content_hash": "sha256:4d61558a7bee24623bdb780dd4cc1729d2e2c697911db083c86ea03ea3940e6d",
+      "derivation": "Deterministic representation conversion; no new passage checks."
+    }
   }
 }

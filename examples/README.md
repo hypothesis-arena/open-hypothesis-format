@@ -3,6 +3,7 @@
 | Path | Hypothesis |
 | --- | --- |
 | [cards/muller-sheltering.json](cards/muller-sheltering.json) | Muller's sheltering hypothesis extended to fitness costs that differ between the sexes |
+| [cards/muller-child-sourced.json](cards/muller-child-sourced.json) | The same reading with a child-sourced open-question list (format 1.4, release 1.4.2) |
 | [cards/intermittent-rapamycin-mtorc2.json](cards/intermittent-rapamycin-mtorc2.json) | Intermittent rapamycin inhibits mTORC1 while largely sparing mTORC2 (OHF 1.1) |
 | [cards/peto-paradox-mammals.json](cards/peto-paradox-mammals.json) | Cancer mortality across mammals is largely independent of body mass and life expectancy and is associated with diet (OHF 1.1) |
 
@@ -15,6 +16,35 @@
 Source: Andrea Mrnjavac, Beatriz Vicoso and Tim Connallon, [An Extension of Muller's Sheltering Hypothesis for the Evolution of Sex Chromosome Gene Content](https://doi.org/10.1093/molbev/msaf177), Molecular Biology and Evolution 2025, © the authors, CC BY 4.0.
 
 The licence was confirmed from the article's full-text XML. The card reproduces passages of the article and adds a structured reading of them; the zone marks that reading as a change.
+
+## Child-sourced open questions (OHF 1.4.2)
+
+[muller-child-sourced.json](cards/muller-child-sourced.json)
+is a deterministic representation of the same Muller reading, not a new
+scientific assessment. It declares format `1.4` and release `1.4.2`. The two
+existing open questions each carry their own `conclusion` source reference;
+the `opens` wrapper has no `src`. Both references resolve to the retained
+source record. The children share a passage in this example; the child-only
+form does not require different passages.
+
+[The conversion rules and script](converters/ohf-child-sourced-example-1.0.0/RULES.md)
+pin the original example and reproduce the new card. The author zone, source
+records and scientific values are retained. The earlier source verification
+and remaining entailment records retain their original dates. No source was
+downloaded and no new passage check was run for this representation. In
+particular, the old list-level `partial` verdict remains in the original card;
+it is not assigned to either child. Five old passage verdicts about structural
+prediction references are also left in the original card, because format 1.4
+checks those references structurally. The child-only list has no list-level
+passage claim, child verdict or completeness guarantee supplied by this example.
+Like the original Muller card, this representation has no entailment ledger:
+the historical checked text was not retained, and this conversion does not
+invent it or present a new check.
+
+`added.by.model: "none"` describes the deterministic conversion. The imported
+reading's complete production totals are not established, so all four budget
+totals are null with `count_origin_unestablished`, under the
+[budget accounting rule](../spec/README.md#budget-accounting) selected by 1.4.2.
 
 ## Intermittent rapamycin (OHF 1.1)
 

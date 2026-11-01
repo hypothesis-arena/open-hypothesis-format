@@ -25,7 +25,10 @@ SCHEMA = load(ROOT / 'schema/hypothesis-1.schema.json')
 CATALOGUE = load(ROOT / 'spec/field-catalogue.json')
 RAPA = load(ROOT / 'examples/cards/intermittent-rapamycin-mtorc2.json')
 PETO = load(ROOT / 'examples/cards/peto-paradox-mammals.json')
-LEGACY = sorted((ROOT / 'examples/cards').glob('*.json')) + sorted(
+# Keep the retained pre-1.2 example controls; newer examples have their own
+# selected-format checks in test_examples and test_public_142_example.
+LEGACY = sorted(path for path in (ROOT / 'examples/cards').glob('*.json')
+                if load(path)['standard_version'] in ('1.0', '1.1')) + sorted(
     path for path in (ROOT / 'tests/fixtures').rglob('*.json')
     if not path.is_relative_to(ROOT / 'tests/fixtures/fictional/native-profile-1.4'))
 

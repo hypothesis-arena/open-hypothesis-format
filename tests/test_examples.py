@@ -35,7 +35,7 @@ def test_one_profile():
 @pytest.mark.parametrize('path', CARDS + FICTIONAL, ids=lambda p: p.name)
 def test_cards_validate(path):
     card = load(path)
-    assert card['standard_version'] in ('1.0', '1.1')
+    assert card['standard_version'] in ('1.0', '1.1', '1.2', '1.3', '1.4')
     assert not validation_errors(SCHEMA, card)
 
 
@@ -44,6 +44,8 @@ def test_example_cards_are_licensed_and_without_domain(path):
     card = load(path)
     # The rapa example shows the aging profile; the other examples select no domain.
     expected = 'ohf:aging@1' if path.stem == 'intermittent-rapamycin-mtorc2' else 'none'
+    if card['standard_version'] in ('1.2', '1.3', '1.4'):
+        expected = [expected]
     assert card['added']['layers']['profile']['domain'] == expected
     assert licence_open(card)
 

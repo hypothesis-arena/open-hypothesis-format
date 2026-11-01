@@ -17,7 +17,9 @@ LEDGERS = sorted((ROOT / 'examples/ledgers').glob('*.json'))
 # Converted before ledgers were kept: its records name no checked text.
 # OHF 1.1 cards: check_ledger expects a record for every sourced value and rebuilds a value without
 # its closed term, so it does not apply yet (an item for 1.2).
-WITHOUT_LEDGER = {'muller-sheltering', 'intermittent-rapamycin-mtorc2', 'peto-paradox-mammals'}
+WITHOUT_LEDGER = {'muller-sheltering', 'intermittent-rapamycin-mtorc2', 'peto-paradox-mammals',
+                  # Representation of the pre-ledger Muller reading; no new checks were run.
+                  'muller-child-sourced'}
 # Test only: the src passages of the example card are not in the repository.
 PASSAGE = 'passage not in the repository'
 
