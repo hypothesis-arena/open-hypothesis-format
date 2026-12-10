@@ -18,16 +18,17 @@ jobs:
       - name: Install
         run: |
           python -m venv .venv
-          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip install -r requirements-1.5.txt
       - name: Tests
         run: .venv/bin/python -m pytest -q
       - name: Catalogue, mapping and generated files
         run: |
           .venv/bin/python tools/check_mapping.py
+          .venv/bin/python tools/check_biostasis_vocabulary.py --catalogue spec/field-catalogue-1.5.json
           .venv/bin/python tools/build_field_reference.py --check
           .venv/bin/python tools/build_summary_counts.py --check
           .venv/bin/python tools/build_related_standards.py --check
-          .venv/bin/python tools/validate.py --schema schema/gap-path-policy-1.schema.json spec/gap-path-policy.json
+          .venv/bin/python tools/validate.py --schema schema/gap-path-policy-1.schema.json spec/gap-path-policy.json spec/gap-path-policy-1.5.json
       - name: Native renderer specification and fictional data
         run: |
           test -s tests/fixtures/fictional/native-profile-1.4/card.json
@@ -42,10 +43,10 @@ jobs:
       - name: Examples
         shell: bash
         run: |
-          .venv/bin/python tools/validate.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
+          .venv/bin/python tools/validate_card.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
           .venv/bin/python tools/content_hash.py --check examples/cards/*.json tests/fixtures/fictional/fx_*.json
-          .venv/bin/python tools/check_gaps.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
-          .venv/bin/python tools/check_refs.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
+          .venv/bin/python tools/check_card_gaps.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
+          .venv/bin/python tools/check_card_refs.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
           .venv/bin/python tools/converter_hash.py --check examples/cards/*.json
           shopt -s nullglob
           for ledger in examples/ledgers/*.json; do

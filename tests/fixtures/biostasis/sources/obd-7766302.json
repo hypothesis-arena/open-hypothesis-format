@@ -1,0 +1,162 @@
+{
+  "pmid": "7766302",
+  "doi": null,
+  "year": 1995,
+  "title": "Reperfusion injury to endothelial cells after cold storage of rat livers: protection by mildly acidic pH and lack of protection by antioxidants",
+  "arms": [
+    {
+      "label": "Euro-Collins 24 h, 37 °C, aerobic, anterograde perfusion.",
+      "object": "object:liver",
+      "species": "species:rat",
+      "n_enrolled": null,
+      "is_control": true,
+      "steps": [
+        {
+          "id": "C05-ec24-standard-s1",
+          "phase": "procurement",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20 min"
+        },
+        {
+          "id": "C05-ec24-standard-s2",
+          "phase": "flush",
+          "solution": "solution:euro_collins",
+          "duration": "2 min"
+        },
+        {
+          "id": "C05-ec24-standard-s3",
+          "phase": "storage",
+          "regime": "regime:scs",
+          "solution": "solution:euro_collins",
+          "duration": "24 h"
+        },
+        {
+          "id": "C05-ec24-standard-s4",
+          "phase": "reperfusion",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "15 min"
+        },
+        {
+          "id": "C05-ec24-standard-s5",
+          "phase": "fixation"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "viability",
+          "description": "Whole-liver mean percentage of nonviable nonparenchymal cells by trypan blue uptake. Primary untreated reference reused ",
+          "value": "38.0–None",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 12,
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-standard-s4"
+        },
+        {
+          "kind": "viability",
+          "description": "Mean percentage of trypan blue-positive nonparenchymal nuclei in the periportal region.",
+          "value": "44.5–None",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 12,
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-standard-s4"
+        },
+        {
+          "kind": "viability",
+          "description": "Mean percentage of trypan blue-positive nonparenchymal nuclei in the pericentral region.",
+          "value": "26.3–None",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 12,
+          "p_value": 0.01,
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-standard-s4"
+        },
+        {
+          "kind": "injury",
+          "description": "Representative light micrograph shows sinusoidal endothelial detachment and pyknotic trypan blue-positive nuclei.",
+          "bound": "not_applicable",
+          "n_measured": 1,
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-standard-s4"
+        },
+        {
+          "kind": "viability",
+          "description": "Parenchymal cells retained viability by exclusion of trypan blue; group count and proportion are unstated.",
+          "bound": "not_applicable",
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-standard-s4"
+        },
+        {
+          "kind": "physical",
+          "description": "Mean effluent pH in stored livers, digitized from Fig. 3.",
+          "value": "7.01–None",
+          "unit": "pH",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "2 min [approximate]",
+          "exposure_step": "C05-ec24-standard-s4"
+        }
+      ]
+    },
+    {
+      "label": "Euro-Collins 24 h, allopurinol 5 mM, 37 °C, aerobic, anterograde perfusion.",
+      "object": "object:liver",
+      "species": "species:rat",
+      "n_enrolled": null,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "C05-ec24-allopurinol-s1",
+          "phase": "procurement",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20 min"
+        },
+        {
+          "id": "C05-ec24-allopurinol-s2",
+          "phase": "flush",
+          "solution": "solution:euro_collins",
+          "duration": "2 min"
+        },
+        {
+          "id": "C05-ec24-allopurinol-s3",
+          "phase": "storage",
+          "regime": "regime:scs",
+          "solution": "solution:euro_collins",
+          "duration": "24 h"
+        },
+        {
+          "id": "C05-ec24-allopurinol-s4",
+          "phase": "reperfusion",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "15 min"
+        },
+        {
+          "id": "C05-ec24-allopurinol-s5",
+          "phase": "fixation"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "viability",
+          "description": "Whole-liver mean percentage of nonviable nonparenchymal cells by trypan blue uptake.",
+          "value": "38.4–None",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 6,
+          "followup": "15 min",
+          "exposure_step": "C05-ec24-allopurinol-s4"
+        }
+      ]
+    }
+  ]
+}

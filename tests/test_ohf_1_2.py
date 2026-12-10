@@ -26,11 +26,12 @@ CATALOGUE = load(ROOT / 'spec/field-catalogue.json')
 RAPA = load(ROOT / 'examples/cards/intermittent-rapamycin-mtorc2.json')
 PETO = load(ROOT / 'examples/cards/peto-paradox-mammals.json')
 # Keep the retained pre-1.2 example controls; newer examples have their own
-# selected-format checks in test_examples and test_public_142_example.
+# selected-format checks in test_examples, test_public_142_example and test_biostasis.
 LEGACY = sorted(path for path in (ROOT / 'examples/cards').glob('*.json')
                 if load(path)['standard_version'] in ('1.0', '1.1')) + sorted(
     path for path in (ROOT / 'tests/fixtures').rglob('*.json')
-    if not path.is_relative_to(ROOT / 'tests/fixtures/fictional/native-profile-1.4'))
+    if not path.is_relative_to(ROOT / 'tests/fixtures/fictional/native-profile-1.4')
+    and not path.is_relative_to(ROOT / 'tests/fixtures/biostasis'))
 
 WITHHELD = 52  # rapa: the first line whose quote is withheld
 REASON = f'/added/layers/evidence/lines/{WITHHELD}/quote_withheld/value/reason'
@@ -816,7 +817,7 @@ def test_a_source_record_may_name_an_entry_of_the_reference_list():  # P5
 
 
 def test_example_membership_keeps_every_selected_format_control():
-    from tests import test_examples, test_public_142_example
+    from tests import test_biostasis, test_examples, test_public_142_example
 
     examples = set((ROOT / 'examples/cards').glob('*.json'))
     retained = examples.intersection(LEGACY)
@@ -824,18 +825,25 @@ def test_example_membership_keeps_every_selected_format_control():
         'muller-sheltering', 'intermittent-rapamycin-mtorc2', 'peto-paradox-mammals',
     }
     newer = examples - retained
-    assert {path.stem for path in newer} == {'muller-child-sourced'}
+    biostasis = {
+        'biostasis-extended-liver-perfusion', 'biostasis-kidney-cold-storage-and-nmp',
+        'biostasis-nanowarmed-kidney', 'biostasis-partially-frozen-liver',
+    }
+    assert {path.stem for path in newer} == {'muller-child-sourced', *biostasis}
     assert examples <= set(test_examples.CARDS)
     selected_format_checks = {
         test_public_142_example.EXAMPLE:
             test_public_142_example.test_public_example_selects_142_and_has_only_child_passage_items,
     }
-    assert set(selected_format_checks) == newer
+    assert set(selected_format_checks) | {path for path in newer if path.stem in biostasis} == newer
     for path in sorted(examples):
         version = load(path)['standard_version']
         test_examples.test_cards_validate(path)
         if path in retained:
             assert version in ('1.0', '1.1')
-        else:
-            assert version in ('1.2', '1.3', '1.4')
+        elif path in selected_format_checks:
+            assert version == '1.4'
             selected_format_checks[path]()
+        else:
+            assert version == '1.5'
+            test_biostasis.assert_valid(load(path))

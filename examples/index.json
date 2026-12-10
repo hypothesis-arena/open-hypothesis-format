@@ -110,5 +110,93 @@
       "content_hash": "sha256:4d61558a7bee24623bdb780dd4cc1729d2e2c697911db083c86ea03ea3940e6d",
       "derivation": "Deterministic representation conversion; no new passage checks."
     }
+  },
+  "biostasis-kidney-cold-storage-and-nmp": {
+    "id": "h_biostasis-kidney-cold-storage-and-nmp",
+    "version": 1,
+    "content_hash": "sha256:bce1ad0b671b041bf86839aac5f43e0b4f35e0da67059225fdbb4ae2ff5cc79d",
+    "source": {
+      "kind": "paper",
+      "citation": "Hosgood SA et al. Nat Med. 2023.",
+      "doi": "10.1038/s41591-023-02376-7",
+      "url": "https://doi.org/10.1038/s41591-023-02376-7",
+      "license": "CC-BY-4.0",
+      "rights_basis": "license",
+      "retrieved_at": "2026-12-10T13:01:52Z",
+      "source_text_sha256": "sha256:7f3f726433509f28430a292a168f48ea1308f0a4ac2b1c89377212eef696afd8",
+      "language": "en"
+    },
+    "conversion": {
+      "converter": "ohf-biostasis-examples",
+      "converter_version": "1.0.0",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
+      "model": "gpt-6"
+    }
+  },
+  "biostasis-partially-frozen-liver": {
+    "id": "h_biostasis-partially-frozen-liver",
+    "version": 1,
+    "content_hash": "sha256:d1c3e70efb030d06825e776d647df4098bff917de1dd2982dd9311f5a3c5ae70",
+    "source": {
+      "kind": "paper",
+      "citation": "Tessier SN et al. Nat Commun. 2022.",
+      "doi": "10.1038/s41467-022-31490-2",
+      "url": "https://doi.org/10.1038/s41467-022-31490-2",
+      "license": "CC-BY-4.0",
+      "rights_basis": "license",
+      "retrieved_at": "2026-12-10T13:01:52Z",
+      "source_text_sha256": "sha256:03ac5623cdd7f97e8b658976f70e87136ca9704d5f28881c11f3fdafe2e230f5",
+      "language": "en"
+    },
+    "conversion": {
+      "converter": "ohf-biostasis-examples",
+      "converter_version": "1.0.0",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
+      "model": "gpt-6"
+    }
+  },
+  "biostasis-nanowarmed-kidney": {
+    "id": "h_biostasis-nanowarmed-kidney",
+    "version": 1,
+    "content_hash": "sha256:6f795c603cd5e0684cd3b6f1f381f53d2e355bb2fc353d82d3604c5f634552b5",
+    "source": {
+      "kind": "paper",
+      "citation": "Han Z et al. Nat Commun. 2023.",
+      "doi": "10.1038/s41467-023-38824-8",
+      "url": "https://doi.org/10.1038/s41467-023-38824-8",
+      "license": "CC-BY-4.0",
+      "rights_basis": "license",
+      "retrieved_at": "2026-12-10T13:01:52Z",
+      "source_text_sha256": "sha256:7eb7f35672c363c37715f0144aebb56634d4bc3ea070261af3cb5996f90d3b91",
+      "language": "en"
+    },
+    "conversion": {
+      "converter": "ohf-biostasis-examples",
+      "converter_version": "1.0.0",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
+      "model": "gpt-6"
+    }
+  },
+  "biostasis-extended-liver-perfusion": {
+    "id": "h_biostasis-extended-liver-perfusion",
+    "version": 1,
+    "content_hash": "sha256:f336f94a9fa8d218e6104cbe2e4168e670cb8bf82c1fe7c29c8061075ef13445",
+    "source": {
+      "kind": "paper",
+      "citation": "Clarke G et al. Commun Med. 2024; corrected 2025.",
+      "doi": "10.1038/s43856-024-00636-2",
+      "url": "https://doi.org/10.1038/s43856-024-00636-2",
+      "license": "CC-BY-4.0",
+      "rights_basis": "license",
+      "retrieved_at": "2026-12-10T13:01:52Z",
+      "source_text_sha256": "sha256:b28e74f2386e988ff587b9fb6ddd069b5041168cd408d460d8242698c623fbe5",
+      "language": "en"
+    },
+    "conversion": {
+      "converter": "ohf-biostasis-examples",
+      "converter_version": "1.0.0",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
+      "model": "gpt-6"
+    }
   }
 }

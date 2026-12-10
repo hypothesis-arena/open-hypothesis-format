@@ -19,6 +19,11 @@ from tools.check_gaps import check as check_gaps
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public/standard-1'
+# The mapping checker gained 1.5 support. Its released public copy retains
+# the bytes pinned when the format 1.4 public view was assembled.
+RELEASED_VALIDATOR_PINS = {
+    'tools/check_mapping.py': 'sha256:a0d06c551eccdbf823746f470f23de9036f4cb5e1059f1e9f7f84fbfc71cbaa8',
+}
 
 
 @pytest.fixture(autouse=True)
@@ -215,8 +220,12 @@ def test_copied_validator_is_identical_and_reads_only_public_view(tmp_path, monk
     view = inputs.materialize(tmp_path / 'view')
     for logical, record in inputs.artifacts.items():
         if record['role'] == 'validator' and record['origin']['kind'] == 'byte_identical_copy':
-            assert inputs.read(logical) == (ROOT / record['origin']['source_path']).read_bytes()
-            assert digest(inputs.read(logical)) == record['origin']['source_sha256']
+            raw = inputs.read(logical)
+            if logical in RELEASED_VALIDATOR_PINS:
+                assert digest(raw) == RELEASED_VALIDATOR_PINS[logical]
+            else:
+                assert raw == (ROOT / record['origin']['source_path']).read_bytes()
+            assert digest(raw) == record['origin']['source_sha256']
     spec = importlib.util.spec_from_file_location('public_view_ledger', view / 'tools/check_ledger.py')
     checker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(checker)

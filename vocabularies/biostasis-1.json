@@ -1,0 +1,275 @@
+{
+  "schema": "ohf:biostasis@1",
+  "sources": {
+    "uberon": {"label": "Uberon", "kind": "ontology", "iri": "https://github.com/obophenotype/uberon/releases/download/v2026-06-23/uberon.obo", "version": "v2026-06-23 (data-version 2026-06-19)", "license": "https://creativecommons.org/licenses/by/3.0/"},
+    "cl": {"label": "Cell Ontology", "kind": "ontology", "iri": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-base.obo", "version": "2026-06-08", "license": "https://creativecommons.org/licenses/by/4.0/"},
+    "ncbitaxon": {"label": "NCBI organismal classification, taxonomic subset", "kind": "ontology", "iri": "https://github.com/obophenotype/ncbitaxon/releases/download/v2026-11-09/taxslim.obo", "version": "2026-11-09", "license": "https://creativecommons.org/publicdomain/zero/1.0/"},
+    "chebi": {"label": "EMBL-EBI ChEBI", "kind": "ontology", "iri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo.gz", "version": "258", "license": "https://creativecommons.org/licenses/by/4.0/", "sha256": "sha256:9df29f6d5683322b5856ef6c6fff90e3654bf4c03c4a2dd150c231e4ff431d66"},
+    "obi": {"label": "Ontology for Biomedical Investigations", "kind": "ontology", "iri": "http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl", "version": "2026-11-03", "license": "https://creativecommons.org/licenses/by/4.0/"},
+    "efo": {"label": "EMBL-EBI Experimental Factor Ontology", "kind": "ontology", "iri": "https://github.com/EBISPOT/efo/releases/tag/v3.96.0", "version": "3.96.0", "license": "https://www.apache.org/licenses/LICENSE-2.0"},
+    "mesh": {"label": "National Library of Medicine Medical Subject Headings", "kind": "ontology", "iri": "https://www.nlm.nih.gov/pubs/techbull/jf26/brief/jf26_MeSH_RDF_2026_DSrelease.html", "version": "2026", "license": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html"},
+    "ucum": {"label": "Unified Code for Units of Measure", "kind": "standard", "iri": "https://ucum.org/ucum", "version": "2.2", "license": "https://ucum.org/license"},
+    "hosgood_2023": {"label": "Hosgood et al., normothermic perfusion and static cold storage", "kind": "publication", "iri": "https://doi.org/10.1038/s41591-023-02376-7", "version": "2023"},
+    "moers_2009": {"label": "Moers et al., machine perfusion or cold storage", "kind": "publication", "iri": "https://doi.org/10.1056/NEJMoa0802289", "version": "2009"},
+    "dutkowski_2014": {"label": "Dutkowski et al., HOPE for human liver grafts", "kind": "publication", "iri": "https://pubmed.ncbi.nlm.nih.gov/24295869/", "version": "2014"},
+    "van_rijn_2021": {"label": "van Rijn et al., dual hypothermic oxygenated liver perfusion", "kind": "publication", "iri": "https://doi.org/10.1056/NEJMoa2031532", "version": "2021"},
+    "bruinsma_2014": {"label": "Bruinsma et al., subnormothermic machine perfusion", "kind": "publication", "iri": "https://doi.org/10.1111/ajt.12727", "version": "2014"},
+    "berendsen_2014": {"label": "Berendsen et al., liver preservation by supercooling", "kind": "publication", "iri": "https://doi.org/10.1038/nm.3588", "version": "2014"},
+    "tessier_2022": {"label": "Tessier et al., partial freezing of rat livers", "kind": "publication", "iri": "https://doi.org/10.1038/s41467-022-31490-2", "version": "2022"},
+    "rubinsky_2021": {"label": "Rubinsky, mass transfer into biological matter using isochoric freezing", "kind": "publication", "iri": "https://pubmed.ncbi.nlm.nih.gov/33757760/", "version": "2021"},
+    "powell_palm_2021": {"label": "Powell-Palm et al., isochoric supercooled preservation of cardiac microtissues", "kind": "publication", "iri": "https://doi.org/10.1038/s42003-021-02650-9", "version": "2021"},
+    "han_2023": {"label": "Han et al., vitrification and nanowarming of rat kidneys", "kind": "publication", "iri": "https://doi.org/10.1038/s41467-023-38824-8", "version": "2023"},
+    "dielectric_2004": {"label": "Vitrification of large tissues with dielectric warming", "kind": "publication", "iri": "https://doi.org/10.1016/j.cryobiol.2004.01.002", "version": "2004"},
+    "htk_510k": {"label": "FDA 510(k) summary for Custodiol HTK Solution", "kind": "product", "iri": "https://www.accessdata.fda.gov/cdrh_docs/pdf3/K032794.pdf", "version": "K032794"},
+    "celsior_510k": {"label": "FDA 510(k) record for Celsior", "kind": "product", "iri": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K991594", "version": "K991594"},
+    "dondero_2010": {"label": "Dondéro et al., IGL-1 and UW preservation solutions", "kind": "publication", "iri": "https://pubmed.ncbi.nlm.nih.gov/21183870/", "version": "2010"},
+    "steen_2023": {"label": "XVIVO STEEN Solution product sheet", "kind": "product", "iri": "https://www.xvivogroup.com/wp-content/uploads/2023/11/STEEN-Solution-Product-sheet-2023.04.pdf", "version": "MAR-16380 v2.0 (2023-04)"},
+    "fahy_2004": {"label": "Fahy et al., advances in organ cryopreservation by vitrification", "kind": "publication", "iri": "https://doi.org/10.1016/j.cryobiol.2004.02.002", "version": "2004"},
+    "jimenez_rios_2006": {"label": "Jimenez Rios and Rabin, experimental work with VS55 and DP6", "kind": "publication", "iri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1766342/", "version": "2006"},
+    "vittal_2020": {"label": "Mergental et al., VITTAL trial report", "kind": "publication", "iri": "https://doi.org/10.1038/s41467-020-16251-3", "version": "2020"},
+    "vittal_protocol_2017": {"label": "Laing et al., VITTAL study protocol", "kind": "publication", "iri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5719273/", "version": "2017"},
+    "laing_2017": {"label": "Laing et al., acellular hemoglobin-based oxygen carrier in liver perfusion", "kind": "publication", "iri": "https://pubmed.ncbi.nlm.nih.gov/28520579/", "version": "2017"},
+    "bts_dcd": {"label": "British Transplantation Society DCD guidelines, section 3", "kind": "standard", "iri": "https://bts.org.uk/transplantation-from-deceased-donors-after-circulatory-death/#3", "version": "2023"},
+    "mp_nomenclature": {"label": "Machine perfusion of donor livers: nomenclature and reporting", "kind": "standard", "iri": "https://doi.org/10.1111/ajt.13843", "version": "2016"},
+    "liver_assist_ifu": {"label": "XVIVO Liver Assist Instructions for Use", "kind": "product", "iri": "https://www.xvivogroup.com/wp-content/uploads/2024/02/11-01-601-7b-IFU-Liver-Assist-EN.pdf", "version": "11-01-601-7b"},
+    "metra_pma": {"label": "FDA OrganOx metra Instructions for Use", "kind": "product", "iri": "https://www.accessdata.fda.gov/cdrh_docs/pdf20/P200035C.pdf", "version": "P200035"},
+    "lifeport_510k": {"label": "FDA 510(k) record for LifePort Kidney Perfusion Transporter", "kind": "product", "iri": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn_template.cfm?id=k021362", "version": "K021362"}
+  },
+  "vocabularies": {
+    "method": [
+      {"id": "static_cold_storage", "label": "Static cold storage", "source": "hosgood_2023"},
+      {"id": "hypothermic_machine_perfusion", "label": "Hypothermic machine perfusion (HMP)", "source": "moers_2009"},
+      {"id": "hope", "label": "Hypothermic oxygenated perfusion (HOPE)", "source": "dutkowski_2014"},
+      {"id": "d_hope", "label": "Dual hypothermic oxygenated perfusion (D-HOPE)", "source": "van_rijn_2021"},
+      {"id": "subnormothermic_machine_perfusion", "label": "Subnormothermic machine perfusion (SNMP)", "source": "bruinsma_2014"},
+      {"id": "normothermic_machine_perfusion", "label": "Normothermic machine perfusion (NMP)", "source": "hosgood_2023"},
+      {"id": "supercooling", "label": "Supercooling", "source": "berendsen_2014"},
+      {"id": "partial_freezing", "label": "Partial freezing", "source": "tessier_2022", "mappings": [{"iri": "http://purl.obolibrary.org/obo/OBI_0001953", "relation": "broad", "source": "obi"}]},
+      {"id": "isochoric_freezing", "label": "Isochoric freezing", "source": "rubinsky_2021", "mappings": [{"iri": "http://purl.obolibrary.org/obo/OBI_0001953", "relation": "broad", "source": "obi"}]},
+      {"id": "isochoric_supercooling", "label": "Isochoric supercooling", "source": "powell_palm_2021"},
+      {"id": "vitrification", "label": "Vitrification", "source": "han_2023"},
+      {"id": "other", "label": "Other preservation method"}
+    ],
+    "warming_method": [
+      {"id": "nanowarming", "label": "Nanowarming", "source": "han_2023"},
+      {"id": "dielectric", "label": "Dielectric warming", "source": "dielectric_2004"},
+      {"id": "convective_warming", "label": "Convective warming", "source": "han_2023"},
+      {"id": "other", "label": "Other warming method"}
+    ],
+    "solution": [
+      {"id": "uw", "label": "University of Wisconsin solution (UW)", "source": "dondero_2010", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D019188", "relation": "broad", "source": "mesh"}]},
+      {"id": "htk", "label": "Histidine–tryptophan–ketoglutarate solution (HTK)", "source": "htk_510k", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D019188", "relation": "broad", "source": "mesh"}]},
+      {"id": "celsior", "label": "Celsior", "source": "celsior_510k", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D019188", "relation": "broad", "source": "mesh"}]},
+      {"id": "igl_1", "label": "Institut Georges Lopez solution (IGL-1)", "source": "dondero_2010", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D019188", "relation": "broad", "source": "mesh"}]},
+      {"id": "steen", "label": "STEEN Solution", "source": "steen_2023"},
+      {"id": "vs55", "label": "VS55", "source": "han_2023"},
+      {"id": "m22", "label": "M22", "source": "fahy_2004"},
+      {"id": "dp6", "label": "DP6", "source": "jimenez_rios_2006"},
+      {"id": "vmp", "label": "VMP", "source": "han_2023"}
+    ],
+    "specimen": [
+      {"id": "kidney", "label": "Kidney", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002113", "relation": "exact", "source": "uberon"}]},
+      {"id": "liver", "label": "Liver", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002107", "relation": "exact", "source": "uberon"}]},
+      {"id": "heart", "label": "Heart", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0000948", "relation": "exact", "source": "uberon"}]},
+      {"id": "lung", "label": "Lung", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002048", "relation": "exact", "source": "uberon"}]},
+      {"id": "pancreas", "label": "Pancreas", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0001264", "relation": "exact", "source": "uberon"}]},
+      {"id": "small_intestine", "label": "Small intestine", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002108", "relation": "exact", "source": "uberon"}]},
+      {"id": "brain", "label": "Brain", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0000955", "relation": "exact", "source": "uberon"}]},
+      {"id": "cornea", "label": "Cornea", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0000964", "relation": "exact", "source": "uberon"}]},
+      {"id": "cardiomyocyte", "label": "Cardiac muscle cell", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CL_0000746", "relation": "exact", "source": "cl"}]},
+      {"id": "hepatocyte", "label": "Hepatocyte", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CL_0000182", "relation": "exact", "source": "cl"}]}
+    ],
+    "specimen_kind": [
+      {"id": "organ", "label": "Organ"},
+      {"id": "tissue", "label": "Tissue"},
+      {"id": "cells", "label": "Cells"},
+      {"id": "whole_organism", "label": "Whole organism"}
+    ],
+    "species": [
+      {"id": "human", "label": "Homo sapiens", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9606", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "rat", "label": "Rattus norvegicus", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_10116", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "mouse", "label": "Mus musculus", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_10090", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "pig", "label": "Sus scrofa", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9823", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "dog", "label": "Canis lupus familiaris", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9615", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "rabbit", "label": "Oryctolagus cuniculus", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9986", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "zebrafish", "label": "Danio rerio", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_7955", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "rhesus_macaque", "label": "Macaca mulatta", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9544", "relation": "exact", "source": "ncbitaxon"}]},
+      {"id": "cynomolgus_macaque", "label": "Macaca fascicularis", "mappings": [{"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9541", "relation": "exact", "source": "ncbitaxon"}]}
+    ],
+    "donor_kind": [
+      {"id": "living", "label": "Living organ donor", "mappings": [{"iri": "http://www.ebi.ac.uk/efo/EFO_0009634", "relation": "broad", "source": "efo"}]},
+      {"id": "dbd", "label": "Organ donor after brain death (DBD)", "mappings": [{"iri": "http://www.ebi.ac.uk/efo/EFO_0009634", "relation": "broad", "source": "efo"}]},
+      {"id": "dcd", "label": "Organ donor after circulatory death (DCD)", "source": "bts_dcd", "mappings": [{"iri": "http://www.ebi.ac.uk/efo/EFO_0009634", "relation": "broad", "source": "efo"}]}
+    ],
+    "environment": [
+      {"id": "in_vivo", "label": "In vivo"},
+      {"id": "ex_vivo", "label": "Ex vivo"},
+      {"id": "in_vitro", "label": "In vitro"}
+    ],
+    "outcome_type": [
+      {"id": "viability", "label": "Viability"},
+      {"id": "function", "label": "Function"},
+      {"id": "transplantation", "label": "Transplantation", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D014180", "relation": "exact", "source": "mesh"}]},
+      {"id": "recipient_survival", "label": "Recipient survival", "source": "vittal_2020"},
+      {"id": "graft_survival", "label": "Graft survival", "source": "vittal_2020", "mappings": [{"iri": "http://id.nlm.nih.gov/mesh/D006085", "relation": "broad", "source": "mesh"}]},
+      {"id": "injury", "label": "Injury"},
+      {"id": "toxicity", "label": "Toxicity"},
+      {"id": "viability_criteria_assessment", "label": "Assessment against named viability criteria", "source": "vittal_2020"},
+      {"id": "structural_state", "label": "Structural state", "source": "tessier_2022"},
+      {"id": "other", "label": "Other outcome type"}
+    ],
+    "assay": [
+      {"id": "cell_viability_assay", "label": "Cell viability assay", "mappings": [{"iri": "http://purl.obolibrary.org/obo/OBI_0003583", "relation": "exact", "source": "obi"}]}
+    ],
+    "event_direction": [
+      {"id": "success", "label": "Success event"},
+      {"id": "failure", "label": "Failure event"},
+      {"id": "neutral", "label": "Neutral event"}
+    ],
+    "cpa": [
+      {"id": "dimethyl_sulfoxide", "label": "Dimethyl sulfoxide (DMSO)", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_28262", "relation": "exact", "source": "chebi"}]},
+      {"id": "ethylene_glycol", "label": "Ethylene glycol", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_30742", "relation": "exact", "source": "chebi"}]},
+      {"id": "propylene_glycol", "label": "Propylene glycol", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_16997", "relation": "exact", "source": "chebi"}]},
+      {"id": "formamide", "label": "Formamide", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_16397", "relation": "exact", "source": "chebi"}]},
+      {"id": "glycerol", "label": "Glycerol", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_17754", "relation": "exact", "source": "chebi"}]},
+      {"id": "mannitol", "label": "Mannitol", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_29864", "relation": "exact", "source": "chebi"}]},
+      {"id": "sucrose", "label": "Sucrose", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_17992", "relation": "exact", "source": "chebi"}]},
+      {"id": "trehalose", "label": "Trehalose", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_27082", "relation": "exact", "source": "chebi"}]},
+      {"id": "raffinose", "label": "Raffinose", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_16634", "relation": "exact", "source": "chebi"}]},
+      {"id": "polyethylene_glycol", "label": "Polyethylene glycol", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_749470", "relation": "exact", "source": "chebi"}]}
+    ],
+    "perfusate_component": [
+      {"id": "erythrocyte", "label": "Erythrocyte", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CL_0000232", "relation": "exact", "source": "cl"}]},
+      {"id": "heparin", "label": "Heparin", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_28304", "relation": "exact", "source": "chebi"}]},
+      {"id": "glucose", "label": "Glucose", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_17234", "relation": "exact", "source": "chebi"}]},
+      {"id": "glutathione", "label": "Glutathione", "mappings": [{"iri": "http://purl.obolibrary.org/obo/CHEBI_16856", "relation": "exact", "source": "chebi"}]},
+      {"id": "hemoglobin_based_oxygen_carrier", "label": "Hemoglobin-based oxygen carrier", "source": "laing_2017"},
+      {"id": "albumin", "label": "Albumin", "source": "vittal_protocol_2017"},
+      {"id": "antibiotic", "label": "Antibiotic", "source": "vittal_protocol_2017"},
+      {"id": "vasodilator", "label": "Vasodilator", "source": "vittal_protocol_2017"},
+      {"id": "insulin", "label": "Insulin", "source": "vittal_protocol_2017"},
+      {"id": "nutrient", "label": "Nutrient", "source": "vittal_protocol_2017"}
+    ],
+    "perfusate_component_role": [
+      {"id": "oxygen_carrier", "label": "Oxygen carrier"},
+      {"id": "colloid", "label": "Colloid"},
+      {"id": "additive", "label": "Additive"},
+      {"id": "cpa", "label": "Cryoprotective agent"},
+      {"id": "other", "label": "Other component role"}
+    ],
+    "perfusate_management": [
+      {"id": "recirculating", "label": "Recirculating"},
+      {"id": "single_pass", "label": "Single pass"},
+      {"id": "partial_exchange", "label": "Partial exchange"},
+      {"id": "replacement", "label": "Replacement"},
+      {"id": "other", "label": "Other circuit management"}
+    ],
+    "perfusion_waveform": [
+      {"id": "pulsatile", "label": "Pulsatile"},
+      {"id": "continuous", "label": "Continuous nonpulsatile"},
+      {"id": "other", "label": "Other waveform"}
+    ],
+    "perfusion_control": [
+      {"id": "pressure_controlled", "label": "Pressure controlled"},
+      {"id": "flow_controlled", "label": "Flow controlled"},
+      {"id": "other", "label": "Other control mode"}
+    ],
+    "perfusion_schedule": [
+      {"id": "single_session", "label": "Single session"},
+      {"id": "intermittent", "label": "Intermittent"},
+      {"id": "other", "label": "Other perfusion schedule"}
+    ],
+    "access_configuration": [
+      {"id": "single_inlet", "label": "Single inlet"},
+      {"id": "dual_inlet", "label": "Dual inlet"},
+      {"id": "other", "label": "Other access configuration"}
+    ],
+    "outlet_kind": [
+      {"id": "vascular_return", "label": "Vascular return"},
+      {"id": "urine", "label": "Urinary drainage"},
+      {"id": "bile", "label": "Biliary drainage"},
+      {"id": "other", "label": "Other outlet"}
+    ],
+    "perfusion_access": [
+      {"id": "artery", "label": "Artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0001637", "relation": "exact", "source": "uberon"}]},
+      {"id": "hepatic_artery", "label": "Hepatic artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0001193", "relation": "exact", "source": "uberon"}]},
+      {"id": "renal_artery", "label": "Renal artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0001184", "relation": "exact", "source": "uberon"}]},
+      {"id": "hepatic_portal_vein", "label": "Hepatic portal vein", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0001639", "relation": "exact", "source": "uberon"}]},
+      {"id": "aorta", "label": "Aorta", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0000947", "relation": "exact", "source": "uberon"}]},
+      {"id": "pulmonary_artery", "label": "Pulmonary artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002012", "relation": "exact", "source": "uberon"}]},
+      {"id": "vena_cava", "label": "Vena cava", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0004087", "relation": "exact", "source": "uberon"}]},
+      {"id": "trachea", "label": "Trachea", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0003126", "relation": "exact", "source": "uberon"}]},
+      {"id": "ureter", "label": "Ureter", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0000056", "relation": "exact", "source": "uberon"}]},
+      {"id": "bile_duct", "label": "Bile duct", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002394", "relation": "exact", "source": "uberon"}]},
+      {"id": "uterine_artery", "label": "Uterine artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002493", "relation": "exact", "source": "uberon"}]},
+      {"id": "femoral_artery", "label": "Femoral artery", "mappings": [{"iri": "http://purl.obolibrary.org/obo/UBERON_0002060", "relation": "exact", "source": "uberon"}]}
+    ],
+    "stage_purpose": [
+      {"id": "preservation", "label": "Preservation"},
+      {"id": "viability_assessment", "label": "Viability assessment"},
+      {"id": "reconditioning", "label": "Reconditioning"},
+      {"id": "pretransplant_preparation", "label": "Pretransplant preparation"},
+      {"id": "other", "label": "Other stage purpose"}
+    ],
+    "oxygenation": [
+      {"id": "oxygenated", "label": "Oxygenated"},
+      {"id": "none", "label": "Explicitly no oxygenation"},
+      {"id": "deoxygenated", "label": "Actively deoxygenated"},
+      {"id": "other", "label": "Other oxygenation"}
+    ],
+    "water_state": [
+      {"id": "glass", "label": "Glass"},
+      {"id": "supercooled", "label": "Supercooled liquid"},
+      {"id": "ice", "label": "Ice"},
+      {"id": "liquid", "label": "Liquid"},
+      {"id": "partially_frozen", "label": "Partially frozen"}
+    ],
+    "ischemia_interval_type": [
+      {"id": "warm", "label": "Warm ischemia as defined by the source", "source": "bts_dcd"},
+      {"id": "agonal_warm", "label": "DCD agonal interval", "source": "bts_dcd"},
+      {"id": "functional_warm", "label": "DCD functional warm ischemia", "source": "bts_dcd"},
+      {"id": "cold", "label": "Cold ischemia as defined by the source", "source": "van_rijn_2021"},
+      {"id": "pre_perfusion", "label": "Interval before ex situ perfusion starts", "source": "mp_nomenclature"},
+      {"id": "other", "label": "Other ischemia interval"}
+    ],
+    "perfusion_marker": [
+      {"id": "lactate", "label": "Lactate concentration", "source": "bruinsma_2014"},
+      {"id": "lactate_clearance", "label": "Lactate clearance as reported", "source": "vittal_2020"},
+      {"id": "ph", "label": "pH", "source": "bruinsma_2014"},
+      {"id": "po2", "label": "Oxygen partial pressure", "source": "bruinsma_2014"},
+      {"id": "pco2", "label": "Carbon dioxide partial pressure", "source": "bruinsma_2014"},
+      {"id": "bicarbonate", "label": "Bicarbonate concentration", "source": "bruinsma_2014"},
+      {"id": "vascular_resistance", "label": "Vascular resistance", "source": "bruinsma_2014"},
+      {"id": "bile_output", "label": "Bile output", "source": "bruinsma_2014"},
+      {"id": "urine_output", "label": "Urine output", "source": "han_2023"},
+      {"id": "oxygen_consumption", "label": "Oxygen consumption", "source": "bruinsma_2014"},
+      {"id": "alt", "label": "Alanine aminotransferase activity", "source": "bruinsma_2014"},
+      {"id": "ast", "label": "Aspartate aminotransferase activity", "source": "vittal_2020"},
+      {"id": "glucose", "label": "Glucose concentration", "source": "bruinsma_2014"},
+      {"id": "atp", "label": "Adenosine triphosphate (ATP) measurement", "source": "bruinsma_2014"},
+      {"id": "other", "label": "Other perfusion marker"}
+    ],
+    "viability_criteria": [
+      {"id": "vittal_2020", "label": "VITTAL liver viability criteria in the 2020 trial report", "source": "vittal_2020"}
+    ],
+    "device": [
+      {"id": "perfusion_station", "label": "Perfusion station", "mappings": [{"iri": "http://purl.obolibrary.org/obo/OBI_0001067", "relation": "exact", "source": "obi"}]}
+    ],
+    "device_product": [
+      {"id": "liver_assist", "label": "Liver Assist", "source": "liver_assist_ifu"},
+      {"id": "organox_metra_liver", "label": "OrganOx metra liver perfusion system", "source": "metra_pma"},
+      {"id": "lifeport_kidney", "label": "LifePort Kidney Perfusion Transporter", "source": "lifeport_510k"}
+    ],
+    "perfusion_parameter": [
+      {"id": "tidal_volume", "label": "Tidal volume", "dimension": "volume", "quantity_required": true},
+      {"id": "tidal_volume_per_mass", "label": "Tidal volume per unit mass", "dimension": "volume_per_mass", "quantity_required": true},
+      {"id": "peep", "label": "Positive end-expiratory pressure (PEEP)", "dimension": "pressure", "quantity_required": true},
+      {"id": "ventilation_rate", "label": "Ventilation rate", "dimension": "inverse_time", "quantity_required": true},
+      {"id": "sweep_gas_flow", "label": "Sweep gas flow", "dimension": "volume_per_time", "quantity_required": true},
+      {"id": "dialysis", "label": "Dialysis", "dimension": "time", "quantity_required": false},
+      {"id": "hemofiltration", "label": "Hemofiltration", "dimension": "time", "quantity_required": false},
+      {"id": "hemoadsorption", "label": "Hemoadsorption", "dimension": "time", "quantity_required": false},
+      {"id": "other", "label": "Other circuit parameter"}
+    ]
+  }
+}

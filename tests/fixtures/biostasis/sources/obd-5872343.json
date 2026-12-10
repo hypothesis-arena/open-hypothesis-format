@@ -1,0 +1,171 @@
+{
+  "pmid": "5872343",
+  "doi": null,
+  "year": 1964,
+  "title": "Freezing of whole rat and dog kidney by perfusion of liquid nitrogen through the renal artery",
+  "arms": [
+    {
+      "label": "Азотное замораживание почек. 400 крыс-доноров Wistar, число почек не указано",
+      "object": "object:kidney",
+      "species": "species:rat",
+      "n_enrolled": 400,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "rat-frozen-flush",
+          "phase": "flush",
+          "regime": "regime:luminal_perfusion",
+          "duration": "15 min"
+        },
+        {
+          "id": "rat-frozen-cool",
+          "phase": "cooling",
+          "regime": "regime:luminal_perfusion",
+          "water_state": "water_state:ice",
+          "temperature": "-170 °C [approximate, measured]",
+          "duration": "30 min [approximate]",
+          "thermal_history": {
+            "profile": "Азот сначала комнатной температуры, затем быстро охлаждается. Около −170°C в пределах 20 минут или около 40 минут при более медленном варианте; Summary даёт около 30 минут. На рис. 3 есть отдельные профили разной скорости."
+          }
+        },
+        {
+          "id": "rat-frozen-warm",
+          "phase": "rewarming",
+          "regime": "regime:luminal_perfusion",
+          "temperature": "40 °C [measured]",
+          "thermal_history": {
+            "warming_method": "rewarming_method:convective_warming",
+            "profile": "Согревание потоком азота, при входе в канюлю 40°C."
+          }
+        },
+        {
+          "id": "rat-frozen-degas",
+          "phase": "rewarming"
+        },
+        {
+          "id": "rat-frozen-tyrode",
+          "phase": "reperfusion",
+          "regime": "regime:luminal_perfusion"
+        },
+        {
+          "id": "rat-frozen-dye-assessment",
+          "phase": "assessment",
+          "regime": "regime:luminal_perfusion"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "physical",
+          "description": "В отдельном описании быстрое охлаждение крысиных почек достигало −170 °C в пределах 20 мин.",
+          "value": "-170",
+          "unit": "°C",
+          "bound": "exact",
+          "followup": "None–20 min [upper_bound]",
+          "exposure_step": "rat-frozen-cool"
+        },
+        {
+          "kind": "physical",
+          "description": "При более медленном охлаждении достигалась сходная с −170 °C температура за 40 мин.",
+          "value": "-170",
+          "unit": "°C",
+          "bound": "approximate",
+          "followup": "40 min",
+          "exposure_step": "rat-frozen-cool"
+        },
+        {
+          "kind": "physical",
+          "description": "В Summary полное замораживание крысиных почек описано при температуре около −170 °C примерно за 30 мин.",
+          "value": "-170",
+          "unit": "°C",
+          "bound": "approximate",
+          "followup": "30 min [approximate]",
+          "exposure_step": "rat-frozen-cool"
+        },
+        {
+          "kind": "physical",
+          "description": "representative, рис. 3, профиль 1, сплошная линия слева направо, около 0 мин от собственного нуля охлаждения.",
+          "value": "20",
+          "unit": "°C",
+          "bound": "approximate",
+          "n_measured": 1,
+          "followup": "0 min [approximate]",
+          "exposure_step": "rat-frozen-cool"
+        },
+        {
+          "kind": "physical",
+          "description": "representative, рис. 3, профиль 1, сплошная линия слева направо, около 3 мин от собственного нуля охлаждения.",
+          "value": "-40",
+          "unit": "°C",
+          "bound": "approximate",
+          "n_measured": 1,
+          "followup": "3 min [approximate]",
+          "exposure_step": "rat-frozen-cool"
+        },
+        {
+          "kind": "physical",
+          "description": "representative, рис. 3, профиль 1, сплошная линия слева направо, около 5 мин от собственного нуля охлаждения, конечный к",
+          "value": "-160",
+          "unit": "°C",
+          "bound": "approximate",
+          "n_measured": 1,
+          "followup": "5 min [approximate]",
+          "exposure_step": "rat-frozen-cool"
+        }
+      ]
+    },
+    {
+      "label": "Замороженные почки беспородных собак без документированной немедленной реимплантации; число не установлено",
+      "object": "object:kidney",
+      "species": "species:dog",
+      "n_enrolled": null,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "dog-frozen-no-tx-flush",
+          "phase": "flush",
+          "regime": "regime:luminal_perfusion",
+          "duration": "15 min"
+        },
+        {
+          "id": "dog-frozen-no-tx-cool",
+          "phase": "cooling",
+          "regime": "regime:luminal_perfusion",
+          "water_state": "water_state:ice",
+          "temperature": "None–-120 °C [upper_bound, measured]",
+          "thermal_history": {
+            "profile": "Серия собак в целом: при переходе ниже −120°C обычно требуется около двух сроков крысиных опытов; абсолютные длительности не даны."
+          }
+        },
+        {
+          "id": "dog-frozen-no-tx-warm",
+          "phase": "rewarming",
+          "regime": "regime:luminal_perfusion",
+          "temperature": "40 °C [measured]",
+          "thermal_history": {
+            "warming_method": "rewarming_method:convective_warming",
+            "profile": "Согревание потоком азота, при входе в канюлю 40°C."
+          }
+        },
+        {
+          "id": "dog-frozen-no-tx-degas",
+          "phase": "rewarming"
+        },
+        {
+          "id": "dog-frozen-no-tx-tyrode",
+          "phase": "reperfusion",
+          "regime": "regime:luminal_perfusion"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "physical",
+          "description": "pooled: собачья серия охлаждения, без разбивки по дальнейшей судьбе почки. Почкам собак до температуры ниже −120 °C обыч",
+          "value": "2",
+          "unit": "ratio",
+          "bound": "approximate",
+          "exposure_step": "dog-frozen-no-tx-cool"
+        }
+      ]
+    }
+  ]
+}

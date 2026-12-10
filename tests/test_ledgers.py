@@ -19,7 +19,10 @@ LEDGERS = sorted((ROOT / 'examples/ledgers').glob('*.json'))
 # its closed term, so it does not apply yet (an item for 1.2).
 WITHOUT_LEDGER = {'muller-sheltering', 'intermittent-rapamycin-mtorc2', 'peto-paradox-mammals',
                   # Representation of the pre-ledger Muller reading; no new checks were run.
-                  'muller-child-sourced'}
+                  'muller-child-sourced',
+                  # Source-linked observations with no entailment assessment.
+                  'biostasis-extended-liver-perfusion', 'biostasis-kidney-cold-storage-and-nmp',
+                  'biostasis-nanowarmed-kidney', 'biostasis-partially-frozen-liver'}
 # Test only: the src passages of the example card are not in the repository.
 PASSAGE = 'passage not in the repository'
 

@@ -6,6 +6,10 @@
 | [cards/muller-child-sourced.json](cards/muller-child-sourced.json) | The same reading with a child-sourced open-question list (format 1.4, release 1.4.2) |
 | [cards/intermittent-rapamycin-mtorc2.json](cards/intermittent-rapamycin-mtorc2.json) | Intermittent rapamycin inhibits mTORC1 while largely sparing mTORC2 (OHF 1.1) |
 | [cards/peto-paradox-mammals.json](cards/peto-paradox-mammals.json) | Cancer mortality across mammals is largely independent of body mass and life expectancy and is associated with diet (OHF 1.1) |
+| [cards/biostasis-kidney-cold-storage-and-nmp.json](cards/biostasis-kidney-cold-storage-and-nmp.json) | Delayed graft function after static cold storage alone or followed by normothermic kidney perfusion (OHF 1.5) |
+| [cards/biostasis-extended-liver-perfusion.json](cards/biostasis-extended-liver-perfusion.json) | Lactate clearance during extended normothermic liver perfusion (OHF 1.5) |
+| [cards/biostasis-partially-frozen-liver.json](cards/biostasis-partially-frozen-liver.json) | Liver weight change after partial freezing (OHF 1.5) |
+| [cards/biostasis-nanowarmed-kidney.json](cards/biostasis-nanowarmed-kidney.json) | Recipient survival after transplantation of vitrified and nanowarmed rat kidneys (OHF 1.5) |
 
 [index.json](index.json) gives each card's ID, version, content hash, source and conversion metadata. Each card is a reading of one published article. Its added zone is a reading of the article by a language model. The authors have not reviewed it. A schema pass confirms a card's shape, not its scientific support.
 
@@ -62,6 +66,28 @@ Source: Dudley W. Lamming, [Rapamycin: the beginning of the end of aging?](https
 A separate pass judged the endpoint kinds, organism words, estimates and sample sizes against their passages; its verdicts are in `added.integrity.entailment`. The proximity rungs, the keys, the `requires` links and the alternative ids are checked by the schema and `tools/check_refs.py`, not by that pass. The card has no ledger, for the reason given above.
 
 Source: Orsolya Vincze et al., [Cancer risk across mammals](https://doi.org/10.1038/s41586-021-04224-5), Nature 2022, CC BY 4.0.
+
+## Biostasis (OHF 1.5)
+
+The [conversion rules](converters/ohf-biostasis-examples-1.0.0/RULES.md)
+record the scope and interpretation of the four examples. Each numeric
+value has a locator in a pinned source. All four articles are licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The added zone contains the structured reading.
+
+- Hosgood et al., *Nature Medicine* (2023), © The Author(s) 2023. The kidney study records delayed
+  graft function in the modified intention-to-treat population excluding
+  primary non-function. [DOI](https://doi.org/10.1038/s41591-023-02376-7)
+- Clarke et al., *Communications Medicine* (2024), © The Author(s) 2024,
+  modified publication 2025. The extended
+  liver perfusion example uses the corrected article and records two
+  reported lactate clearance medians. [DOI](https://doi.org/10.1038/s43856-024-00636-2) · [Author correction](https://doi.org/10.1038/s43856-025-01320-9)
+- Tessier et al., *Nature Communications* (2022), © The Author(s) 2022. The partial-freezing
+  example records liver weight changes during simulated transplantation.
+  [DOI](https://doi.org/10.1038/s41467-022-31490-2)
+- Han et al., *Nature Communications* (2023), © The Author(s) 2023. The vitrification example
+  records the published storage interval and recipient survival after
+  transplantation. [DOI](https://doi.org/10.1038/s41467-023-38824-8)
 
 ## Converter pins and entailment ledgers
 

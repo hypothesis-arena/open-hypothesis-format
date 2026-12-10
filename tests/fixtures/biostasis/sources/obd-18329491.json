@@ -1,0 +1,269 @@
+{
+  "pmid": "18329491",
+  "doi": "10.1016/j.jtcvs.2007.08.056",
+  "year": 2008,
+  "title": "Successful restoration of function of frozen and thawed isolated rat hearts",
+  "arms": [
+    {
+      "label": "Group 1: UW + 5% EG, directional freezing to −8 °C",
+      "object": "object:heart",
+      "species": "species:rat",
+      "n_enrolled": 8,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "freeze-eg5-procurement",
+          "phase": "procurement",
+          "solution": "solution:saline"
+        },
+        {
+          "id": "freeze-eg5-baseline",
+          "phase": "assessment",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20 min"
+        },
+        {
+          "id": "freeze-eg5-cardioplegia",
+          "phase": "flush",
+          "solution": "solution:university_of_wisconsin_solution",
+          "temperature": "4 °C [setpoint]",
+          "duration": "1 min"
+        },
+        {
+          "id": "freeze-eg5-eg-load",
+          "phase": "cpa_loading",
+          "regime": "regime:continuous_coronary_perfusion",
+          "solution": "solution:university_of_wisconsin_solution",
+          "duration": "3 min"
+        },
+        {
+          "id": "freeze-eg5-cool",
+          "phase": "cooling",
+          "regime": "regime:controlled_rate_freezing",
+          "solution": "solution:university_of_wisconsin_solution",
+          "temperature": "-8 °C [setpoint]",
+          "duration": "48 min [approximate]",
+          "thermal_history": {
+            "profile": "Core Dynamics: устройство предварительно доведено до 0 °C и удерживалось ≥20 мин до начала. Блоки −5 °C при начальных −0,5 °C/мин, затем −10 °C при −1,0 °C/мин. Для достижения −8 °C в миокарде устройство охлаждали до −15 °C. Фактический диапазон конечной эндокардиальной температуры −10…−7 °C (Methods)."
+          }
+        },
+        {
+          "id": "freeze-eg5-thaw",
+          "phase": "rewarming",
+          "solution": "solution:saline",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20–30 s [range]",
+          "thermal_history": {
+            "warming_method": "rewarming_method:convective_warming",
+            "profile": "Камеру погружали в ванну физиологического раствора при 37 °C до отделения сердца от окружающего льда."
+          }
+        },
+        {
+          "id": "freeze-eg5-reperfusion",
+          "phase": "reperfusion",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "duration": "60 min"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "perfusion_function",
+          "description": "+dP/dt, скорость роста давления в левом желудочке: доишемическое значение.",
+          "value": "2247.0",
+          "unit": "mm Hg/sec",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg5-baseline"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "+dP/dt, скорость роста давления в левом желудочке: восстановление, % собственного доишемического значения.",
+          "value": "26.8",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg5-reperfusion"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "−dP/dt, модуль скорости падения давления в левом желудочке: доишемическое значение.",
+          "value": "1934.0",
+          "unit": "mm Hg/sec",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg5-baseline"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "−dP/dt, модуль скорости падения давления в левом желудочке: восстановление, % собственного доишемического значения.",
+          "value": "24.9",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg5-reperfusion"
+        },
+        {
+          "marker": "marker:coronary_flow",
+          "kind": "perfusion_function",
+          "description": "Коронарный кровоток: доишемическое значение.",
+          "value": "13.6",
+          "unit": "mL/min",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg5-baseline"
+        },
+        {
+          "marker": "marker:coronary_flow",
+          "kind": "perfusion_function",
+          "description": "Коронарный кровоток: восстановление, % собственного доишемического значения.",
+          "value": "81.0",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 8,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg5-reperfusion"
+        }
+      ]
+    },
+    {
+      "label": "Group 2: UW + 10% EG, directional freezing to −8 °C",
+      "object": "object:heart",
+      "species": "species:rat",
+      "n_enrolled": 13,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "freeze-eg10-procurement",
+          "phase": "procurement",
+          "solution": "solution:saline"
+        },
+        {
+          "id": "freeze-eg10-baseline",
+          "phase": "assessment",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20 min"
+        },
+        {
+          "id": "freeze-eg10-cardioplegia",
+          "phase": "flush",
+          "solution": "solution:university_of_wisconsin_solution",
+          "temperature": "4 °C [setpoint]",
+          "duration": "1 min"
+        },
+        {
+          "id": "freeze-eg10-eg-load",
+          "phase": "cpa_loading",
+          "regime": "regime:continuous_coronary_perfusion",
+          "solution": "solution:university_of_wisconsin_solution",
+          "duration": "3 min"
+        },
+        {
+          "id": "freeze-eg10-cool",
+          "phase": "cooling",
+          "regime": "regime:controlled_rate_freezing",
+          "solution": "solution:university_of_wisconsin_solution",
+          "water_state": "water_state:partially_frozen",
+          "temperature": "-8 °C [setpoint]",
+          "duration": "48 min [approximate]",
+          "thermal_history": {
+            "profile": "Core Dynamics: устройство предварительно доведено до 0 °C и удерживалось ≥20 мин до начала. Блоки −5 °C при начальных −0,5 °C/мин, затем −10 °C при −1,0 °C/мин. Для достижения −8 °C в миокарде устройство охлаждали до −15 °C. Фактический диапазон конечной эндокардиальной температуры −10…−7 °C (Methods)."
+          }
+        },
+        {
+          "id": "freeze-eg10-thaw",
+          "phase": "rewarming",
+          "solution": "solution:saline",
+          "temperature": "37 °C [setpoint]",
+          "duration": "20–30 s [range]",
+          "thermal_history": {
+            "warming_method": "rewarming_method:convective_warming",
+            "profile": "Камеру погружали в ванну физиологического раствора при 37 °C до отделения сердца от окружающего льда."
+          }
+        },
+        {
+          "id": "freeze-eg10-reperfusion",
+          "phase": "reperfusion",
+          "regime": "regime:normothermic_machine_perfusion",
+          "solution": "solution:krebs_henseleit_buffer",
+          "duration": "60 min"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "perfusion_function",
+          "description": "+dP/dt, скорость роста давления в левом желудочке: доишемическое значение.",
+          "value": "2287.0",
+          "unit": "mm Hg/sec",
+          "bound": "exact",
+          "n_measured": 13,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg10-baseline"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "+dP/dt, скорость роста давления в левом желудочке: восстановление, % собственного доишемического значения.",
+          "value": "49.7",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 13,
+          "p_value": 0.05,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg10-reperfusion"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "−dP/dt, модуль скорости падения давления в левом желудочке: доишемическое значение.",
+          "value": "1939.0",
+          "unit": "mm Hg/sec",
+          "bound": "exact",
+          "n_measured": 13,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg10-baseline"
+        },
+        {
+          "kind": "perfusion_function",
+          "description": "−dP/dt, модуль скорости падения давления в левом желудочке: восстановление, % собственного доишемического значения.",
+          "value": "48.0",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 13,
+          "p_value": 0.05,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg10-reperfusion"
+        },
+        {
+          "marker": "marker:coronary_flow",
+          "kind": "perfusion_function",
+          "description": "Коронарный кровоток: доишемическое значение.",
+          "value": "13.0",
+          "unit": "mL/min",
+          "bound": "exact",
+          "n_measured": 13,
+          "followup": "20 min",
+          "exposure_step": "freeze-eg10-baseline"
+        },
+        {
+          "marker": "marker:coronary_flow",
+          "kind": "perfusion_function",
+          "description": "Коронарный кровоток: восстановление, % собственного доишемического значения.",
+          "value": "65.2",
+          "unit": "%",
+          "bound": "exact",
+          "n_measured": 13,
+          "followup": "60 min",
+          "exposure_step": "freeze-eg10-reperfusion"
+        }
+      ]
+    }
+  ]
+}
