@@ -547,11 +547,13 @@ def check_rights_basis(card, errors):
                             'public_domain_term and the conditions the expiry rests on'))
 
 
-def release_context(root=ROOT):
-    """The releases this tool knows: the release headings of its CHANGELOG, and its VERSION."""
+def release_context(root=ROOT, *, standard_version=None):
+    """Read the known release headings and the release bound to the card format."""
     known = re.findall(r'^## (\d+\.\d+\.\d+)\b', (root / 'CHANGELOG.md').read_text(), re.MULTILINE)
-    latest = root / 'VERSION-1.5'
-    return {'known': known, 'current': (latest if latest.exists() else root / 'VERSION').read_text().strip()}
+    marker = root / 'VERSION-1.5'
+    if standard_version != '1.5' or not marker.is_file():
+        marker = root / 'VERSION'
+    return {'known': known, 'current': marker.read_text().strip()}
 
 
 def release_tuple(version):
@@ -573,7 +575,7 @@ def check_release(card, errors, release=None):
     if '.'.join(version.split('.')[:2]) != card.get('standard_version'):
         errors.append(issue('REF_RELEASE_VERSION', 'added.by.standard_release.version',
                             f"Release {version} is not of OHF {card.get('standard_version')}"))
-    release = release if release is not None else release_context()
+    release = release if release is not None else release_context(standard_version=card.get('standard_version'))
     if version not in release['known'] or release_tuple(version) > release_tuple(release['current']):
         errors.append(issue('REF_RELEASE_UNKNOWN', 'added.by.standard_release.version',
                             f"Release {version} is not a release this tool knows (it is OHF {release['current']})"))
