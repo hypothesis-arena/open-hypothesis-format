@@ -1,0 +1,136 @@
+{
+  "schema": "ohf:biostasis-mappings@1",
+  "sources": {
+    "uberon": {
+      "version": "v2026-06-23 (data-version 2026-06-19)",
+      "release_header": "releases/2026-06-19",
+      "attribution": "Uberon ontology contributors",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "artifacts": [
+        {"iri": "https://github.com/obophenotype/uberon/releases/download/v2026-06-23/uberon.obo", "sha256": "sha256:7f06d8e8442008a67132a1599b652e86fe0c52d75c8d6bc5b0cc36a0031e6b3f"}
+      ],
+      "records": [
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0000056", "label": "ureter", "bindings": [{"group": "perfusion_access", "id": "ureter", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0000947", "label": "aorta", "bindings": [{"group": "perfusion_access", "id": "aorta", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0000948", "label": "heart", "bindings": [{"group": "specimen", "id": "heart", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0000955", "label": "brain", "bindings": [{"group": "specimen", "id": "brain", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0000964", "label": "cornea", "bindings": [{"group": "specimen", "id": "cornea", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001184", "label": "renal artery", "bindings": [{"group": "perfusion_access", "id": "renal_artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001193", "label": "hepatic artery", "bindings": [{"group": "perfusion_access", "id": "hepatic_artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001264", "label": "pancreas", "bindings": [{"group": "specimen", "id": "pancreas", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001637", "label": "artery", "bindings": [{"group": "perfusion_access", "id": "artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0001639", "label": "hepatic portal vein", "bindings": [{"group": "perfusion_access", "id": "hepatic_portal_vein", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002012", "label": "pulmonary artery", "bindings": [{"group": "perfusion_access", "id": "pulmonary_artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002048", "label": "lung", "bindings": [{"group": "specimen", "id": "lung", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002060", "label": "femoral artery", "bindings": [{"group": "perfusion_access", "id": "femoral_artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002107", "label": "liver", "bindings": [{"group": "specimen", "id": "liver", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002108", "label": "small intestine", "bindings": [{"group": "specimen", "id": "small_intestine", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002113", "label": "kidney", "bindings": [{"group": "specimen", "id": "kidney", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002394", "label": "bile duct", "bindings": [{"group": "perfusion_access", "id": "bile_duct", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0002493", "label": "uterine artery", "bindings": [{"group": "perfusion_access", "id": "uterine_artery", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0003126", "label": "trachea", "bindings": [{"group": "perfusion_access", "id": "trachea", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/UBERON_0004087", "label": "vena cava", "bindings": [{"group": "perfusion_access", "id": "vena_cava", "relation": "exact"}]}
+      ]
+    },
+    "cl": {
+      "version": "2026-06-08",
+      "release_header": "cl/releases/2026-06-08/cl-base.owl",
+      "attribution": "Cell Ontology Consortium",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "artifacts": [
+        {"iri": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-base.obo", "sha256": "sha256:c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7"}
+      ],
+      "records": [
+        {"iri": "http://purl.obolibrary.org/obo/CL_0000182", "label": "hepatocyte", "bindings": [{"group": "specimen", "id": "hepatocyte", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CL_0000232", "label": "erythrocyte", "bindings": [{"group": "perfusate_component", "id": "erythrocyte", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CL_0000746", "label": "cardiac muscle cell", "bindings": [{"group": "specimen", "id": "cardiomyocyte", "relation": "exact"}]}
+      ]
+    },
+    "ncbitaxon": {
+      "version": "2026-11-09",
+      "release_header": "ncbitaxon/releases/2026-11-09/subsets/taxslim.obo",
+      "attribution": "NCBI Taxonomy and the OBO Foundry NCBI organismal classification maintainers",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artifacts": [
+        {"iri": "https://github.com/obophenotype/ncbitaxon/releases/download/v2026-11-09/taxslim.obo", "sha256": "sha256:c19220a88095d48884a9c24457464b6246fae6f04de264eac4aebbaf32967112"}
+      ],
+      "records": [
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_10090", "label": "Mus musculus", "bindings": [{"group": "species", "id": "mouse", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_10116", "label": "Rattus norvegicus", "bindings": [{"group": "species", "id": "rat", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_7955", "label": "Danio rerio", "bindings": [{"group": "species", "id": "zebrafish", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9541", "label": "Macaca fascicularis", "bindings": [{"group": "species", "id": "cynomolgus_macaque", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9544", "label": "Macaca mulatta", "bindings": [{"group": "species", "id": "rhesus_macaque", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9606", "label": "Homo sapiens", "bindings": [{"group": "species", "id": "human", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9615", "label": "Canis lupus familiaris", "bindings": [{"group": "species", "id": "dog", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9823", "label": "Sus scrofa", "bindings": [{"group": "species", "id": "pig", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/NCBITaxon_9986", "label": "Oryctolagus cuniculus", "bindings": [{"group": "species", "id": "rabbit", "relation": "exact"}]}
+      ]
+    },
+    "chebi": {
+      "version": "258",
+      "release_header": "chebi/258",
+      "attribution": "Chemical Entities of Biological Interest (ChEBI), EMBL-EBI",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "artifacts": [
+        {"iri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo.gz", "sha256": "sha256:9df29f6d5683322b5856ef6c6fff90e3654bf4c03c4a2dd150c231e4ff431d66"}
+      ],
+      "records": [
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_16397", "label": "formamide", "bindings": [{"group": "cpa", "id": "formamide", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_16634", "label": "raffinose", "bindings": [{"group": "cpa", "id": "raffinose", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_16856", "label": "glutathione", "bindings": [{"group": "perfusate_component", "id": "glutathione", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_16997", "label": "propane-1,2-diol", "bindings": [{"group": "cpa", "id": "propylene_glycol", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_17234", "label": "glucose", "bindings": [{"group": "perfusate_component", "id": "glucose", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_17754", "label": "glycerol", "bindings": [{"group": "cpa", "id": "glycerol", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_17992", "label": "sucrose", "bindings": [{"group": "cpa", "id": "sucrose", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_27082", "label": "trehalose", "bindings": [{"group": "cpa", "id": "trehalose", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_28262", "label": "dimethyl sulfoxide", "bindings": [{"group": "cpa", "id": "dimethyl_sulfoxide", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_28304", "label": "heparin", "bindings": [{"group": "perfusate_component", "id": "heparin", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_29864", "label": "mannitol", "bindings": [{"group": "cpa", "id": "mannitol", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_30742", "label": "ethylene glycol", "bindings": [{"group": "cpa", "id": "ethylene_glycol", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/CHEBI_749470", "label": "polyethylene glycol", "bindings": [{"group": "cpa", "id": "polyethylene_glycol", "relation": "exact"}]}
+      ]
+    },
+    "obi": {
+      "version": "2026-11-03",
+      "release_header": "http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl",
+      "attribution": "Ontology for Biomedical Investigations Consortium",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "artifacts": [
+        {"iri": "http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl", "sha256": "sha256:467e12b47f5fffcae3231e9b9b6747b5903deb314887175482e3999a174babd9"}
+      ],
+      "records": [
+        {"iri": "http://purl.obolibrary.org/obo/OBI_0001067", "label": "perfusion station", "bindings": [{"group": "device", "id": "perfusion_station", "relation": "exact"}]},
+        {"iri": "http://purl.obolibrary.org/obo/OBI_0001953", "label": "freezing", "bindings": [{"group": "method", "id": "partial_freezing", "relation": "broad"}, {"group": "method", "id": "isochoric_freezing", "relation": "broad"}]},
+        {"iri": "http://purl.obolibrary.org/obo/OBI_0003583", "label": "cell viability assay", "bindings": [{"group": "assay", "id": "cell_viability_assay", "relation": "exact"}]}
+      ]
+    },
+    "efo": {
+      "version": "3.96.0",
+      "release_header": "http://www.ebi.ac.uk/efo/releases/v3.96.0/efo-base.owl",
+      "attribution": "EMBL-EBI Experimental Factor Ontology project",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "artifacts": [
+        {"iri": "https://github.com/EBISPOT/efo/releases/download/v3.96.0/efo-base.owl", "sha256": "sha256:a9e79716f9b143e0b545d2b330fd96ae72c718dc3ca9c4c394b931319042c17e"}
+      ],
+      "records": [
+        {"iri": "http://www.ebi.ac.uk/efo/EFO_0009634", "label": "organ donor", "bindings": [{"group": "donor_kind", "id": "living", "relation": "broad"}, {"group": "donor_kind", "id": "dbd", "relation": "broad"}, {"group": "donor_kind", "id": "dcd", "relation": "broad"}]}
+      ]
+    },
+    "mesh": {
+      "version": "2026",
+      "release_header": "2026",
+      "attribution": "U.S. National Library of Medicine (NLM), 2026 Medical Subject Headings (MeSH)",
+      "license": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+      "artifacts": [
+        {"iri": "https://id.nlm.nih.gov/mesh/2026/D006085.json", "sha256": "sha256:c5f6da7fce796772bc3934234e0c4ed8725bf0d520efeff17ea7b1ee85789a4d"},
+        {"iri": "https://id.nlm.nih.gov/mesh/2026/D014180.json", "sha256": "sha256:18e61949240dff1a25fe3007f43dcc50c9cf1af8f408ce891ef048245a0397fc"},
+        {"iri": "https://id.nlm.nih.gov/mesh/2026/D019188.json", "sha256": "sha256:5e2995debd521bccc3a26e7ace99f989bfe9348963932849ca2cb2df6f076e11"}
+      ],
+      "records": [
+        {"iri": "http://id.nlm.nih.gov/mesh/D006085", "label": "Graft Survival", "bindings": [{"group": "outcome_type", "id": "graft_survival", "relation": "broad"}]},
+        {"iri": "http://id.nlm.nih.gov/mesh/D014180", "label": "Transplantation", "bindings": [{"group": "outcome_type", "id": "transplantation", "relation": "exact"}]},
+        {"iri": "http://id.nlm.nih.gov/mesh/D019188", "label": "Organ Preservation Solutions", "bindings": [{"group": "solution", "id": "uw", "relation": "broad"}, {"group": "solution", "id": "htk", "relation": "broad"}, {"group": "solution", "id": "celsior", "relation": "broad"}, {"group": "solution", "id": "igl_1", "relation": "broad"}]}
+      ]
+    }
+  }
+}
