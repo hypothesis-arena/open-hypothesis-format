@@ -284,7 +284,12 @@ def test_a_derived_value_is_populated_for_gaps():
     change(card,QUANTITY+'/estimate',derived(4,'1',{'src':'quote_src','quote':'Reported input'}))
     assert_valid(card)
     path = 'profile.biostasis.studies[0].arms[0].outcomes[0].quantity.estimate'
-    card['added']['gaps'].append(gap(path))
+    searched = gap(path,'searched_not_found')
+    searched['query_ids'] = ['search']
+    searched['inspected_artifacts'] = [
+        {'kind':'artifact','sha256':'sha256:'+'1'*64,'json_pointer':'/body/results/0'}
+    ]
+    card['added']['gaps'].append(searched)
     assert ('GAP_PATH_POPULATED',path) in {(e['code'],e['path']) for e in gaps(card)['errors']}
 
 
@@ -588,6 +593,7 @@ def test_normalized_flow_requires_same_arm_inputs(variant):
     ('delete_inputs', 'REF_INPUT_SCHEMA', '/derivation'),
     ('add_src', 'REF_INPUT_SCHEMA', ''),
     ('missing_pointer', 'REF_BIOSTASIS_DERIVATION_REF', '/derivation/inputs/0/pointer'),
+    ('empty_terminal_locator', 'REF_BIOSTASIS_DERIVATION_REF', '/derivation/inputs/0/pointer'),
     ('self_cycle', 'REF_BIOSTASIS_DERIVATION_CYCLE', '/derivation/inputs/0/pointer'),
     ('long_cycle', 'REF_BIOSTASIS_DERIVATION_CYCLE', '/derivation/inputs/0/pointer'),
 ])
@@ -596,6 +602,7 @@ def test_derived_field_references(mutation, code, suffix):
     estimate_pointer = QUANTITY+'/estimate'
     mass = ARM+'/specimen/mass/estimate'
     target = mass+'/value/number'
+    change(card, mass+'/src', 'number_src')
     change(card, estimate_pointer, derived(2, '1', ref(target)))
     if mutation == 'long_cycle':
         second = PERFUSION+'/fio2/estimate'
@@ -606,6 +613,8 @@ def test_derived_field_references(mutation, code, suffix):
         change(card, estimate_pointer+'/derivation/'+mutation.removeprefix('delete_'), REMOVE)
     elif mutation == 'add_src':
         change(card, estimate_pointer+'/src', 'abstract')
+    elif mutation == 'empty_terminal_locator':
+        change(card, '/added/sources/number_src/locator', '')
     else:
         next_pointer = {'missing_pointer':'/missing', 'self_cycle':estimate_pointer+'/value/number',
                         'long_cycle':mass+'/value/number'}[mutation]
@@ -772,15 +781,25 @@ def test_ledger_refuses_stale_envelope_or_history(member, value, diagnostic):
     assert len(errors) == 1 and diagnostic in errors[0], errors
 
 
-def test_child_only_core_lists_still_require_explicit_release():
-    card = bio()
+@pytest.mark.parametrize('kind', ['uncertainties','alternative_explanations','opens','explains'])
+def test_child_only_core_lists_still_require_explicit_release(kind):
+    from tests.test_child_sourced_lists import card as with_child_list
+
+    card, _, pointer = with_child_list(kind, '1.5.0')
+    card['standard_version'] = '1.5'
+    card['vocabularies'].update(profiles=pin('profiles',3), biostasis=pin('biostasis'))
+    card['added']['layers']['profile']['domain'] = [BIO]
+    card['added']['layers']['profile']['biostasis'] = {}
+    if 'domain' in card['author']['layers']['profile']:
+        card['author']['layers']['profile']['domain'] = [BIO]
     assert_valid(card)
     ledger = with_ledger(card)
     assert not check_ledger.check(card,ledger)
+    assert any(item['pointer'].startswith(pointer+'/value/') for item in check_ledger.value_items(card))
     change(card, '/added/by/standard_release', REMOVE)
     assert check_refs.check(card)['errors']
     assert codes_and_paths({'errors':check_ledger.source_mode_errors(card)}) == {
-        ('REF_SOURCE_MODE','/added/layers/core/opens')
+        ('REF_SOURCE_MODE',pointer)
     }
 
 
@@ -826,6 +845,19 @@ def test_p_threshold_shape_and_unit(path,value,code,at):
     assert_valid(card)
     change(card,pointer+path,value)
     assert (code,pointer+at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('side,bad', [('lower',-.1),('upper',1.1)])
+def test_p_uncertainty_bounds_are_probabilities(side,bad):
+    from copy import deepcopy
+
+    card = bio()
+    pointer = STATISTIC+'/p'
+    change(card,pointer,{'uncertainty':deepcopy(CONFIDENCE)})
+    assert_valid(card)
+    at = pointer+f'/uncertainty/{side}/value/number'
+    change(card,at,bad)
+    assert ('REF_BIOSTASIS_PVALUE',at) in codes_and_paths(check_refs.check(card))
 
 
 def test_ns_requires_printed_wording_and_cannot_label_an_ordinary_quantity():

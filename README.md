@@ -64,7 +64,6 @@ CI runs the repository checks on every pull request and on `main`, using the [Gi
 ```sh
 .venv/bin/python -m pytest
 .venv/bin/python tools/check_mapping.py
-.venv/bin/python tools/check_mapping.py --version 1.5
 .venv/bin/python tools/build_field_reference.py --check
 .venv/bin/python tools/build_related_standards.py --check
 ```

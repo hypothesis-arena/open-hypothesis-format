@@ -24,7 +24,7 @@ jobs:
       - name: Catalogue, mapping and generated files
         run: |
           .venv/bin/python tools/check_mapping.py
-          .venv/bin/python tools/check_mapping.py --version 1.5
+          .venv/bin/python tools/check_biostasis_vocabulary.py --catalogue spec/field-catalogue-1.5.json
           .venv/bin/python tools/build_field_reference.py --check
           .venv/bin/python tools/build_summary_counts.py --check
           .venv/bin/python tools/build_related_standards.py --check

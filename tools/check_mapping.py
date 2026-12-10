@@ -216,8 +216,12 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', help='Explicit pinned public input manifest')
-    parser.add_argument('--version', choices=['1.5'], help='Check the OHF 1.5 catalogue and schema')
+    parser.add_argument('--version', choices=['1.4', '1.5'], help='Check only the selected release files')
     args = parser.parse_args()
     if args.profile and args.version:
-        parser.error('Choose the pinned public profile or the OHF 1.5 files')
+        parser.error('Choose a pinned public profile or release files')
+    if not (args.profile or args.version) and (ROOT / 'VERSION-1.5').is_file():
+        print(f'Standard mapping (OHF 1.4): {check()} paths checked')
+        print(f'Standard mapping (OHF 1.5): {check(version="1.5")} paths checked')
+        raise SystemExit(0)
     print(f'Standard mapping: {check(profile=args.profile, version=args.version)} paths checked')
