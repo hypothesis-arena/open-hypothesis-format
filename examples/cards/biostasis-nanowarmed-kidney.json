@@ -70,7 +70,7 @@
     "by": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6",
       "standard_release": {
         "version": "1.5.0"
@@ -440,5 +440,5 @@
     ],
     "source_class": "external_published"
   },
-  "content_hash": "sha256:c8d575b0176e38d530737684d16c11da039d588cd3876456ce6f57c0f374c4dc"
+  "content_hash": "sha256:6f795c603cd5e0684cd3b6f1f381f53d2e355bb2fc353d82d3604c5f634552b5"
 }

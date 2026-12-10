@@ -11,9 +11,10 @@ controlled terms. The article authors did not review these cards.
   sizes separately. Use the abstract and Table 2 for the adjusted odds ratio,
   its confidence interval, and its p-value. Keep the time origin at transplant.
 - Tessier et al. distinguish the five-day partially frozen arm from the
-  clinical oxygenator control. Carry the weight changes and their printed
-  dispersion from the Results for Fig. 4a. An unspecified plus/minus notation
-  remains in the source wording.
+  clinical oxygenator control. Carry the weight changes and their standard
+  deviations from the Results for Fig. 4a. The opening Results specify
+  mean ± SD throughout the text unless otherwise stated. Preserve the printed
+  values as well.
 - Han et al. retain the published storage interval and the survival endpoint
   in both transplant arms. The cohort denominators come from Fig. 7a and the
   survival counts from the accompanying Results.

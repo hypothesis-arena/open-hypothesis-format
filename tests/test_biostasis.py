@@ -323,7 +323,7 @@ def expanded():
                         'duration_below_tg': estimate(2, 'h')}
     stage['environment'] = sourced('ex_vivo')
     p = stage['perfusion']
-    p.update(active_duration=estimate(1, 'd'),
+    p.update(active_duration=estimate(1, 'd'), po2=estimate(100, 'mm[Hg]'),
              access={'configuration': term('dual_inlet'),
                      'inlets': [{'site': sourced('UBERON:0001193'), 'waveform': term('pulsatile'),
                                  'control': term('pressure_controlled')},
@@ -332,7 +332,7 @@ def expanded():
                      'outlets': [{'kind': term('vascular_return')}, {'kind': term('bile')}]},
              perfusate={'components': [{'role': term('oxygen_carrier'), 'name': sourced('an oxygen carrier')}]},
              management=[term('recirculating'), term('replacement')],
-             device={'build': term('commercial')},
+             device={'build': term('commercial'), 'product': sourced('liver_assist')},
              circuit={'oxygenator': term('membrane'), 'reservoir': term('closed')},
              flow=[{'role': term('setpoint'), 'quantity': estimate(1, 'mL/min')}],
              pressure=[{'role': term('measured'), 'quantity': estimate(1, 'kPa')}])
@@ -358,7 +358,10 @@ def expanded():
                                 'measure': sourced('Viability using a named set of criteria'),
                                 'criteria_ref': 'first', 'criteria_met': sourced(met)})
     arm['outcomes'][0]['criterion_as_printed'] = sourced('The published threshold')
-    study['comparisons'].append({'id': 'pooled', 'pooled_arm_refs': ['treatment', 'control']})
+    study['comparisons'].append({'id': 'pooled', 'pooled_arm_refs': ['treatment', 'control'],
+                                 'statistics': [{'measure':sourced('Pooled observation'),
+                                                 'quantity':estimate(.4)}]})
+    study['comparisons'][0]['statistics'][0]['test'] = sourced('Published test')
     study['comparisons'][0]['reference_comparison_ref'] = 'pooled'
     node(card, PROFILE + '/biostasis/studies').append({
         'id': 'other-study', 'viability_criteria': [{'id': 'other-criteria', 'name': sourced('Other criteria')}],
@@ -503,6 +506,8 @@ def test_domain_mutations(which, path, value, code, at):
         change(card, PROFILE+'/domain', [AGING] if which == 'aging' else [AGING,BIO])
     if which == 'author':
         change(card, '/author/layers/profile/domain', [BIO])
+    if path == PROFILE+'/biostasis':
+        value = node(bio(),path)
     assert_valid(card)
     change(card, path, value)
     assert (code, at) in codes_and_paths(check_refs.check(card))
@@ -566,15 +571,15 @@ def test_normalized_flow_requires_same_arm_inputs(variant):
     card = expanded()
     mass = '/specimen/mass/estimate/value/number'
     change(card, STUDY+'/arms/1/specimen', {'mass':estimate(2, 'kg')})
-    flow = PERFUSION+'/flow/0/quantity/estimate/value/number'
-    target = PERFUSION+'/flow/1/quantity'
+    flow = PERFUSION+'/flow/1/quantity/estimate/value/number'
+    target = PERFUSION+'/flow/0/quantity'
     inputs = [ref(flow),ref(ARM+mass)]
     normalized = derived(1, 'mL/(min.kg)', *inputs)
     q = {'estimate':normalized}
     if variant == 'bounded':
         q = interval(1,2,'mL/(min.kg)')
         q['bounds'] = {'lower':normalized,'upper':derived(2,'mL/(min.kg)',*inputs)}
-    node(card, PERFUSION+'/flow').append({'quantity':q})
+    node(card, PERFUSION+'/flow').insert(0,{'quantity':q})
     assert_valid(card)
     if variant == 'direct':
         change(card, target+'/estimate', datum(1,'mL/(min.kg)'))
@@ -585,6 +590,42 @@ def test_normalized_flow_requires_same_arm_inputs(variant):
     else:
         at = target+'/estimate/derivation/inputs'
         change(card, at, inputs[:1] if variant == 'missing_mass' else [ref(flow),ref(STUDY+'/arms/1'+mass)])
+    assert ('REF_BIOSTASIS_NORMALIZED_FLOW',at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('substitute', ['mass_sd','flow_axis_precision'])
+def test_normalized_centre_refuses_non_estimate_operand(substitute):
+    card = expanded()
+    specimen_mass = ARM+'/specimen/mass'
+    absolute_flow = PERFUSION+'/flow/0/quantity'
+    change(card,specimen_mass+'/uncertainty',{'kind':sourced('sd'),'amount':datum(.1,'kg')})
+    change(card,absolute_flow+'/digitization',{'axis_precision':datum(.25,'mL/min')})
+    nominal_flow = ref(absolute_flow+'/estimate/value/number')
+    mass = ref(specimen_mass+'/estimate/value/number')
+    normalized = {'estimate':derived(1,'mL/(min.kg)',nominal_flow,mass)}
+    node(card,PERFUSION+'/flow').append({'quantity':normalized})
+    assert_valid(card)
+    at = PERFUSION+'/flow/1/quantity/estimate/derivation/inputs'
+    if substitute == 'mass_sd':
+        change(card,at+'/1/pointer',specimen_mass+'/uncertainty/amount/value/number')
+    else:
+        change(card,at+'/0/pointer',absolute_flow+'/digitization/axis_precision/value/number')
+    assert ('REF_BIOSTASIS_NORMALIZED_FLOW',at) in codes_and_paths(check_refs.check(card))
+
+
+def test_normalized_sd_uses_the_absolute_sd_and_mass_estimate():
+    card = expanded()
+    absolute = PERFUSION+'/flow/0/quantity'
+    mass = ref(ARM+'/specimen/mass/estimate/value/number')
+    change(card,absolute+'/uncertainty',{'kind':sourced('sd'),'amount':datum(.5,'mL/min')})
+    normalized = {'estimate':derived(1,'mL/(min.kg)',ref(absolute+'/estimate/value/number'),mass),
+                  'uncertainty':{'kind':sourced('sd'),
+                                 'amount':derived(.5,'mL/(min.kg)',
+                                                  ref(absolute+'/uncertainty/amount/value/number'),mass)}}
+    node(card,PERFUSION+'/flow').append({'quantity':normalized})
+    assert_valid(card)
+    at = PERFUSION+'/flow/1/quantity/uncertainty/amount/derivation/inputs'
+    change(card,at+'/0/pointer',absolute+'/estimate/value/number')
     assert ('REF_BIOSTASIS_NORMALIZED_FLOW',at) in codes_and_paths(check_refs.check(card))
 
 
@@ -605,9 +646,8 @@ def test_derived_field_references(mutation, code, suffix):
     change(card, mass+'/src', 'number_src')
     change(card, estimate_pointer, derived(2, '1', ref(target)))
     if mutation == 'long_cycle':
-        second = PERFUSION+'/fio2/estimate'
-        change(card, second, derived(.5, '1', {'src':'quote_src','quote':'Sourced start point'}))
-        change(card, mass, derived(1, 'kg', ref(second+'/value/number')))
+        change(card, estimate_pointer, derived(2, '1', {'src':'quote_src','quote':'Sourced start point'}))
+        change(card, mass, derived(1, 'kg', ref(estimate_pointer+'/value/number')))
     assert_valid(card)
     if mutation.startswith('delete_'):
         change(card, estimate_pointer+'/derivation/'+mutation.removeprefix('delete_'), REMOVE)
@@ -619,7 +659,6 @@ def test_derived_field_references(mutation, code, suffix):
         next_pointer = {'missing_pointer':'/missing', 'self_cycle':estimate_pointer+'/value/number',
                         'long_cycle':mass+'/value/number'}[mutation]
         if mutation == 'long_cycle':
-            estimate_pointer = second
             change(card, estimate_pointer+'/derivation/inputs/0', ref(next_pointer))
         else:
             change(card, estimate_pointer+suffix, next_pointer)
@@ -1014,3 +1053,152 @@ def test_card_hash_cli_detects_changed_card(tmp_path):
     path.write_text(json.dumps(card))
     result = run(command,capture_output=True,text=True,check=False)
     assert result.returncode != 0 and 'content_hash' in result.stderr+result.stdout
+
+
+def test_group_count_uses_dimensionless_count():
+    card = bio()
+    assert_valid(card)
+    at = ARM+'/n/value/unit'
+    change(card,at,'%')
+    assert ('REF_INPUT_SCHEMA',at) in codes_and_paths(check_refs.check(card))
+
+
+def test_duplicate_arm_id_without_comparison():
+    card = bio()
+    change(card,STUDY+'/comparisons',REMOVE)
+    assert_valid(card)
+    at = STUDY+'/arms/1/id'
+    change(card,at,'treatment')
+    assert ('REF_BIOSTASIS_DUPLICATE_ID',at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('which,key,value,code', [
+    ('assessment','criteria_ref',REMOVE,'REF_INPUT_SCHEMA'),
+    ('assessment','criteria_met',REMOVE,'REF_INPUT_SCHEMA'),
+    ('ordinary','criteria_ref','first','REF_INPUT_SCHEMA'),
+    ('ordinary','criteria_met',True,'REF_INPUT_SCHEMA'),
+    ('assessment','criteria_ref','other-criteria','REF_BIOSTASIS_CRITERIA_REF'),
+    ('assessment','criteria_ref','missing','REF_BIOSTASIS_CRITERIA_REF'),
+])
+def test_named_criteria_attach_only_to_criteria_assessments(which,key,value,code):
+    card = expanded()
+    outcomes = node(card,ARM+'/outcomes')
+    outcomes.append(outcomes.pop(0))
+    assert_valid(card)
+    target = ARM+('/outcomes/0' if which == 'assessment' else '/outcomes/2')
+    change(card,target+'/'+key,value)
+    at = target if code == 'REF_INPUT_SCHEMA' else target+'/'+key
+    assert (code,at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('key,value,code,at', [
+    ('/pooled_arm_refs/1',REMOVE,'REF_INPUT_SCHEMA','/pooled_arm_refs'),
+    ('/reference_arm_ref','control','REF_INPUT_SCHEMA',''),
+    ('/pooled_arm_refs/1','treatment','REF_BIOSTASIS_POOLED_ARM_DUPLICATE','/pooled_arm_refs/1'),
+    ('/pooled_arm_refs/1','other-arm','REF_BIOSTASIS_ARM_REF','/pooled_arm_refs/1'),
+])
+def test_pooled_comparison_uses_its_own_distinct_arms(key,value,code,at):
+    card = expanded()
+    comparisons = node(card,STUDY+'/comparisons')
+    comparisons.reverse()
+    assert_valid(card)
+    change(card,COMPARISON+key,value)
+    assert (code,COMPARISON+at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('which,path,value,at', [
+    ('static',STAGE+'/oxygenation/value/id','unknown',STAGE+'/oxygenation/value/id'),
+    ('static',STAGE+'/oxygenation/src',REMOVE,STAGE+'/oxygenation'),
+    ('structural',OUTCOME+'/type/value/id','unknown',OUTCOME+'/type/value/id'),
+    ('organism',ARM+'/specimen/kind/value/id','unknown',ARM+'/specimen/kind/value/id'),
+])
+def test_closed_codes_on_matrix_controls(which,path,value,at):
+    card = expanded()
+    if which == 'static':
+        change(card,STAGE+'/phase',term('storage'))
+        change(card,STAGE+'/method',term('static_cold_storage'))
+    elif which == 'structural':
+        change(card,OUTCOME+'/type',term('structural_state'))
+    else:
+        change(card,ARM+'/specimen/kind',term('whole_organism'))
+        change(card,ARM+'/specimen/term',REMOVE)
+    assert_valid(card)
+    change(card,path,value)
+    assert ('REF_INPUT_SCHEMA',at) in codes_and_paths(check_refs.check(card))
+
+
+def test_circuit_control_keeps_named_solution_and_component_sources():
+    card = expanded()
+    port = node(card,PERFUSION)
+    port['perfusate']['components'].extend([
+        {'role':term('colloid'),'name':sourced('Published colloid','ci_src')},
+        {'role':term('additive'),'name':sourced('Published additive','number_src')},
+    ])
+    port['flow'].append({'as_printed':sourced('The paper reports a flow per unit specimen mass.')})
+    change(card,STAGE+'/solution',{'id':sourced('uw')})
+    assert_valid(card)
+    assert check_ledger.check(card,with_ledger(card)) == []
+
+
+def test_significance_does_not_require_a_test_for_each_result():
+    card = expanded()
+    change(card,STATISTIC+'/test',REMOVE)
+    change(card,STUDY+'/statistical_methods',[sourced('The paper lists its tests in Methods.')])
+    assert_valid(card)
+
+
+def test_point_time_interval_requires_lower_bound():
+    card = expanded()
+    change(card,POINT+'/elapsed',interval(0,5,'h'))
+    assert_valid(card)
+    at = POINT+'/elapsed/bounds'
+    change(card,at+'/lower',REMOVE)
+    assert ('REF_INPUT_SCHEMA',at) in codes_and_paths(check_refs.check(card))
+
+
+@pytest.mark.parametrize('include_aging',[False,True])
+def test_current_profile_ledger_with_measurements(include_aging):
+    card = bio()
+    if include_aging:
+        profile = node(card,PROFILE)
+        profile['domain'] = [AGING,BIO]
+        atom = node(card,'/added/layers/core/atoms/0/id')
+        profile['aging_hallmarks'] = sourced([{'hallmark':'deregulated_nutrient_sensing','atom_refs':[atom]}])
+        card['vocabularies']['hallmarks'] = pin('hallmarks')
+    ledger = with_ledger(card)
+    assert_valid(card)
+    assert check_ledger.check(card,ledger) == []
+    assert '/added/layers/core/opens/value/0|src' in ledger['entries']
+    assert QUANTITY+'/estimate|src' in ledger['entries']
+
+
+@pytest.mark.parametrize('name',['dialysis','hemofiltration','hemoadsorption'])
+def test_blood_purification_does_not_require_duration(name):
+    card = bio()
+    change(card,PERFUSION+'/parameters/1/name/id',name)
+    assert_valid(card)
+    assert 'quantity' not in node(card,PERFUSION+'/parameters/1')
+
+
+def test_public_examples_keep_reported_dispersion_and_observation_intervals():
+    cards = ROOT/'examples/cards'
+    tessier = load(cards/'biostasis-partially-frozen-liver.json')
+    expected = [(-4.67,5.13),(26,15.13)]
+    for arm,(mean,sd) in zip(node(tessier,STUDY+'/arms'),expected,strict=True):
+        quantity = arm['outcomes'][0]['quantity']
+        assert quantity['estimate']['value'] == {'number':mean,'unit':'%'}
+        assert quantity['uncertainty']['kind']['value'] == 'sd'
+        assert quantity['uncertainty']['amount']['value'] == {'number':sd,'unit':'%'}
+        assert quantity['uncertainty']['kind']['src'] != quantity['uncertainty']['amount']['src']
+    hosgood = load(cards/'biostasis-kidney-cold-storage-and-nmp.json')
+    ci = node(hosgood,STATISTIC+'/quantity/uncertainty')
+    assert ci['kind']['value'] == 'ci'
+    assert [ci[part]['value']['number'] for part in ('lower','upper','level')] == [.69,1.84,95]
+    han = load(cards/'biostasis-nanowarmed-kidney.json')
+    duration = node(han,STUDY+'/arms/1/stages/0/duration')
+    assert [duration['bounds'][part]['value']['number'] for part in ('lower','upper')] == [1,100]
+    clarke = load(cards/'biostasis-extended-liver-perfusion.json')
+    points = node(clarke,ARM+'/series/0/points')
+    assert [p['quantity']['as_printed']['value'] for p in points] == [
+        '7.98 (1.63–16.03) mmol/hour','5.78 (4.98–7.63) mmol/hour'
+    ]

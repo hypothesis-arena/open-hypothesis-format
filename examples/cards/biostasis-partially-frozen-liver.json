@@ -70,7 +70,7 @@
     "by": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6",
       "standard_release": {
         "version": "1.5.0"
@@ -203,6 +203,19 @@
                         "as_printed": {
                           "value": "−4.67 ± 5.13%",
                           "src": "weight-gain"
+                        },
+                        "uncertainty": {
+                          "kind": {
+                            "value": "sd",
+                            "src": "dispersion-convention"
+                          },
+                          "amount": {
+                            "value": {
+                              "number": 5.13,
+                              "unit": "%"
+                            },
+                            "src": "weight-gain"
+                          }
                         }
                       }
                     }
@@ -328,6 +341,19 @@
                         "as_printed": {
                           "value": "26.00 ± 15.13%",
                           "src": "weight-gain"
+                        },
+                        "uncertainty": {
+                          "kind": {
+                            "value": "sd",
+                            "src": "dispersion-convention"
+                          },
+                          "amount": {
+                            "value": {
+                              "number": 15.13,
+                              "unit": "%"
+                            },
+                            "src": "weight-gain"
+                          }
                         }
                       }
                     }
@@ -393,6 +419,13 @@
         "accessed_at": "2026-12-10T13:01:52Z",
         "tool": "PMC Open Access JATS XML",
         "sha256": "sha256:03ac5623cdd7f97e8b658976f70e87136ca9704d5f28881c11f3fdafe2e230f5"
+      },
+      "dispersion-convention": {
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9287450.1/PMC9287450.1.xml",
+        "locator": "Results, opening paragraph of the initial efforts subsection, mean ± SD convention",
+        "accessed_at": "2026-12-10T13:01:52Z",
+        "tool": "PMC Open Access JATS XML",
+        "sha256": "sha256:03ac5623cdd7f97e8b658976f70e87136ca9704d5f28881c11f3fdafe2e230f5"
       }
     },
     "budget": {
@@ -415,5 +448,5 @@
     ],
     "source_class": "external_published"
   },
-  "content_hash": "sha256:050391f71ae82452fac6a45d8384c6a75bc38ae74974d4f409da0c5f024391d5"
+  "content_hash": "sha256:d1c3e70efb030d06825e776d647df4098bff917de1dd2982dd9311f5a3c5ae70"
 }

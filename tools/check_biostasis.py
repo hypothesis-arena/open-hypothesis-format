@@ -32,6 +32,10 @@ MARKER_UNITS = {
     'alt': ('U/L',), 'ast': ('U/L',), 'glucose': ('mol/L','g/L'), 'atp': ('mol/kg','mol/L'),
 }
 FRACTION_LIMITS = {'1': 1, '%': 100}
+FLOW_OPERAND = re.compile(
+    r'(?P<quantity>/stages/[0-9]+/perfusion/flow/[0-9]+/quantity)/'
+    r'(?P<part>estimate|bounds/(?:lower|upper)|uncertainty/(?:amount|lower|upper))/value/number')
+MASS_BOUND = {'bounds/lower': 'bounds/upper', 'bounds/upper': 'bounds/lower'}
 
 
 def issue(code, path, message):
@@ -144,7 +148,7 @@ def check_quantity(path, quantity, nodes, parameters, sources, errors):
         if part != 'uncertainty/amount' and FIELD_UNITS.get(key) == ('h',) and number < 0:
             errors.append(issue('TIME', address + '/value/number', 'Time cannot be negative'))
         if key == 'quantity' and '/flow/' in path and actual == dimension('L/min/kg'):
-            check_normalized_flow(path, address, measurement, nodes, errors)
+            check_normalized_flow(path, part, measurement, nodes, errors)
     for interval in ('bounds', 'uncertainty'):
         bounds = quantity.get(interval, {})
         if 'lower' in bounds and 'upper' in bounds and bounds['lower']['value']['number'] > bounds['upper']['value']['number']:
@@ -156,22 +160,40 @@ def check_quantity(path, quantity, nodes, parameters, sources, errors):
                             'Use the same unit for axis precision and the quantity'))
 
 
-def check_normalized_flow(path, address, measurement, nodes, errors):
+def check_normalized_flow(path, part, measurement, nodes, errors):
+    address = f'{path}/{part}'
     derivation = measurement.get('derivation')
     if derivation is None:
         errors.append(issue('NORMALIZED_FLOW', address, 'Normalized flow needs a derivation'))
         return
     arm = '/'.join(path.split('/')[:path.split('/').index('arms') + 2])
-    targets = [row['pointer'] for row in derivation['inputs'] if row.get('kind') == 'card']
-    has_mass = any(target.startswith(arm + '/specimen/mass/') and target.endswith('/value/number')
-                   and target in nodes for target in targets)
-    has_flow = any(target.startswith(arm + '/stages/') and '/perfusion/flow/' in target
-                   and target.endswith('/value/number') and target in nodes
-                   and dimension(nodes.get(target.removesuffix('/number'), {}).get('unit','')) == dimension('L/min')
-                   for target in targets)
+    targets = {row['pointer'] for row in derivation['inputs']
+               if row.get('kind') == 'card' and row['pointer'] in nodes}
+    mass_parts = {'estimate'}
+    absolute_parts = {part}
+    if part in MASS_BOUND:
+        # A lower flow divided by the upper mass gives a lower normalized bound.
+        mass_parts.add(MASS_BOUND[part])
+        absolute_parts.add('estimate')
+    has_mass = any(f'{arm}/specimen/mass/{candidate}/value/number' in targets for candidate in mass_parts)
+    uncertainty = part.startswith('uncertainty/')
+    normalized_kind = unwrap(nodes[path]['uncertainty']['kind']) if uncertainty else None
+    has_flow = False
+    for target in targets:
+        if not target.startswith(arm + '/'):
+            continue
+        absolute = FLOW_OPERAND.fullmatch(target[len(arm):])
+        if absolute is None or absolute['part'] not in absolute_parts:
+            continue
+        if dimension(nodes[target.removesuffix('/number')]['unit']) != dimension('L/min'):
+            continue
+        if uncertainty and unwrap(nodes[arm + absolute['quantity']]['uncertainty']['kind']) != normalized_kind:
+            continue
+        has_flow = True
+        break
     if not (has_mass and has_flow):
         errors.append(issue('NORMALIZED_FLOW', address + '/derivation/inputs',
-                            'Reference the absolute flow and specimen mass of the same arm'))
+                            'Reference matching absolute flow and specimen mass components of the same arm'))
 
 
 def check_derivations(nodes, sources, errors):

@@ -114,7 +114,7 @@
   "biostasis-kidney-cold-storage-and-nmp": {
     "id": "h_biostasis-kidney-cold-storage-and-nmp",
     "version": 1,
-    "content_hash": "sha256:ac63a7cb8f3e7d198e097b0c57ba5552d386a3ac9a42aad15485ba4fa515f87e",
+    "content_hash": "sha256:bce1ad0b671b041bf86839aac5f43e0b4f35e0da67059225fdbb4ae2ff5cc79d",
     "source": {
       "kind": "paper",
       "citation": "Hosgood SA et al. Nat Med. 2023.",
@@ -129,14 +129,14 @@
     "conversion": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6"
     }
   },
   "biostasis-partially-frozen-liver": {
     "id": "h_biostasis-partially-frozen-liver",
     "version": 1,
-    "content_hash": "sha256:050391f71ae82452fac6a45d8384c6a75bc38ae74974d4f409da0c5f024391d5",
+    "content_hash": "sha256:d1c3e70efb030d06825e776d647df4098bff917de1dd2982dd9311f5a3c5ae70",
     "source": {
       "kind": "paper",
       "citation": "Tessier SN et al. Nat Commun. 2022.",
@@ -151,14 +151,14 @@
     "conversion": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6"
     }
   },
   "biostasis-nanowarmed-kidney": {
     "id": "h_biostasis-nanowarmed-kidney",
     "version": 1,
-    "content_hash": "sha256:c8d575b0176e38d530737684d16c11da039d588cd3876456ce6f57c0f374c4dc",
+    "content_hash": "sha256:6f795c603cd5e0684cd3b6f1f381f53d2e355bb2fc353d82d3604c5f634552b5",
     "source": {
       "kind": "paper",
       "citation": "Han Z et al. Nat Commun. 2023.",
@@ -173,14 +173,14 @@
     "conversion": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6"
     }
   },
   "biostasis-extended-liver-perfusion": {
     "id": "h_biostasis-extended-liver-perfusion",
     "version": 1,
-    "content_hash": "sha256:66e9c2a19f1191477e4f47759666297ed996ef26bb73abb3648fd00b49226822",
+    "content_hash": "sha256:f336f94a9fa8d218e6104cbe2e4168e670cb8bf82c1fe7c29c8061075ef13445",
     "source": {
       "kind": "paper",
       "citation": "Clarke G et al. Commun Med. 2024; corrected 2025.",
@@ -195,7 +195,7 @@
     "conversion": {
       "converter": "ohf-biostasis-examples",
       "converter_version": "1.0.0",
-      "converter_hash": "sha256:602c2654a23054b2e97ecb9f35df016e8449205ef293dfcce1354b0130d13948",
+      "converter_hash": "sha256:5e31fa4f305f935a548488bbbd0aea4fe7a16f74421accfdeb6e9d1746a397b7",
       "model": "gpt-6"
     }
   }

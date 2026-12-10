@@ -26,7 +26,6 @@ RELEASED_VALIDATOR_PINS = {
     'tools/check_ledger.py': 'sha256:add24440e8c0782ec22e23b5f89c590e0c0208f9964ee45a3069cf6e4dc11720',
     'tools/check_mapping.py': 'sha256:a0d06c551eccdbf823746f470f23de9036f4cb5e1059f1e9f7f84fbfc71cbaa8',
     'tools/check_refs.py': 'sha256:045f071fb88a7b4a0e2b42e852ad01bf19ee267983e892ba3e2b117233525c82',
-    'tools/validate.py': 'sha256:28537b1db90aad1fe8c5d37dbf853e3a7e53419f07124d96f31b87528fb66194',
 }
 
 

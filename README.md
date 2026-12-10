@@ -10,7 +10,7 @@ In OHF, a **hypothesis** is a proposed claim about a living system, typically an
 
 This repository holds OHF 1.5.0: the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.5 adds an optional [biostasis profile](spec/biostasis.md). Cards of earlier formats stay valid and are checked by their own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
 
-- **Implementers** who write, convert or read cards: start with the [1.5 card schema](schema/hypothesis-1.5.schema.json), the [earlier card schema](schema/hypothesis-1.schema.json), and the [validator](tools/validate.py).
+- **Implementers** who write, convert or read cards: start with the [1.5 card schema](schema/hypothesis-1.5.schema.json), the [earlier card schema](schema/hypothesis-1.schema.json), and the [validator](tools/validate_card.py).
 - **Scientists and reviewers**: start with the [field reference](spec/fields.md) and the [specification](spec/README.md).
 
 ## What a card contains
@@ -47,7 +47,7 @@ The tools need Python 3.11 or later, because the pinned `rpds-py` requires it. T
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-1.5.txt
-.venv/bin/python tools/validate.py examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/validate_card.py examples/cards/biostasis-extended-liver-perfusion.json
 .venv/bin/python tools/content_hash.py --check examples/cards/biostasis-extended-liver-perfusion.json
 .venv/bin/python tools/check_gaps.py examples/cards/biostasis-extended-liver-perfusion.json
 .venv/bin/python tools/check_refs.py examples/cards/biostasis-extended-liver-perfusion.json
