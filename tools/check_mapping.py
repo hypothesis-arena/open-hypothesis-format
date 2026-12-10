@@ -64,7 +64,7 @@ def schema_paths(node, prefix='', *, definitions=None, stack=(), include_constra
     return result
 
 
-def check(root=ROOT, *, profile=None):
+def check(root=ROOT, *, profile=None, version=None):
     if profile is not None:
         if __package__:
             from .public_inputs import selected_view
@@ -72,8 +72,9 @@ def check(root=ROOT, *, profile=None):
             from public_inputs import selected_view
         with selected_view(root, profile) as view:
             return check(view)
-    catalogue = json.loads((root / 'spec/field-catalogue.json').read_text())['fields']
-    mapping = json.loads((root / 'spec/mapping.json').read_text())
+    suffix = '-1.5' if version == '1.5' else ''
+    catalogue = json.loads((root / 'spec' / f'field-catalogue{suffix}.json').read_text())['fields']
+    mapping = json.loads((root / 'spec' / f'mapping{suffix}.json').read_text())
     rows = mapping['mappings']
     expected = [field['path'] for field in catalogue]
     actual = [row['catalogue_path'] for row in rows]
@@ -81,9 +82,10 @@ def check(root=ROOT, *, profile=None):
         raise ValueError('Duplicate catalogue or mapping paths')
     if not expected or set(actual) != set(expected):
         raise ValueError('Mapping must cover every catalogue path exactly')
-    schema = json.loads((root / 'schema/hypothesis-1.schema.json').read_text())
+    schema_name = 'hypothesis-1.5.schema.json' if version == '1.5' else 'hypothesis-1.schema.json'
+    schema = json.loads((root / 'schema' / schema_name).read_text())
     zones = {field['path']: field.get('zones', ['author', 'added']) for field in catalogue}
-    markdown = (root / 'spec/mapping.md').read_text()
+    markdown = (root / 'spec' / f'mapping{suffix}.md').read_text()
     for row in rows:
         if not row['card_paths'] and not row.get('extension'):
             raise ValueError(f"Missing extension reason: {row['catalogue_path']}")
@@ -214,5 +216,8 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', help='Explicit pinned public input manifest')
+    parser.add_argument('--version', choices=['1.5'], help='Check the OHF 1.5 catalogue and schema')
     args = parser.parse_args()
-    print(f'Standard mapping: {check(profile=args.profile)} paths checked')
+    if args.profile and args.version:
+        parser.error('Choose the pinned public profile or the OHF 1.5 files')
+    print(f'Standard mapping: {check(profile=args.profile, version=args.version)} paths checked')

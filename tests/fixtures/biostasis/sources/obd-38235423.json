@@ -1,0 +1,950 @@
+{
+  "pmid": "38235423",
+  "doi": "10.1016/j.eclinm.2023.102411",
+  "year": 2024,
+  "title": "Prolonged hypothermic machine perfusion enables daytime liver transplantation – an IDEAL stage 2 prospective clinical trial",
+  "note": "Illustrative, from OBD perfusion addendum (v1.5p); values from the cited open-access paper; series = outcome rows of one marker with follow-up time from perfusion start. Two series shapes on purpose: (a) during DHOPE the paper prints per-liver lactate within a 0–5 h window (individual points, n=1, follow-up as a range) — the profile must hold a time range and n=1 points, not only a clean mean curve; (b) a mean recipient lactate curve after reperfusion at 0/4/8/…/24 h (step = reperfusion), with values below the first axis tick recorded as a range (0–1). ATP values are digitized with axis precision (0–10 = between ticks). Each point is attached to the step it belongs to (field step).",
+  "arms": [
+    {
+      "label": "Conventional DHOPE (1–2 h planned; donor hepatectomy ended 04:00–15:59)",
+      "object": "object:liver",
+      "species": "species:human",
+      "n_enrolled": 12,
+      "steps": [
+        {
+          "id": "L159.control.donor-flush",
+          "phase": "flush"
+        },
+        {
+          "id": "L159.control.scs",
+          "phase": "storage",
+          "regime": "regime:scs",
+          "duration": "4.5 h"
+        },
+        {
+          "id": "L159.control.dhope",
+          "phase": "storage",
+          "regime": "regime:dual_hypothermic_oxygenated_perfusion",
+          "temperature": "10 °C",
+          "duration": "2.2 h [approximate]",
+          "perfusion": {
+            "device": {
+              "product": "device_product:liver_assist",
+              "manufacturer": "XVIVO",
+              "model": "Liver Assist",
+              "build": "commercial"
+            },
+            "circuit": {
+              "cannulation": [
+                "hepatic_artery",
+                "portal_vein"
+              ],
+              "route": "dual",
+              "flow_mode": "mixed",
+              "control": "pressure_controlled",
+              "oxygenator": "membrane"
+            },
+            "perfusate": {
+              "oxygen_carrier": "none"
+            },
+            "params": {
+              "flow": [
+                {
+                  "site": "portal_vein",
+                  "low": 50,
+                  "high": 200,
+                  "unit": "mL/min",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "site": "hepatic_artery",
+                  "low": 20,
+                  "high": 80,
+                  "unit": "mL/min",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "site": "hepatic_artery",
+                  "low": 20,
+                  "unit": "mL/min",
+                  "bound": "lower_bound",
+                  "role": "limit"
+                },
+                {
+                  "site": "portal_vein",
+                  "low": 50,
+                  "unit": "mL/min",
+                  "bound": "lower_bound",
+                  "role": "limit"
+                }
+              ],
+              "pressure": [
+                {
+                  "kind": "portal",
+                  "low": 3,
+                  "high": 5,
+                  "unit": "mmHg",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "kind": "hepatic_arterial",
+                  "low": 18,
+                  "high": 25,
+                  "unit": "mmHg",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "kind": "portal",
+                  "high": 5,
+                  "unit": "mmHg",
+                  "bound": "upper_bound",
+                  "role": "limit"
+                },
+                {
+                  "kind": "hepatic_arterial",
+                  "high": 25,
+                  "unit": "mmHg",
+                  "bound": "upper_bound",
+                  "role": "limit"
+                }
+              ],
+              "oxygen": {
+                "fio2_pct": 100,
+                "gas_mixture": "100% O2",
+                "po2_mmhg": {
+                  "low": 750,
+                  "bound": "lower_bound"
+                },
+                "gas_flow": {
+                  "low": 500,
+                  "high": 500,
+                  "unit": "mL/min"
+                },
+                "oxygenation": "oxygenated_perfusate"
+              }
+            }
+          }
+        },
+        {
+          "id": "L159.control.warm-ischemia",
+          "phase": "warm_ischemia",
+          "duration": "34 min"
+        },
+        {
+          "id": "L159.control.graft-reperfusion",
+          "phase": "reperfusion"
+        },
+        {
+          "id": "L159.control.followup",
+          "phase": "followup",
+          "duration": "1–None a [lower_bound]"
+        }
+      ],
+      "series": {
+        "marker:adenosine_triphosphate": [
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.control.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "value": 8.6,
+            "unit": "μmol/g protein",
+            "bound": "exact",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.control.dhope"
+          }
+        ],
+        "marker:lactate": [
+          {
+            "t": "0–5 h [range]",
+            "clock_origin": "other",
+            "value": 3,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "t": "0–5 h [range]",
+            "clock_origin": "other",
+            "value": 3,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "t": "0–5 h [range]",
+            "clock_origin": "other",
+            "value": 3,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "t": "0–5 h [range]",
+            "clock_origin": "other",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "t": "0–5 h [range]",
+            "clock_origin": "other",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.control.dhope"
+          },
+          {
+            "t": "0 h",
+            "clock_origin": "reperfusion",
+            "value": 6,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 4
+            },
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "4 h",
+            "clock_origin": "reperfusion",
+            "value": 3,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 3,
+              "upper": 5
+            },
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "8 h",
+            "clock_origin": "reperfusion",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 1,
+              "upper": 3
+            },
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "12 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 1,
+              "upper": 2
+            },
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "16 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "20 h",
+            "clock_origin": "reperfusion",
+            "value": "0–1",
+            "unit": "mmol/L",
+            "bound": "range",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          },
+          {
+            "t": "24 h",
+            "clock_origin": "reperfusion",
+            "value": "0–1",
+            "unit": "mmol/L",
+            "bound": "range",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.control.graft-reperfusion"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Prolonged DHOPE (≥4 h planned; donor hepatectomy ended 16:00–03:59)",
+      "object": "object:liver",
+      "species": "species:human",
+      "n_enrolled": 12,
+      "steps": [
+        {
+          "id": "L159.prolonged.donor-flush",
+          "phase": "flush"
+        },
+        {
+          "id": "L159.prolonged.scs",
+          "phase": "storage",
+          "regime": "regime:scs",
+          "duration": "4.5 h"
+        },
+        {
+          "id": "L159.prolonged.dhope",
+          "phase": "storage",
+          "regime": "regime:dual_hypothermic_oxygenated_perfusion",
+          "temperature": "10 °C",
+          "duration": "9.3 h [approximate]",
+          "perfusion": {
+            "device": {
+              "product": "device_product:liver_assist",
+              "manufacturer": "XVIVO",
+              "model": "Liver Assist",
+              "build": "commercial"
+            },
+            "circuit": {
+              "cannulation": [
+                "hepatic_artery",
+                "portal_vein"
+              ],
+              "route": "dual",
+              "flow_mode": "mixed",
+              "control": "pressure_controlled",
+              "oxygenator": "membrane"
+            },
+            "perfusate": {
+              "oxygen_carrier": "none"
+            },
+            "params": {
+              "flow": [
+                {
+                  "site": "portal_vein",
+                  "low": 50,
+                  "high": 200,
+                  "unit": "mL/min",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "site": "hepatic_artery",
+                  "low": 20,
+                  "high": 80,
+                  "unit": "mL/min",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "site": "hepatic_artery",
+                  "low": 20,
+                  "unit": "mL/min",
+                  "bound": "lower_bound",
+                  "role": "limit"
+                },
+                {
+                  "site": "portal_vein",
+                  "low": 50,
+                  "unit": "mL/min",
+                  "bound": "lower_bound",
+                  "role": "limit"
+                }
+              ],
+              "pressure": [
+                {
+                  "kind": "portal",
+                  "low": 3,
+                  "high": 5,
+                  "unit": "mmHg",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "kind": "hepatic_arterial",
+                  "low": 18,
+                  "high": 25,
+                  "unit": "mmHg",
+                  "bound": "range",
+                  "role": "setpoint"
+                },
+                {
+                  "kind": "portal",
+                  "high": 5,
+                  "unit": "mmHg",
+                  "bound": "upper_bound",
+                  "role": "limit"
+                },
+                {
+                  "kind": "hepatic_arterial",
+                  "high": 25,
+                  "unit": "mmHg",
+                  "bound": "upper_bound",
+                  "role": "limit"
+                }
+              ],
+              "oxygen": {
+                "fio2_pct": 100,
+                "gas_mixture": "100% O2",
+                "po2_mmhg": {
+                  "low": 750,
+                  "bound": "lower_bound"
+                },
+                "gas_flow": {
+                  "low": 500,
+                  "high": 500,
+                  "unit": "mL/min"
+                },
+                "oxygenation": "oxygenated_perfusate"
+              }
+            }
+          }
+        },
+        {
+          "id": "L159.prolonged.warm-ischemia",
+          "phase": "warm_ischemia",
+          "duration": "34 min"
+        },
+        {
+          "id": "L159.prolonged.graft-reperfusion",
+          "phase": "reperfusion"
+        },
+        {
+          "id": "L159.prolonged.followup",
+          "phase": "followup",
+          "duration": "1–None a [lower_bound]"
+        }
+      ],
+      "series": {
+        "marker:adenosine_triphosphate": [
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {
+              "kind": "iqr",
+              "value": 0,
+              "upper": 10
+            },
+            "n": 12,
+            "step": "L159.prolonged.scs"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": "0–10",
+            "unit": "μmol/g protein",
+            "bound": "range",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 10,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 20,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 30,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 40,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 50,
+            "unit": "μmol/g protein",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "value": 23.2,
+            "unit": "μmol/g protein",
+            "bound": "exact",
+            "dispersion": {
+              "kind": "iqr",
+              "value": 20,
+              "upper": 30
+            },
+            "n": 12,
+            "step": "L159.prolonged.dhope"
+          }
+        ],
+        "marker:lactate": [
+          {
+            "t": "10 h",
+            "clock_origin": "other",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "10 h",
+            "clock_origin": "other",
+            "value": 4,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "10 h",
+            "clock_origin": "other",
+            "value": 3,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "15 h",
+            "clock_origin": "other",
+            "value": 4,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "20 h",
+            "clock_origin": "other",
+            "value": 4,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "20 h",
+            "clock_origin": "other",
+            "value": 4,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 1,
+            "step": "L159.prolonged.dhope"
+          },
+          {
+            "t": "0 h",
+            "clock_origin": "reperfusion",
+            "value": 5,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 4,
+              "upper": 6
+            },
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "4 h",
+            "clock_origin": "reperfusion",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {
+              "kind": "ci95",
+              "value": 2,
+              "upper": 3
+            },
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "8 h",
+            "clock_origin": "reperfusion",
+            "value": 2,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "12 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "16 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "20 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          },
+          {
+            "t": "24 h",
+            "clock_origin": "reperfusion",
+            "value": 1,
+            "unit": "mmol/L",
+            "bound": "approximate",
+            "dispersion": {},
+            "n": 12,
+            "step": "L159.prolonged.graft-reperfusion"
+          }
+        ]
+      }
+    }
+  ]
+}

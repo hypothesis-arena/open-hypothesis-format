@@ -78,6 +78,13 @@ WITH_TARGET = ('direction',)
 ELEMENT_SOURCE_RECORD = re.compile(
     r'^/added/layers/(?:core/(uncertainties|alternative_explanations|opens|explains)/value/[0-9]+'
     r'|evidence/excluded/[0-9]+)$')
+BIOSTASIS_SOURCE_ROOT = '/added/layers/profile/biostasis/studies/'
+BIOSTASIS_PARAMETER = re.compile(
+    rf'{BIOSTASIS_SOURCE_ROOT}[0-9]+/arms/[0-9]+/stages/[0-9]+/perfusion/parameters/[0-9]+')
+BIOSTASIS_DERIVATION_INPUT = re.compile(
+    rf'{BIOSTASIS_SOURCE_ROOT}.+/derivation/inputs/[0-9]+')
+TARGET_PROJECTION_VERSIONS = ('1.4', '1.5')
+CHILD_SOURCE_RELEASES = (('1.4', '1.4.2'), ('1.5', '1.5.0'))
 
 
 
@@ -115,12 +122,13 @@ def source_mode_errors(card):
         return []
     from jsonschema import Draft202012Validator
     root = Path(_repo_root())
-    schema = json.loads((root / 'schema/hypothesis-1.schema.json').read_text())
+    schema_name = 'hypothesis-1.5.schema.json' if card.get('standard_version') == '1.5' else 'hypothesis-1.schema.json'
+    schema = json.loads((root / 'schema' / schema_name).read_text())
     by = added.get('by')
     release = by.get('standard_release') if isinstance(by, dict) else None
     version = release.get('version') if isinstance(release, dict) else None
     # Enumerate releases deliberately. Future patches need explicit admission.
-    selected = card.get('standard_version') == '1.4' and version in ('1.4.2',)
+    selected = (card.get('standard_version'), version) in CHILD_SOURCE_RELEASES
     sources = added.get('sources')
     source_ids = set(sources) if isinstance(sources, dict) else set()
     errors = []
@@ -128,7 +136,7 @@ def source_mode_errors(card):
         path = '/added/layers/core/' + name
         if not selected:
             errors.append({'code': 'REF_SOURCE_MODE', 'path': path,
-                           'message': 'Child-only list requires explicit known release 1.4.2'})
+                           'message': 'Child-only list requires explicit known release 1.4.2 or 1.5.0'})
             continue
         fragment = schema['$defs']['added:core.' + name + '[]:children']
         failures = list(Draft202012Validator({'$defs': schema['$defs'], **fragment}).iter_errors(wrapper))
@@ -159,11 +167,20 @@ def _own_source_record(pointer, node):
     return isinstance(node, dict) and 'src' in node and bool(ELEMENT_SOURCE_RECORD.fullmatch(pointer))
 
 
-def skip(pointer, node):
+def biostasis_source_projection(pointer, node):
+    if BIOSTASIS_PARAMETER.fullmatch(pointer):
+        return {key: node[key] for key in ('name', 'site', 'role') if key in node}
+    if BIOSTASIS_DERIVATION_INPUT.fullmatch(pointer) and 'quote' in node:
+        return node['quote']
+    return None
+
+
+def skip(pointer, node, biostasis=False):
     if pointer.startswith(SKIP_PREFIXES) or pointer == '/added/layers/core/first_proposed':
         return True
     # An evidence line is checked through its fields; a sourced core record is itself a value.
-    return 'value' not in node and not _own_source_record(pointer, node)
+    return ('value' not in node and not _own_source_record(pointer, node)
+            and (not biostasis or biostasis_source_projection(pointer, node) is None))
 
 
 def _value(node):
@@ -393,7 +410,7 @@ def target_statement(card, line, *, _seen=frozenset(), _depth=0, _budget=None):
     card references are explicitly unresolved, never a fabricated local statement.
     """
     require_source_modes(card)
-    if card.get('standard_version') != '1.4':
+    if card.get('standard_version') not in TARGET_PROJECTION_VERSIONS:
         return _released_target_statement(card, line)
     if _depth > MAX_TARGET_REFERENCE_DEPTH:
         raise ValueError('scientific target reference depth exceeds the bounded contract')
@@ -491,22 +508,26 @@ def _unresolved_scientific_target(projection):
 
 # ------------------------------------------------------------------ how a value is checked (OHF 1.2)
 
-def _catalogue_checks():
+def _catalogue_checks(version=None):
     """{catalogue path: check} from spec/field-catalogue.json of the OHF repository."""
+    suffix = '-1.5' if version == '1.5' else ''
     if not hasattr(_catalogue_checks, 'rows'):
+        _catalogue_checks.rows = {}
+    if suffix not in _catalogue_checks.rows:
         root = _repo_root()
-        rows = json.loads((Path(root) / 'spec' / 'field-catalogue.json').read_text())['fields']
-        _catalogue_checks.rows = {row['path']: row['check'] for row in rows}
-    return _catalogue_checks.rows
+        rows = json.loads((Path(root) / 'spec' / f'field-catalogue{suffix}.json').read_text())['fields']
+        _catalogue_checks.rows[suffix] = {row['path']: row['check'] for row in rows}
+    return _catalogue_checks.rows[suffix]
 
 
-def logical_path(card, pointer):
+def logical_path(card, pointer, *, source_modes_checked=False):
     """The catalogue path of an added-zone pointer: the zone and layers prefix, array indices
     (written `[]`) and the `value` segment of a source wrapper are dropped."""
     tokens = [t.replace('~1', '/').replace('~0', '~') for t in pointer.split('/')[1:]]
     if tokens[:2] != ['added', 'layers']:
         raise ValueError(f'{pointer}: not an added-zone pointer')
-    require_source_modes(card)
+    if not source_modes_checked:
+        require_source_modes(card)
     node, path, physical = card['added']['layers'], '', '/added/layers'
     for token in tokens[2:]:
         wrapper = (isinstance(node, dict) and 'value' in node and ('src' in node or 'locator' in node)) or _child_list_value(physical, node)
@@ -522,12 +543,12 @@ def logical_path(card, pointer):
     return path
 
 
-def check_class(card, pointer):
+def check_class(card, pointer, *, source_modes_checked=False):
     """How the value at `pointer` is checked: 'passage', 'resolution' or 'card', from the
     catalogue row of its path or of the nearest row above it. A value whose row gives a check
     for each member is checked member by member: the whole value gets None."""
-    rows = _catalogue_checks()
-    parts = logical_path(card, pointer).split('.')
+    rows = _catalogue_checks(card.get('standard_version'))
+    parts = logical_path(card, pointer, source_modes_checked=source_modes_checked).split('.')
     for n in range(len(parts), 0, -1):
         head = '.'.join(parts[:n])
         check = rows.get(head, rows.get(head + '[]') if n == len(parts) else None)
@@ -539,9 +560,10 @@ def check_class(card, pointer):
     return 'passage'
 
 
-def by_member(card, pointer):
+def by_member(card, pointer, *, source_modes_checked=False):
     """Members of a value that is checked member by member: {member: check}, else None."""
-    check = _catalogue_checks().get(logical_path(card, pointer))
+    path = logical_path(card, pointer, source_modes_checked=source_modes_checked)
+    check = _catalogue_checks(card.get('standard_version')).get(path)
     return check if isinstance(check, dict) else None
 
 
@@ -557,11 +579,15 @@ def checked_value(card, pointer, node):
     if m and m.group(2) in WITH_TARGET:
         line = card['added']['layers']['evidence']['lines'][int(m.group(1))]
         value = {'direction': node['value'], 'target_statement': target_statement(card, line)}
-        if card.get('standard_version') == '1.4':
+        if card.get('standard_version') in TARGET_PROJECTION_VERSIONS:
             value['evidence_conditions'] = {k: _semantic(v) for k, v in line.items()
                                              if k not in ('id', 'target_ref', 'direction')
                                              and k not in SOURCE_METADATA}
         return value
+    if card.get('standard_version') == '1.5':
+        projection = biostasis_source_projection(pointer, node)
+        if projection is not None:
+            return projection
     if _own_source_record(pointer, node):
         return _semantic(node, record=True)
     return node.get('value')
@@ -574,16 +600,17 @@ def sourced(card):
     require_source_modes(card)
     out = []
     classes = checks_classes(card)
+    biostasis = card.get('standard_version') == '1.5'
 
     def walk(o, p):
         if isinstance(o, dict):
-            if 'src' in o and not skip(p, o):
-                members = by_member(card, p) if classes else None
+            if 'src' in o and not skip(p, o, biostasis):
+                members = by_member(card, p, source_modes_checked=True) if classes else None
                 if members:
                     for member, check in members.items():
                         if check == 'passage' and member in (o.get('value') or {}):
                             out.append((f'{p}/value/{member}', {'value': o['value'][member], 'src': o['src']}))
-                elif not classes or check_class(card, p) == 'passage':
+                elif not classes or check_class(card, p, source_modes_checked=True) == 'passage':
                     out.append((p, o))
             for k, v in o.items():
                 walk(v, f'{p}/{k}')
@@ -650,7 +677,7 @@ def entry(item, record):
 
 
 def new_ledger(card, entries=None, notes=None):
-    if card.get('standard_version') != '1.4':
+    if card.get('standard_version') not in TARGET_PROJECTION_VERSIONS:
         return {'format': FORMAT, 'canonicalisation': RELEASED_CANONICALISATION, 'card_id': card['id'],
                 'content_hash': card.get('content_hash'), 'entries': entries or {}, 'notes': notes or {}}
     return {'format': FORMAT, 'canonicalisation': CANONICALISATION, 'card_id': card['id'],
@@ -810,7 +837,7 @@ def check(card, ledger, passages=None):
     led = upgrade(ledger)
     if led.get('card_id') != card.get('id'):
         errors.append(f'ledger is for card {led.get("card_id")!r}, not {card.get("id")!r} (use the ledger of this card)')
-    if card.get('standard_version') == '1.4':
+    if card.get('standard_version') in TARGET_PROJECTION_VERSIONS:
         for name, current in (('card_version', card.get('version')),
                               ('proposition_version', _value(card.get('identity', {}).get('version')))):
             if name in led and led[name] != current:
@@ -848,7 +875,8 @@ def check(card, ledger, passages=None):
         x = items.get(k)
         if x is None:
             continue
-        act, err = _active_for(k, x, r, history, passages, projection_binding=card.get('standard_version') == '1.4')
+        act, err = _active_for(k, x, r, history, passages,
+                               projection_binding=card.get('standard_version') in TARGET_PROJECTION_VERSIONS)
         if err:
             errors.append(err)
             continue
@@ -890,7 +918,7 @@ def summary(card, ledger, passages=None):
     for k, history in led['entries'].items():
         if k in items and k not in bad:
             act, err = _active_for(k, items[k], records.get(k), history, passages,
-                                     projection_binding=card.get('standard_version') == '1.4')
+                                     projection_binding=card.get('standard_version') in TARGET_PROJECTION_VERSIONS)
             if not err and disputed(act):
                 worst = choose(act, latest_assessment(nodes[items[k]['pointer']]))
                 out.append(f"{k}: {', '.join(e['verdict'] + ' ' + e['checked_at'] for e in act)}; shown: "

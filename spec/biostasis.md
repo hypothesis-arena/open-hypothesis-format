@@ -1,0 +1,27 @@
+# Biostasis and ex vivo preservation
+
+OHF 1.5 cards select `ohf:biostasis@1` in `added.layers.profile.domain` to record preservation and perfusion studies. The added zone can then carry `profile.biostasis.studies[]`. A card that declares an author-zone list selects the same set of profiles in both zones. Pin `ohf:profiles@3` and `ohf:biostasis@1` with their file digests. A card selecting aging as well also pins `ohf:hallmarks@1`. The earlier pins remain valid under their earlier profile rules.
+
+The 1.5 release uses its [card schema](../schema/hypothesis-1.5.schema.json), [field catalogue](field-catalogue-1.5.json), [mapping](mapping-1.5.md), and [gap policy](gap-path-policy-1.5.json). The validation, reference, and gap tools select the applicable rules from the card version. The pinned 1.4.2 standard and companion sources retain their original release files.
+
+## Studies and stages
+
+A study can refer to existing evidence lines and contains arms and comparisons. An arm identifies the specimen, species, donor, and sample. The ordered `stages` list describes the reported sequence. A stage can give its method, purpose, duration, temperature, cooling or warming rate, water state, solution, and ordered cryoprotectant steps. The same solution record represents a named solution or a described composition with a carrier and individually identified components. Concentrations retain their basis, where reported. Use an attributed `other` description where a closed method or outcome vocabulary does not fit.
+
+A perfusion stage can describe circuit waveform, control, schedule, anatomical access, device, oxygenator, reservoir and filter. Flow and pressure can be recorded by site and role. Record gas oxygen fraction and partial pressure separately. The stage oxygenation category records the stated oxygenation condition, including for static stages. The perfusate uses the solution form and can include a fraction for haematocrit, volume, and circuit management. Use a typed parameter for ventilation, sweep gas flow, or blood purification when applicable. The parameter vocabulary specifies the UCUM dimension. Flow, pressure, pO₂, FiO₂ and temperature use their dedicated fields.
+
+Ischaemia records distinguish warm, agonal warm, functional warm, cold, and pre-perfusion intervals. Retain the source's events defining each interval. Intervals can overlap. Use `protocol_refs` when the current paper attributes an unreported detail to a cited protocol. Its pointer identifies an evidence reference and its field identifies an existing gap on the same stage.
+
+## Observations and comparisons
+
+Outcomes can refer to an identified stage of their own arm and state the time of assessment and its origin. A marker series identifies the sample and measurement. Each point names its stage and its time origin and gives elapsed time and the observed quantity. An observation after reperfusion uses the recipient context and its own time origin. Explicitly sourced environments may differ between stages of the same arm. A human proximity rung describes how the evidence bears on humans.
+
+An outcome recording a viability-criteria assessment identifies a named criteria set in the same study, with a sourced result. Pair comparisons identify the experimental and reference arms of one study. A pooled estimate names the contributing arms once each. A statistic can name the test that produced its p value when the source reports the association. A study can record its general statistical methods separately. Numeric p values and bounds use UCUM `1` and are in the interval from zero to one. A source's qualitative significance statement uses the `not_significant` qualifier with its original wording. Event and measured counts are separate, and each event count identifies the event's direction.
+
+## Quantities and evidence
+
+A published numeric component uses a value with `number` and a case-sensitive UCUM `unit`, plus a `src` resolving to an added source record with a locator. Qualifiers distinguish an exact or approximate centre, a two-sided observation interval, and single lower or upper bounds. Dispersion is separate. Mean and standard deviation use an estimate and an `sd` amount. Standard error, a confidence interval, an interquartile range and a reported statistical range have their own forms. A central statistic read between figure divisions can have observation bounds and a separate confidence interval. Record figure precision and its source when digitising. Counts, units, and each uncertainty component retain the source that provides them.
+
+A derived number has a formula and attributable inputs. A card pointer refers to a numeric component under biostasis. A quotation identifies its source and location. A chain of inputs eventually reaches an attributed observation or quotation. Quantities normalised to specimen mass reference the absolute flow and mass in the same arm. Where a publication gives a normalised result without those inputs, its wording can be retained as text.
+
+Use the existing gaps for an unreported result or a documented case of inapplicability. A searched gap requires a query and a pointer into an inspected source artifact. A field holding a published or derived value cannot also have a gap. On validation, a passage-check item for a parameter covers its name, site and role. Its numeric components have separate items. A derivation quotation enters the ledger as its quoted text with its own source. Source matching and scientific support remain subject to the evidence checks.

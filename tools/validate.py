@@ -13,6 +13,7 @@ from strict_json import load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCHEMA = ROOT / 'schema/hypothesis-1.schema.json'
+SCHEMA_15 = ROOT / 'schema/hypothesis-1.5.schema.json'
 
 
 def validation_errors(schema, document):
@@ -31,23 +32,34 @@ def pointer(error):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--schema', type=Path, default=DEFAULT_SCHEMA)
+    parser.add_argument('--schema', type=Path, help='override the schema selected by the card format')
     parser.add_argument('documents', type=Path, nargs='+')
     args = parser.parse_args()
-    try:
-        schema = load(args.schema)
-        Draft202012Validator.check_schema(schema)
-    except (OSError, ValueError, SchemaError) as error:
-        print(f'{args.schema}: invalid schema: {error}', file=sys.stderr)
-        return 2
+    schemas = {}
+    if args.schema is not None:
+        try:
+            schemas[args.schema] = load(args.schema)
+            Draft202012Validator.check_schema(schemas[args.schema])
+        except (OSError, ValueError, SchemaError) as error:
+            print(f'{args.schema}: invalid schema: {error}', file=sys.stderr)
+            return 2
     failed = False
     for path in args.documents:
         try:
-            errors = validation_errors(schema, load(path))
+            document = load(path)
         except (OSError, ValueError) as error:
             print(f'{path}: {error}', file=sys.stderr)
             failed = True
             continue
+        is_15 = isinstance(document, dict) and document.get('standard_version') == '1.5'
+        schema_path = args.schema or (SCHEMA_15 if is_15 else DEFAULT_SCHEMA)
+        try:
+            if schema_path not in schemas:
+                schemas[schema_path] = load(schema_path)
+            errors = validation_errors(schemas[schema_path], document)
+        except (OSError, ValueError, SchemaError) as error:
+            print(f'{schema_path}: invalid schema: {error}', file=sys.stderr)
+            return 2
         for error in errors:
             print(f'{path}:{pointer(error)}: {error.message}', file=sys.stderr)
         if not errors:

@@ -58,8 +58,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsonschema import Draft202012Validator  # noqa: E402
 
 import check_completeness  # noqa: E402
-from check_gaps import filled, named_profiles, resolve_pointer, unwrap  # noqa: E402
-from check_ledger import by_member, check_class, checks_classes, logical_path, own_versions, source_mode_errors, require_source_modes  # noqa: E402
+from check_gaps import (BIOSTASIS_PATH, SUPPORTED_CARD_VERSIONS, filled, hypothesis_schema, named_profiles,
+                        pinned_profiles, resolve_pointer, unwrap)  # noqa: E402
+from check_ledger import (biostasis_source_projection, by_member, check_class, checks_classes, logical_path,
+                          own_versions, source_mode_errors, require_source_modes)  # noqa: E402
 from strict_dates import format_checker, self_check  # noqa: E402
 from strict_json import load, loads  # noqa: E402
 
@@ -273,6 +275,8 @@ def typed_reference(card, value, path, kinds, forms, ids, errors, external):
 def check_references(card, ids, errors, external):
     for zone in ZONES:
         for logical, path, node in zone_nodes(card, zone):
+            if logical.startswith(BIOSTASIS_PATH):
+                continue  # The profile checks pointer kinds and local scope together.
             value = unwrap(node) if sourced(node) else node
             if logical in REFERENCES:
                 typed_reference(card, value, path, *REFERENCES[logical], ids, errors, external)
@@ -546,7 +550,8 @@ def check_rights_basis(card, errors):
 def release_context(root=ROOT):
     """The releases this tool knows: the release headings of its CHANGELOG, and its VERSION."""
     known = re.findall(r'^## (\d+\.\d+\.\d+)\b', (root / 'CHANGELOG.md').read_text(), re.MULTILINE)
-    return {'known': known, 'current': (root / 'VERSION').read_text().strip()}
+    latest = root / 'VERSION-1.5'
+    return {'known': known, 'current': (latest if latest.exists() else root / 'VERSION').read_text().strip()}
 
 
 def release_tuple(version):
@@ -590,7 +595,7 @@ def check_licence(card, errors, warnings, licences=None):
         if not SPDX_FORM.fullmatch(licence):
             warnings.append(issue('REF_LICENCE_FORM', path, f'{licence!r} is neither an SPDX id nor a LicenseRef- id'))
         return
-    found = errors if card.get('standard_version') in ('1.3', '1.4') else warnings
+    found = errors if card.get('standard_version') in ('1.3', '1.4', '1.5') else warnings
     licences = licences if licences is not None else load(ROOT / 'vocabularies/licence-refs-1.json')
     since = {row['id']: row['since'] for row in licences['licence_refs']}
     if licence not in since:
@@ -646,7 +651,7 @@ def check_quotes(card, errors, warnings):
     reason. The reported words of the estimate are in the quote. A dose or an age in the quote
     without the matching condition or a gap is a warning, because the pattern is a heuristic.
     """
-    if card.get('standard_version') not in ('1.1', '1.2', '1.3', '1.4'):
+    if card.get('standard_version') not in SUPPORTED_CARD_VERSIONS[1:]:
         return
     for index, line in enumerate(layers(card, 'added').get('evidence', {}).get('lines', [])):
         quote = unwrap(line.get('quote'))
@@ -682,7 +687,8 @@ def input_errors(card):
     Construct a validator for each call from the current local schema bytes.
     Schema/configuration errors remain programmer errors, not malformed-card refusals.
     """
-    schema = loads((ROOT / 'schema/hypothesis-1.schema.json').read_bytes())
+    version = card.get('standard_version') if isinstance(card, dict) else None
+    schema = loads(hypothesis_schema(version, ROOT).read_bytes())
     self_check()
     validator = Draft202012Validator(schema, format_checker=format_checker())
     try:
@@ -707,15 +713,26 @@ def check(card, taxa=None, release=None, licences=None):
 def _check_admitted(card, taxa=None, release=None, licences=None):
     errors, warnings, external, comparable, not_comparable = [], [], [], [], []
     fields = {}
-    if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3', '1.4'):
-        return {'valid': False, 'errors': [issue('REF_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0, 1.1, 1.2, 1.3 and 1.4 cards are checked')],
+    version = card.get('standard_version')
+    if version not in SUPPORTED_CARD_VERSIONS:
+        return {'valid': False, 'errors': [issue('REF_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0 through 1.5 cards are checked')],
                 'warnings': [], 'external': [], 'comparable': [], 'not_comparable': [], 'completeness': None}
     ids = identifiers(card, errors)
     domains = {zone: layers(card, zone).get('profile', {}).get('domain') for zone in ZONES}
     if domains['author'] is not None and set(named_profiles(domains['author'])) != set(named_profiles(domains['added'])):
         errors.append(issue('REF_DOMAIN_MISMATCH', 'profile.domain',
                             'author and added zones select different domain profiles'))
-    check_profiles(card, warnings)
+    if version == '1.5':
+        try:
+            profiles = pinned_profiles(card)
+        except ValueError as error:
+            return refusal([issue('REF_PROFILE_PIN', 'vocabularies.profiles', str(error))])
+        check_profiles(card, warnings, profiles)
+        if 'biostasis' in layers(card, 'added').get('profile', {}):
+            import check_biostasis
+            errors.extend(check_biostasis.check(card, ids['evidence line']))
+    else:
+        check_profiles(card, warnings)
     check_references(card, ids, errors, external)
     check_sources(card, errors)
     check_atom_links(card, errors)
@@ -789,7 +806,7 @@ def check_integrity(card, errors, warnings):
             errors.append(issue('REF_UNRESOLVED', path, f"Card pointer does not resolve: {record['pointer']}"))
             continue
         if classes:
-            how = check_class(card, record['pointer'])
+            how = check_class(card, record['pointer'], source_modes_checked=True)
             wanted = 'resolution' if record['basis'] == 'resolution' else 'passage'
             if how != wanted:
                 errors.append(issue('REF_BASIS_KIND', path, f"A record with basis {record['basis']!r} names a value "
@@ -804,8 +821,9 @@ def check_integrity(card, errors, warnings):
             if not (isinstance(node, dict) and 'src' in node) and parent[1:2] == ['value'] \
                     and by_member(card, parent[0]) is not None:
                 node = {'value': node, 'src': unwrap_src(card, parent[0])}
-        element = isinstance(node, dict) and 'src' in node and any(
-            _under(record['pointer'], pattern) for pattern in ELEMENT_SOURCED)
+        element = isinstance(node, dict) and 'src' in node and (
+            any(_under(record['pointer'], pattern) for pattern in ELEMENT_SOURCED)
+            or card.get('standard_version') == '1.5' and biostasis_source_projection(record['pointer'], node) is not None)
         if not (isinstance(node, dict) and node.get('src') and 'value' in node or element):
             errors.append(issue('REF_WRONG_TARGET', path, 'An entailment record names a sourced added-zone value'))
             continue
@@ -894,7 +912,7 @@ def resolution_values(card):
 
     def walk(node, pointer):
         if pointer != '/added/layers':
-            how = check_class(card, pointer)
+            how = check_class(card, pointer, source_modes_checked=True)
             if how == 'resolution':
                 if filled(unwrap(node)):
                     out.append(pointer)

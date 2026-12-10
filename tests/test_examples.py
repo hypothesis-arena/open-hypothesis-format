@@ -13,6 +13,7 @@ from tools.validate import validation_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = load(ROOT / 'schema/hypothesis-1.schema.json')
+SCHEMA_15 = load(ROOT / 'schema/hypothesis-1.5.schema.json')
 CARDS = sorted((ROOT / 'examples/cards').glob('*.json'))
 FICTIONAL = sorted((ROOT / 'tests/fixtures/fictional').glob('fx_*.json'))
 # The open licences an example card's source may carry, by SPDX identifier. A CC BY licence whose version
@@ -35,16 +36,17 @@ def test_one_profile():
 @pytest.mark.parametrize('path', CARDS + FICTIONAL, ids=lambda p: p.name)
 def test_cards_validate(path):
     card = load(path)
-    assert card['standard_version'] in ('1.0', '1.1', '1.2', '1.3', '1.4')
-    assert not validation_errors(SCHEMA, card)
+    schema = SCHEMA_15 if card['standard_version'] == '1.5' else SCHEMA
+    assert not validation_errors(schema, card)
 
 
 @pytest.mark.parametrize('path', CARDS, ids=lambda p: p.name)
-def test_example_cards_are_licensed_and_without_domain(path):
+def test_example_cards_are_licensed_and_select_their_documented_domain(path):
     card = load(path)
-    # The rapa example shows the aging profile; the other examples select no domain.
     expected = 'ohf:aging@1' if path.stem == 'intermittent-rapamycin-mtorc2' else 'none'
-    if card['standard_version'] in ('1.2', '1.3', '1.4'):
+    if path.stem.startswith('biostasis-'):
+        expected = 'ohf:biostasis@1'
+    if card['standard_version'] in ('1.2', '1.3', '1.4', '1.5'):
         expected = [expected]
     assert card['added']['layers']['profile']['domain'] == expected
     assert licence_open(card)

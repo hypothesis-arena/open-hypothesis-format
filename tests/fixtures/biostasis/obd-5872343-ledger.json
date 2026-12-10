@@ -1,0 +1,972 @@
+{
+  "format": "ohf-entailment-ledger/2",
+  "canonicalisation": "value_sha256: SHA-256 of the UTF-8 bytes of json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')), value as given to the checker; passage_sha256: SHA-256 of the UTF-8 bytes of the passage text as given to the checker; note_sha256: SHA-256 of the UTF-8 bytes of the note; target_sha256: the same canonical JSON hash of the versioned scientific target projection, required for a direction item; all written \"sha256:<hex>\"; entries keyed \"<pointer>|<basis>\", each a list of checks in time order",
+  "card_id": "h_biostasis-obd-5872343",
+  "card_version": 1,
+  "proposition_version": 1,
+  "content_hash": "sha256:7ddc83969a8dda458003b7098787f3c6972bee91e7f0cc2ddb7fc31ac1bbdb59",
+  "target_projection": "ohf-target-projection/1",
+  "entries": {
+    "/added/layers/evidence/references/0/identifier|src": [
+      {
+        "value_sha256": "sha256:6a82fed5a8665607f3fcefa9b3ebfb1e33deade6902a65c1b976cec8d519f813",
+        "passage_sha256": "sha256:dd957d6e79f6ea56ab8613e53a4f7aeb4318d089009fb16a746bc8d2612538e7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/role|src": [
+      {
+        "value_sha256": "sha256:ad35310dc7eaae3f9e34802b53cf41747d3369a315d0de9359b9f02fc813532c",
+        "passage_sha256": "sha256:c561c8e871b5938b74d4e5836358ad5487dd78bdc74913ab8d5d710d07f57a9b",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/specimen/kind|src": [
+      {
+        "value_sha256": "sha256:a737b81d479bea1de476ce17ab3f6c52382c1f8c4252fa7c8e24680f3f5990a6",
+        "passage_sha256": "sha256:c561c8e871b5938b74d4e5836358ad5487dd78bdc74913ab8d5d710d07f57a9b",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/specimen/term|src": [
+      {
+        "value_sha256": "sha256:0778ccdeb26ae72734bca1dad9d2a2e91b8c57215a2e50d03e462a2307d3a96f",
+        "passage_sha256": "sha256:c561c8e871b5938b74d4e5836358ad5487dd78bdc74913ab8d5d710d07f57a9b",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/specimen/taxon|src": [
+      {
+        "value_sha256": "sha256:52dad6a6c8856b3338bee9592bf9e0249eaa78063ca5b5b3bacea946e1941306",
+        "passage_sha256": "sha256:c561c8e871b5938b74d4e5836358ad5487dd78bdc74913ab8d5d710d07f57a9b",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/0/phase|src": [
+      {
+        "value_sha256": "sha256:0e711aeda67f9a064a8243900ea62881beb6ec9f12a97bc32d0a5b55d47c75eb",
+        "passage_sha256": "sha256:bfe588d6f918e48aa282113688f1993b84705adf7c8425b0e7602be7f0e8d238",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/0/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:bfe588d6f918e48aa282113688f1993b84705adf7c8425b0e7602be7f0e8d238",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/0/duration/as_printed|src": [
+      {
+        "value_sha256": "sha256:f4239ef210320850ee1c02cdaabb54f4208a9508c1b6e2bfeed14984ec8ef8a4",
+        "passage_sha256": "sha256:bfe588d6f918e48aa282113688f1993b84705adf7c8425b0e7602be7f0e8d238",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/0/duration/estimate|src": [
+      {
+        "value_sha256": "sha256:d41a1669353bfe0eca34fbef7b6188009a9a0dc99b0abf5c9993849b4ceac4b5",
+        "passage_sha256": "sha256:bfe588d6f918e48aa282113688f1993b84705adf7c8425b0e7602be7f0e8d238",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/phase|src": [
+      {
+        "value_sha256": "sha256:4e8b836a55ebb08fa5f60e1f0892c1c1ca2a78f2abc77ab783d75951f577eabf",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/duration/as_printed|src": [
+      {
+        "value_sha256": "sha256:9c786e0b4bab787d663ac18453b264484f3aaef7d84f3a6c134469600cd45c16",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/duration/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/duration/estimate|src": [
+      {
+        "value_sha256": "sha256:6b05b09524039d303cf96a6a3478ec2f5a0b7b21c19dcedb88b89bf0ee565522",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/thermal/temperature/as_printed|src": [
+      {
+        "value_sha256": "sha256:12a8431d5735a003fdb6ec8572ae478edaa04971614c5ac8314bdd77774c6560",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/thermal/temperature/estimate|src": [
+      {
+        "value_sha256": "sha256:800482da130d3187aff163214f9ad056dd96b6aa93a9514f1f59e10c24184bef",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/1/thermal/water_state|src": [
+      {
+        "value_sha256": "sha256:931e085bebde28c0d2e50ff259930d69717091b7f74c5edaef6f43067aef6756",
+        "passage_sha256": "sha256:9efae2e843a7932766070cc116796e767119e97fa0b7cc2770cd3a086551c730",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/phase|src": [
+      {
+        "value_sha256": "sha256:d39fa022520fcd3b6f28690316338157e22c43dd75d992b99aeb8b1cb389bbad",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/warming_method|src": [
+      {
+        "value_sha256": "sha256:87843d95214ac74a86db56394cf1684f053068e3d9efd65d668e3b7ea634f55d",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/thermal/temperature/as_printed|src": [
+      {
+        "value_sha256": "sha256:1067007520b312f8b4b83262eeb48b16187fef009806ae1c5f8d3abad7e18057",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/thermal/temperature/estimate|src": [
+      {
+        "value_sha256": "sha256:a40b0b6f62ae0908df4123b32fb7d758105ad4dcf03d46efa6e0b73994e87827",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/2/thermal/temperature_role|src": [
+      {
+        "value_sha256": "sha256:423e65b655404c79126225422002cd878ef7e13199638f67b77154d11616d1c4",
+        "passage_sha256": "sha256:5c8c0ce3acfecf7053f44570a6b1db1c8e3ab1b7f104fc10d3096bae6fb493a7",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/3/phase|src": [
+      {
+        "value_sha256": "sha256:d39fa022520fcd3b6f28690316338157e22c43dd75d992b99aeb8b1cb389bbad",
+        "passage_sha256": "sha256:fd5e5dde101b2341eb80560368488d73f1dc04d41ab0d26ee2f9cb8437bf7969",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/4/phase|src": [
+      {
+        "value_sha256": "sha256:baf3195bf2b7bed08d82ce07f8ec64fce2618fa14e5973b2d30be1c2af9395ce",
+        "passage_sha256": "sha256:360482ed8c8816886390cd0da76488a48f39434dc85b76655e4a6c1e1521c37c",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/4/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:360482ed8c8816886390cd0da76488a48f39434dc85b76655e4a6c1e1521c37c",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/5/phase|src": [
+      {
+        "value_sha256": "sha256:90f637fc43c1b720362c7c124a3bedfa4589a374ca1719192dbfa7dfbf5fcbba",
+        "passage_sha256": "sha256:557bddec259bc25be6fc7ca009587327eef4f8a71a7adb05c3f74ad7d25b41bb",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/stages/5/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:557bddec259bc25be6fc7ca009587327eef4f8a71a7adb05c3f74ad7d25b41bb",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/measure|src": [
+      {
+        "value_sha256": "sha256:c5d976822b389941eaee241f9f4e82e429b71309633a2580a1caa6a32da69e8c",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/observation|src": [
+      {
+        "value_sha256": "sha256:c5d976822b389941eaee241f9f4e82e429b71309633a2580a1caa6a32da69e8c",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:c56e0ace04eb938d87328cf25c8e93fab93add1cfe934481e71a03f9925da856",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:9316fd5c0370b0116fce9325e72bc288488b83f2977030ced0f683670e4b2f49",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:800482da130d3187aff163214f9ad056dd96b6aa93a9514f1f59e10c24184bef",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:9c01c272240661334a389da459f580c5b937c2527456b88a0051f0950ccb792a",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/assessment_time/qualifier|src": [
+      {
+        "value_sha256": "sha256:cc5cd8767d58f4d203fdc67873273778950900205dfb3337e5559396dc4ae5b6",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/assessment_time/bounds/upper|src": [
+      {
+        "value_sha256": "sha256:5a77564fd710eb6f28e6daa6ebe1f5b7397db8924590e7bbfff2d733d960b56b",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/0/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:f2861040a9a3f08e664c3ecb8452a66faa2d13f18681db11e07baf569fc43df4",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/measure|src": [
+      {
+        "value_sha256": "sha256:a42f149590878b5b9c79c2eeaa4ac9c4437083f870507510e67620fad54abda5",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/observation|src": [
+      {
+        "value_sha256": "sha256:a42f149590878b5b9c79c2eeaa4ac9c4437083f870507510e67620fad54abda5",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:c56e0ace04eb938d87328cf25c8e93fab93add1cfe934481e71a03f9925da856",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:800482da130d3187aff163214f9ad056dd96b6aa93a9514f1f59e10c24184bef",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:54c06da76ffa18213dd1c3ff74faceb10b80b9e17b2d10046ff9a50092278ac5",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/assessment_time/estimate|src": [
+      {
+        "value_sha256": "sha256:f67fdc34e42fa16b25195f3fb4bbe74a021088f2e73d36ad56a2f74aec9eae7c",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/1/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:38659893b65781e5293c473d4cc0db6418d946373074877a070bdb719a851425",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/measure|src": [
+      {
+        "value_sha256": "sha256:c60108bc4780109fd83eb5b814943a418b78bf46cbfa13931013a2a6fbf666c5",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/observation|src": [
+      {
+        "value_sha256": "sha256:c60108bc4780109fd83eb5b814943a418b78bf46cbfa13931013a2a6fbf666c5",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:c56e0ace04eb938d87328cf25c8e93fab93add1cfe934481e71a03f9925da856",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:800482da130d3187aff163214f9ad056dd96b6aa93a9514f1f59e10c24184bef",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:9c786e0b4bab787d663ac18453b264484f3aaef7d84f3a6c134469600cd45c16",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/assessment_time/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/assessment_time/estimate|src": [
+      {
+        "value_sha256": "sha256:6b05b09524039d303cf96a6a3478ec2f5a0b7b21c19dcedb88b89bf0ee565522",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/2/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:3c11e052f45268a5ce3ec5707737f26d041b59ab5d8e139ae38fd33dff8000e9",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/measure|src": [
+      {
+        "value_sha256": "sha256:dd209bae4331181037c40c8b36ef650dc846a66f9ed9b776dd243c7a42a614db",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/observation|src": [
+      {
+        "value_sha256": "sha256:dd209bae4331181037c40c8b36ef650dc846a66f9ed9b776dd243c7a42a614db",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:046419ca5ecebeb34fdfe9dde8106ccee5ce39f8e4dd115e8ef20b869f8bed82",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:b6b81a78146c533658605bc7bae8c5072c5e3c576c06864e2c1b7c90a8c1aeb3",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/n_measured|src": [
+      {
+        "value_sha256": "sha256:04806f58560167efa30709c8604143d9104362422cd3ba98b24e79c809368f80",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:fea2cbf9d77833c9e39c5607c1d77e40d9910ea7d4ea3f66313ca09aebe722c0",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/assessment_time/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/assessment_time/estimate|src": [
+      {
+        "value_sha256": "sha256:abb7dde76fa431d09935af2b2977b305b01beba9fd6bb9ab987f7ad4360e2799",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/3/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:33a6a51e09bb1b886453580da920192b5b91536d684593870b86b89deb7f8478",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/measure|src": [
+      {
+        "value_sha256": "sha256:329fd0d676e8538c632d474df4826ccdceab2f999e886eada18f20b900340317",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/observation|src": [
+      {
+        "value_sha256": "sha256:329fd0d676e8538c632d474df4826ccdceab2f999e886eada18f20b900340317",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:4a7137c0fb7f35c71ee83920a7757d5e53e1f40426515671b7ef0d9b29c19640",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:2652f8af7ff79b608c44544aa8cdc5a5d4c0bef549e04841d843093bd964f29e",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/n_measured|src": [
+      {
+        "value_sha256": "sha256:04806f58560167efa30709c8604143d9104362422cd3ba98b24e79c809368f80",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:5fc9b29f289b6c1681dcf5c7a622b92e6628a6294f4a53f9d4ec027f30c1cea0",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/assessment_time/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/assessment_time/estimate|src": [
+      {
+        "value_sha256": "sha256:0f51bf332097b0cb6e7e3e16fe721836b6dbd3f5c3952053bd86db34eac1733b",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/4/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:be56dfd2e69d2ffea23e4f795ff254647126b64f30c366460cc341186a27d110",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/measure|src": [
+      {
+        "value_sha256": "sha256:b1347f9304a01cf28081694ec03ee1c5bcab637d09f9c04302d9ea713aef16bb",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/observation|src": [
+      {
+        "value_sha256": "sha256:b1347f9304a01cf28081694ec03ee1c5bcab637d09f9c04302d9ea713aef16bb",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:d3793bb2b1d9e671a7bb569df011dd04af0c39b81a8f7c6b57ea4a43a236811c",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:828e31f08d878bee2a680d994c4ea09ea325006ae98d913494d5c23dc06fb0d0",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/n_measured|src": [
+      {
+        "value_sha256": "sha256:04806f58560167efa30709c8604143d9104362422cd3ba98b24e79c809368f80",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/assessment_time/as_printed|src": [
+      {
+        "value_sha256": "sha256:3b60b579f3cd061b23e21861a7f03822e425b175bbebccc61cdea4051eec8dba",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/assessment_time/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/assessment_time/estimate|src": [
+      {
+        "value_sha256": "sha256:8601052b66baa0501d6089f06650bed1b4ad5de62474f3116d4f4f9d43281116",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/outcomes/5/assessment_time_origin|src": [
+      {
+        "value_sha256": "sha256:d679ee1d607d275ecb515e8171cc940545faa1f312369238a1a2a1f31fde65e3",
+        "passage_sha256": "sha256:fdb6d94a66ae5e4a8fb20fd561372d975720ab491c84e66dba8e511ce18abfbd",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/0/n|src": [
+      {
+        "value_sha256": "sha256:c484806d1c447220c3f8d42506c7e2514e2964afc4cb805f8044c7b6ccd4bb76",
+        "passage_sha256": "sha256:c561c8e871b5938b74d4e5836358ad5487dd78bdc74913ab8d5d710d07f57a9b",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/role|src": [
+      {
+        "value_sha256": "sha256:ad35310dc7eaae3f9e34802b53cf41747d3369a315d0de9359b9f02fc813532c",
+        "passage_sha256": "sha256:2246dee4c4232c764417a3ebbd3da96ccd7438b19838c79485812000730ef3ff",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/specimen/kind|src": [
+      {
+        "value_sha256": "sha256:a737b81d479bea1de476ce17ab3f6c52382c1f8c4252fa7c8e24680f3f5990a6",
+        "passage_sha256": "sha256:2246dee4c4232c764417a3ebbd3da96ccd7438b19838c79485812000730ef3ff",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/specimen/term|src": [
+      {
+        "value_sha256": "sha256:0778ccdeb26ae72734bca1dad9d2a2e91b8c57215a2e50d03e462a2307d3a96f",
+        "passage_sha256": "sha256:2246dee4c4232c764417a3ebbd3da96ccd7438b19838c79485812000730ef3ff",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/specimen/taxon|src": [
+      {
+        "value_sha256": "sha256:bda1ecc9245dec89e125c64bad1921e35ef96a1dd2817424e728e9d8d652a503",
+        "passage_sha256": "sha256:2246dee4c4232c764417a3ebbd3da96ccd7438b19838c79485812000730ef3ff",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/0/phase|src": [
+      {
+        "value_sha256": "sha256:0e711aeda67f9a064a8243900ea62881beb6ec9f12a97bc32d0a5b55d47c75eb",
+        "passage_sha256": "sha256:a9e505d908486f4f5e3410c9d2c9e8ea641255e99ca51a5c3cf39dbf6b386f5f",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/0/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:a9e505d908486f4f5e3410c9d2c9e8ea641255e99ca51a5c3cf39dbf6b386f5f",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/0/duration/as_printed|src": [
+      {
+        "value_sha256": "sha256:f4239ef210320850ee1c02cdaabb54f4208a9508c1b6e2bfeed14984ec8ef8a4",
+        "passage_sha256": "sha256:a9e505d908486f4f5e3410c9d2c9e8ea641255e99ca51a5c3cf39dbf6b386f5f",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/0/duration/estimate|src": [
+      {
+        "value_sha256": "sha256:d41a1669353bfe0eca34fbef7b6188009a9a0dc99b0abf5c9993849b4ceac4b5",
+        "passage_sha256": "sha256:a9e505d908486f4f5e3410c9d2c9e8ea641255e99ca51a5c3cf39dbf6b386f5f",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/phase|src": [
+      {
+        "value_sha256": "sha256:4e8b836a55ebb08fa5f60e1f0892c1c1ca2a78f2abc77ab783d75951f577eabf",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/thermal/temperature/as_printed|src": [
+      {
+        "value_sha256": "sha256:0f5d5dd7b8cd7d52232a17387cbbda26269b297be2097cd846eed77768e4b943",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/thermal/temperature/qualifier|src": [
+      {
+        "value_sha256": "sha256:cc5cd8767d58f4d203fdc67873273778950900205dfb3337e5559396dc4ae5b6",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/thermal/temperature/bounds/upper|src": [
+      {
+        "value_sha256": "sha256:3528f1be226dceeb777d4a5bed6c7839d6fabeddd5cba5cd9c1038e55e1aee13",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/1/thermal/water_state|src": [
+      {
+        "value_sha256": "sha256:931e085bebde28c0d2e50ff259930d69717091b7f74c5edaef6f43067aef6756",
+        "passage_sha256": "sha256:afb933b69b744730c4de96de38b76c2166c5ea94543e26ef2fd1ca1aaeda904e",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/phase|src": [
+      {
+        "value_sha256": "sha256:d39fa022520fcd3b6f28690316338157e22c43dd75d992b99aeb8b1cb389bbad",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/warming_method|src": [
+      {
+        "value_sha256": "sha256:87843d95214ac74a86db56394cf1684f053068e3d9efd65d668e3b7ea634f55d",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/thermal/temperature/as_printed|src": [
+      {
+        "value_sha256": "sha256:1067007520b312f8b4b83262eeb48b16187fef009806ae1c5f8d3abad7e18057",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/thermal/temperature/estimate|src": [
+      {
+        "value_sha256": "sha256:a40b0b6f62ae0908df4123b32fb7d758105ad4dcf03d46efa6e0b73994e87827",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/2/thermal/temperature_role|src": [
+      {
+        "value_sha256": "sha256:423e65b655404c79126225422002cd878ef7e13199638f67b77154d11616d1c4",
+        "passage_sha256": "sha256:6ab3f651d2c082d27fc63b9918571f035c0e170abb9290592c73d621398fc6a8",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/3/phase|src": [
+      {
+        "value_sha256": "sha256:d39fa022520fcd3b6f28690316338157e22c43dd75d992b99aeb8b1cb389bbad",
+        "passage_sha256": "sha256:63aa74b2c11666699f63931dc869d6ffdb0c710dd85c22c1768b01d5d851d842",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/4/phase|src": [
+      {
+        "value_sha256": "sha256:baf3195bf2b7bed08d82ce07f8ec64fce2618fa14e5973b2d30be1c2af9395ce",
+        "passage_sha256": "sha256:1f1d25cb578c5ec1b914e7d3f61dd061d679c71ed5131e245f043bdc8e38f1ef",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/stages/4/method|src": [
+      {
+        "value_sha256": "sha256:8e60c17942aff5a924581568cda3df9f42973c28b68db224a4d40ee49775b91f",
+        "passage_sha256": "sha256:1f1d25cb578c5ec1b914e7d3f61dd061d679c71ed5131e245f043bdc8e38f1ef",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/type|src": [
+      {
+        "value_sha256": "sha256:0e2112112b1b6dc8ad78af700a22691a4dd1f178a6d78e7f5c2c83f5a41c29ae",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/measure|src": [
+      {
+        "value_sha256": "sha256:64f7259876cbab9fdc5a6776d55ab01f981a2436c51630a5d0a9b22c3364b314",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/observation|src": [
+      {
+        "value_sha256": "sha256:64f7259876cbab9fdc5a6776d55ab01f981a2436c51630a5d0a9b22c3364b314",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/quantity/as_printed|src": [
+      {
+        "value_sha256": "sha256:cc11310c456c3690d5a74c23aa31cc25b4e74cdae146c71e54ad9dbc1d109fde",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/quantity/qualifier|src": [
+      {
+        "value_sha256": "sha256:19c129fc3bb9c73afca7210377fffc670dd98e3abe35955c9e194dbd78f29578",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ],
+    "/added/layers/profile/biostasis/studies/0/arms/1/outcomes/0/quantity/estimate|src": [
+      {
+        "value_sha256": "sha256:1bef5f9a74c79420f3fa8e673d23a49af0f1cea5ccb12e00fd5ef6f3ea681265",
+        "passage_sha256": "sha256:25003e692aebf78fd225e99ced865b849168bc7453807f9d7a9a27f39fc4b273",
+        "checked_at": "2026-12-10T13:00:00Z",
+        "verdict": "entails"
+      }
+    ]
+  },
+  "notes": {}
+}

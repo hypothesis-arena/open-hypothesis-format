@@ -25,6 +25,8 @@ schema, read from the schema). A field whose value the schema requires, or a com
 not a member of its row, takes no gap (`GAP_PATH_REFUSED`).
 """
 import argparse
+from functools import lru_cache
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -36,6 +38,16 @@ from strict_json import load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_DISPOSITIONS = {'searched_not_found', 'budget_exhausted'}
+SUPPORTED_CARD_VERSIONS = ('1.0', '1.1', '1.2', '1.3', '1.4', '1.5')
+PROFILE_FILES = {f'ohf:profiles@{n}': f'profiles-{n}.json' for n in (1, 2, 3)}
+BIOSTASIS_PROFILE = 'ohf:biostasis@1'
+BIOSTASIS_PATH = 'profile.biostasis.'
+NONEMPTY_POINTER = re.compile(r'(?:/(?:[^~/]|~[01])*)+')
+
+
+def hypothesis_schema(version, root=ROOT):
+    filename = 'hypothesis-1.5.schema.json' if version == '1.5' else 'hypothesis-1.schema.json'
+    return Path(root) / 'schema' / filename
 
 
 def gap_path_patterns(schema):
@@ -55,10 +67,9 @@ def gap_path_patterns(schema):
     return found
 
 
-def default_patterns():
-    if not hasattr(default_patterns, 'patterns'):
-        default_patterns.patterns = gap_path_patterns(load(ROOT / 'schema/hypothesis-1.schema.json'))
-    return default_patterns.patterns
+@lru_cache(maxsize=6)
+def default_patterns(version=None):
+    return gap_path_patterns(load(hypothesis_schema(version)))
 
 
 def issue(code, path, message):
@@ -129,6 +140,10 @@ def resolve_pointer(card, pointer):
 def catalogue_row(path, rows):
     """Match a gap path to its catalogue path; component paths inherit their parent row."""
     logical = re.sub(r'\[[0-9]+\]', '[]', path)
+    # A missing compound quantity has one gap. Its serialized observations
+    # retain separate catalogue rows and sources when the quantity is present.
+    if logical.startswith(BIOSTASIS_PATH) and logical + '.estimate' in rows:
+        return {'path': logical, 'field_class': 'searchable', 'members': [logical + '.estimate']}, True
     candidate = logical
     while candidate:
         if candidate in rows:
@@ -186,22 +201,46 @@ def named_profiles(domain):
     return [domain] if isinstance(domain, str) else list(domain)
 
 
-def unselected_paths(card, profiles):
+def pinned_profiles(card):
+    """Resolve a local, fixed profile registry and verify its digest."""
+    pin = card.get('vocabularies', {}).get('profiles') or {}
+    identity = pin.get('id')
+    filename = PROFILE_FILES.get(identity) if isinstance(identity, str) else None
+    if filename is None:
+        raise ValueError('The card needs a known profile registry pin')
+    data = (ROOT / 'vocabularies' / filename).read_bytes()
+    if pin.get('sha256') != 'sha256:' + hashlib.sha256(data).hexdigest():
+        raise ValueError('The profile registry digest does not match the pinned file')
+    return json.loads(data)
+
+
+def unselected_paths(card, profiles, known=None):
     """Catalogue paths of no domain profile the card selects; a path is selected when any named profile has it."""
     selected = named_profiles(card.get('added', {}).get('layers', {}).get('profile', {}).get('domain'))
     chosen = {path for profile in profiles['profiles'] if profile['id'] in selected for path in profile['paths']}
-    return {path for profile in profiles['profiles'] for path in profile['paths']} - chosen
+    registry = profiles if known is None else known
+    return {path for profile in registry['profiles'] for path in profile['paths']} - chosen
 
 
 def check(card, policy, catalogue, mapping, profiles=None, schema=None):
     errors, review = [], []
-    if card.get('standard_version') not in ('1.0', '1.1', '1.2', '1.3', '1.4'):
+    version = card.get('standard_version')
+    if version not in SUPPORTED_CARD_VERSIONS:
         return {'valid': False, 'review_required': [], 'errors': [issue(
-            'GAP_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0, 1.1, 1.2, 1.3 and 1.4 cards are checked')]}
-    profiles = profiles if profiles is not None else load(ROOT / 'vocabularies/profiles-2.json')
-    admitted = gap_path_patterns(schema) if schema is not None else default_patterns()
-    unselected = unselected_paths(card, profiles)
-    version = card['standard_version']
+            'GAP_STANDARD_VERSION', 'standard_version', 'Only OHF 1.0 through 1.5 cards are checked')]}
+    known = None
+    if profiles is None:
+        if version == '1.5':
+            try:
+                profiles = pinned_profiles(card)
+            except ValueError as error:
+                return {'valid': False, 'review_required': [], 'errors': [issue(
+                    'GAP_PROFILE_PIN', 'vocabularies.profiles', str(error))]}
+            known = profiles if profiles['schema'] == 'ohf:profiles@3' else load(ROOT / 'vocabularies/profiles-3.json')
+        else:
+            profiles = load(ROOT / 'vocabularies/profiles-2.json')
+    admitted = gap_path_patterns(schema) if schema is not None else default_patterns(version)
+    unselected = unselected_paths(card, profiles, known)
     rows = {row['path']: row for row in catalogue['fields'] if row.get('since', '1.0') <= version}
     newer = [row['path'] for row in catalogue['fields'] if row.get('since', '1.0') > version]
     policies = {row['path']: row for row in policy['fields']}
@@ -235,6 +274,11 @@ def check(card, policy, catalogue, mapping, profiles=None, schema=None):
             errors.append(issue('GAP_PATH_POPULATED', path, 'A populated value cannot also be a gap'))
         if component and not parent_exists:
             errors.append(issue('GAP_COMPONENT_UNBOUND', path, 'A component gap needs its parent record'))
+        if path.startswith(BIOSTASIS_PATH) and state == 'searched_not_found' and not any(
+                NONEMPTY_POINTER.fullmatch(artifact.get('json_pointer', ''))
+                for artifact in gap.get('inspected_artifacts', [])):
+            errors.append(issue('GAP_INSPECTION_LOCATOR', path,
+                                'A searched biostasis gap needs an inspected artifact with a nonempty JSON pointer'))
         if state in SEARCH_DISPOSITIONS and row.get('field_class') in ('author_only', 'system'):
             errors.append(issue('GAP_SEARCH_NOT_MEANINGFUL', path,
                                 f"{row['field_class']} field: a search cannot establish it; use not_supplied"))
@@ -242,7 +286,9 @@ def check(card, policy, catalogue, mapping, profiles=None, schema=None):
             if policies.get(row['path'], {}).get('na_allowed') != 'contract' or row['path'] not in detached:
                 errors.append(issue('GAP_NA_FORBIDDEN', path, 'Path is not a documented contract extension'))
         if state == 'not_applicable_scope':
-            rule = policies.get(row['path'], {})
+            rule = policies.get(row['path'])
+            if rule is None:
+                rule = policies.get(row['path'] + '.estimate', {}) if path.startswith(BIOSTASIS_PATH) else {}
             if rule.get('na_allowed') != 'scope':
                 errors.append(issue('GAP_NA_FORBIDDEN', path, 'Path does not allow scope inapplicability'))
                 continue
@@ -266,12 +312,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('cards', type=Path, nargs='+')
     args = parser.parse_args()
-    policy = load(ROOT / 'spec/gap-path-policy.json')
-    catalogue = load(ROOT / 'spec/field-catalogue.json')
-    mapping = load(ROOT / 'spec/mapping.json')
     failed = False
+    policies = {}
     for path in args.cards:
-        result = check(load(path), policy, catalogue, mapping)
+        card = load(path)
+        version = card.get('standard_version')
+        suffix = '-1.5' if version == '1.5' else ''
+        if suffix not in policies:
+            policies[suffix] = tuple(load(ROOT / 'spec' / f'{name}{suffix}.json')
+                                     for name in ('gap-path-policy', 'field-catalogue', 'mapping'))
+        result = check(card, *policies[suffix])
         print(json.dumps({'card': str(path), **result}, ensure_ascii=False))
         failed |= not result['valid']
     return int(failed)

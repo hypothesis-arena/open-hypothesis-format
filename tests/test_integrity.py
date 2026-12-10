@@ -209,6 +209,9 @@ def test_converted_cards_pass_integrity_checks(path):
 @pytest.mark.parametrize('path', CARDS, ids=lambda p: p.name)
 def test_entailment_checker_is_pinned_and_independent(path):
     document = load(path)
+    if path.stem.startswith('biostasis-'):
+        assert 'entailment' not in document['added'].get('integrity', {})
+        return
     prompt = 'sha256:' + hashlib.sha256((ROOT / 'examples/cards/ENTAILMENT-PROMPT.md').read_bytes()).hexdigest()
     records = entailment(document)
     assert {r['checker']['prompt_sha256'] for r in records} == {prompt}

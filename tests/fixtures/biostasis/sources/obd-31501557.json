@@ -1,0 +1,349 @@
+{
+  "pmid": "31501557",
+  "doi": "10.1038/s41587-019-0223-y",
+  "year": 2019,
+  "title": "Supercooling extends preservation time of human livers",
+  "arms": [
+    {
+      "label": "Five discarded human livers: paired SNMP before and after 20 h supercooling",
+      "object": "object:liver",
+      "species": "species:human",
+      "n_enrolled": 5,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "human-liver-supercooling.procurement",
+          "phase": "procurement"
+        },
+        {
+          "id": "human-liver-supercooling.transport",
+          "phase": "transport",
+          "regime": "regime:scs",
+          "solution": "solution:university_of_wisconsin_solution",
+          "temperature": "4 °C [approximate, derived, estimated]",
+          "duration": "6–12 h [range]"
+        },
+        {
+          "id": "human-liver-supercooling.cold-ringer-flush",
+          "phase": "flush",
+          "solution": "solution:lactated_ringer_solution"
+        },
+        {
+          "id": "human-liver-supercooling.pre-snmp-warming",
+          "phase": "rewarming",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "30 min",
+          "thermal_history": {
+            "profile": "Gradual warming during the first 30 min during the pre-supercooling recovery perfusion. Initial 2 L single pass, then remaining 2 L recirculated, with circuit change specified by volume rather than elapsed time."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.pre-snmp",
+          "phase": "reperfusion",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "120 min"
+        },
+        {
+          "id": "human-liver-supercooling.pre-hmp-cooling",
+          "phase": "cooling",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "4 °C [setpoint]",
+          "duration": "30 min",
+          "thermal_history": {
+            "profile": "Gradual cooling of perfusate and liver to 4 °C over 30 min, by connecting the warming/cooling circuit to the chiller."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.hmp-loading",
+          "phase": "cpa_loading",
+          "regime": "regime:hypothermic_machine_perfusion",
+          "temperature": "4 °C [setpoint]",
+          "duration": "1 h",
+          "thermal_history": {
+            "profile": "Isothermal +4 °C HMP after gradual cooling. Protective agent concentration was increased stepwise, with two successive single-pass solutions."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.ice-free-hold",
+          "phase": "storage",
+          "regime": "regime:supercooling",
+          "water_state": "water_state:supercooled",
+          "temperature": "-4 °C [setpoint]",
+          "duration": "20 h",
+          "thermal_history": {
+            "profile": "Bagged graft cooled to −4 °C in chiller basin and held without ice; no separate descent time or rate reported. Methods start the 20 h clock when −4 °C is set."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.hmp-unloading",
+          "phase": "cpa_unloading",
+          "regime": "regime:hypothermic_machine_perfusion",
+          "temperature": "4 °C [approximate, derived, estimated]",
+          "duration": "10 min",
+          "thermal_history": {
+            "profile": "Hypothermic single-pass washout preceding recovery solution. Fig. 1a depicts the return from −4 °C toward +4 °C around the unloading interval."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.post-snmp",
+          "phase": "reperfusion",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "180 min",
+          "thermal_history": {
+            "profile": "Initially warmed after unloading to 21 °C, with no terminal cooling. The recovery solution start defines time zero."
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 0 min, plotted mean.",
+          "value": "0.243–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "0 min",
+          "exposure_step": "human-liver-supercooling.cold-ringer-flush"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 30 min, plotted mean.",
+          "value": "0.201–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "30 min",
+          "exposure_step": "human-liver-supercooling.pre-snmp"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 60 min, plotted mean.",
+          "value": "0.17–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "60 min",
+          "exposure_step": "human-liver-supercooling.pre-snmp"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 90 min, plotted mean.",
+          "value": "0.144–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "90 min",
+          "exposure_step": "human-liver-supercooling.pre-snmp"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 120 min, plotted mean.",
+          "value": "0.128–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "120 min",
+          "exposure_step": "human-liver-supercooling.pre-snmp"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Pre-supercooling SNMP: hepatic artery resistance, 150 min, plotted mean.",
+          "value": "0.113–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 5,
+          "followup": "150 min",
+          "exposure_step": "human-liver-supercooling.pre-snmp"
+        }
+      ]
+    },
+    {
+      "label": "Simulated transplantation by normothermic blood reperfusion: paired subset of three supercooled human livers",
+      "object": "object:liver",
+      "species": "species:human",
+      "n_enrolled": 3,
+      "is_control": false,
+      "steps": [
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.procurement",
+          "phase": "procurement"
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.transport",
+          "phase": "transport",
+          "regime": "regime:scs",
+          "solution": "solution:university_of_wisconsin_solution",
+          "temperature": "4 °C [approximate, derived, estimated]",
+          "duration": "6–12 h [range]"
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.cold-ringer-flush",
+          "phase": "flush",
+          "solution": "solution:lactated_ringer_solution"
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.pre-snmp-warming",
+          "phase": "rewarming",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "30 min",
+          "thermal_history": {
+            "profile": "Gradual warming during the first 30 min during the pre-supercooling recovery perfusion. Initial 2 L single pass, then remaining 2 L recirculated, with circuit change specified by volume rather than elapsed time."
+          }
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.pre-snmp",
+          "phase": "reperfusion",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "120 min"
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.pre-hmp-cooling",
+          "phase": "cooling",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "4 °C [setpoint]",
+          "duration": "30 min",
+          "thermal_history": {
+            "profile": "Gradual cooling of perfusate and liver to 4 °C over 30 min, by connecting the warming/cooling circuit to the chiller."
+          }
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.hmp-loading",
+          "phase": "cpa_loading",
+          "regime": "regime:hypothermic_machine_perfusion",
+          "temperature": "4 °C [setpoint]",
+          "duration": "1 h",
+          "thermal_history": {
+            "profile": "Isothermal +4 °C HMP after gradual cooling. Protective agent concentration was increased stepwise, with two successive single-pass solutions."
+          }
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.ice-free-hold",
+          "phase": "storage",
+          "regime": "regime:supercooling",
+          "water_state": "water_state:supercooled",
+          "temperature": "-4 °C [setpoint]",
+          "duration": "20 h",
+          "thermal_history": {
+            "profile": "Bagged graft cooled to −4 °C in chiller basin and held without ice; no separate descent time or rate reported. Methods start the 20 h clock when −4 °C is set."
+          }
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.hmp-unloading",
+          "phase": "cpa_unloading",
+          "regime": "regime:hypothermic_machine_perfusion",
+          "temperature": "4 °C [approximate, derived, estimated]",
+          "duration": "10 min",
+          "thermal_history": {
+            "profile": "Hypothermic single-pass washout preceding recovery solution. Fig. 1a depicts the return from −4 °C toward +4 °C around the unloading interval."
+          }
+        },
+        {
+          "id": "human-liver-supercooling-blood-reperfusion.post-snmp",
+          "phase": "reperfusion",
+          "regime": "regime:subnormothermic_machine_perfusion",
+          "temperature": "21 °C [setpoint]",
+          "duration": "180 min",
+          "thermal_history": {
+            "profile": "Initially warmed after unloading to 21 °C, with no terminal cooling. The recovery solution start defines time zero."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.nmp-warming",
+          "phase": "rewarming",
+          "regime": "regime:normothermic_machine_perfusion",
+          "temperature": "37 °C [setpoint]",
+          "duration": "None–15 min [upper_bound]",
+          "thermal_history": {
+            "profile": "Warm water bath was set from 21 to 38 °C to bring the liver core to 37 °C within 15 min. The 2 L of recovery solution was replaced by 2 L of warm blood during the same transition."
+          }
+        },
+        {
+          "id": "human-liver-supercooling.blood-reperfusion",
+          "phase": "reperfusion",
+          "regime": "regime:normothermic_machine_perfusion",
+          "temperature": "37 °C [setpoint]",
+          "duration": "2 h"
+        }
+      ],
+      "outcomes": [
+        {
+          "marker": "marker:lactate",
+          "kind": "injury_marker",
+          "description": "Normothermic blood reperfusion (simulated transplantation): arterial-inflow lactate concentration, 0 min, plotted mean.",
+          "value": "4.1–None",
+          "unit": "mM",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "0 min",
+          "exposure_step": "human-liver-supercooling.nmp-warming"
+        },
+        {
+          "marker": "marker:lactate",
+          "kind": "injury_marker",
+          "description": "Normothermic blood reperfusion (simulated transplantation): arterial-inflow lactate concentration, 30 min, plotted mean.",
+          "value": "7.4–None",
+          "unit": "mM",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "30 min",
+          "exposure_step": "human-liver-supercooling.blood-reperfusion"
+        },
+        {
+          "marker": "marker:lactate",
+          "kind": "injury_marker",
+          "description": "Normothermic blood reperfusion (simulated transplantation): arterial-inflow lactate concentration, 60 min, plotted mean.",
+          "value": "10.5–None",
+          "unit": "mM",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "60 min",
+          "exposure_step": "human-liver-supercooling.blood-reperfusion"
+        },
+        {
+          "marker": "marker:lactate",
+          "kind": "injury_marker",
+          "description": "Normothermic blood reperfusion (simulated transplantation): arterial-inflow lactate concentration, 90 min, plotted mean.",
+          "value": "10.2–None",
+          "unit": "mM",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "90 min",
+          "exposure_step": "human-liver-supercooling.blood-reperfusion"
+        },
+        {
+          "marker": "marker:lactate",
+          "kind": "injury_marker",
+          "description": "Normothermic blood reperfusion (simulated transplantation): arterial-inflow lactate concentration, 120 min, plotted mean",
+          "value": "9.5–None",
+          "unit": "mM",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "120 min",
+          "exposure_step": "human-liver-supercooling.blood-reperfusion"
+        },
+        {
+          "marker": "marker:vascular_resistance",
+          "kind": "perfusion_function",
+          "description": "Normothermic blood reperfusion (simulated transplantation): hepatic artery resistance, 0 min, plotted mean.",
+          "value": "0.122–None",
+          "unit": "mmHg min mL⁻¹ kg⁻¹",
+          "bound": "approximate",
+          "n_measured": 3,
+          "followup": "0 min",
+          "exposure_step": "human-liver-supercooling.nmp-warming"
+        }
+      ]
+    }
+  ]
+}

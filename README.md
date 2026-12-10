@@ -8,9 +8,9 @@ Biological hypotheses are written as prose, spread across papers, preprints and,
 
 In OHF, a **hypothesis** is a proposed claim about a living system, typically an explanation of an observed phenomenon, that goes beyond established knowledge at the time it is stated, is stated with its scope and conditions, and entails observations that would count for or against it. The [glossary](spec/glossary.md) defines the other terms.
 
-This repository holds OHF 1.4.2: the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.4 is a minor version of 1.3; a 1.0, 1.1, 1.2 or 1.3 card stays valid and is checked by its own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
+This repository holds OHF 1.5.0: the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.5 adds an optional [biostasis profile](spec/biostasis.md). Cards of earlier formats stay valid and are checked by their own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
 
-- **Implementers** who write, convert or read cards: start with the [schema](schema/hypothesis-1.schema.json) and the [validator](tools/validate.py).
+- **Implementers** who write, convert or read cards: start with the [1.5 card schema](schema/hypothesis-1.5.schema.json), the [earlier card schema](schema/hypothesis-1.schema.json), and the [validator](tools/validate.py).
 - **Scientists and reviewers**: start with the [field reference](spec/fields.md) and the [specification](spec/README.md).
 
 ## What a card contains
@@ -27,7 +27,7 @@ A card has two zones. `author` holds the author's assertions; each value carries
 
 The field catalogue also has layer 0, identity and versions, which applies to the whole card, and the pair-level record, which describes two cards together and is stored outside them. A field with no value is listed in `added.gaps` with the reason. Each field has a class, `searchable`, `author_only` or `system`, that says whether a missing value calls for a search.
 
-Every card states `"standard_version": "1.0"`, `"1.1"`, `"1.2"`, `"1.3"` or `"1.4"`. This names the version of the card format. It changes only when the format changes; a release that fixes only text or tools, such as 1.0.1, keeps it. A card names its domain profile: `ohf:intervention-pharmacology@1` for a claim about the effect of an intervention, from OHF 1.1 `ohf:aging@1` for a claim about aging, which adds the hallmarks of aging, or `none`; from OHF 1.2 the card names a list of profiles. The intervention details and intercurrent events of that profile are stored in the predictions layer. The added zone records how it was produced, whether the source was downloaded again and matched, and whether the source supports each added value.
+Every card states `"standard_version": "1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"` or `"1.5"`. This names the version of the card format. It changes only when the format changes; a release that fixes only text or tools, such as 1.0.1, keeps it. A card names its domain profile: `ohf:intervention-pharmacology@1` for a claim about the effect of an intervention, from OHF 1.1 `ohf:aging@1` for a claim about aging, which adds the hallmarks of aging, or `none`; from OHF 1.2 the card names a list of profiles. The intervention details and intercurrent events of that profile are stored in the predictions layer. The added zone records how it was produced, whether the source was downloaded again and matched, and whether the source supports each added value.
 
 ## Repository layout
 
@@ -46,11 +46,11 @@ The tools need Python 3.11 or later, because the pinned `rpds-py` requires it. T
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python tools/validate.py examples/cards/muller-sheltering.json
-.venv/bin/python tools/content_hash.py --check examples/cards/muller-sheltering.json
-.venv/bin/python tools/check_gaps.py examples/cards/muller-sheltering.json
-.venv/bin/python tools/check_refs.py examples/cards/muller-sheltering.json
+.venv/bin/pip install -r requirements-1.5.txt
+.venv/bin/python tools/validate.py examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/content_hash.py --check examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/check_gaps.py examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/check_refs.py examples/cards/biostasis-extended-liver-perfusion.json
 ```
 
 The validator rejects duplicate JSON members, non-finite numbers and invalid calendar timestamps, and reports every schema error. The gap checker applies the [gap rules](spec/README.md#gaps) to the gaps a card lists and lists the checks that need a reviewer. It does not show that every missing applicable field is listed: a field that is absent and has no gap is not reported. The reference checker resolves the internal references of a card, as listed in [identifiers and references](spec/references.md), applies the integrity rules the schema cannot express, lists which predictions are comparable, and computes the [completeness](spec/README.md#completeness) level from the card's own records; a declared level above the computed one is an error. The check on source bytes relies on the source verification the card records; the tools do not refetch the source. Both checkers assume a schema-valid card.
@@ -64,6 +64,7 @@ CI runs the repository checks on every pull request and on `main`, using the [Gi
 ```sh
 .venv/bin/python -m pytest
 .venv/bin/python tools/check_mapping.py
+.venv/bin/python tools/check_mapping.py --version 1.5
 .venv/bin/python tools/build_field_reference.py --check
 .venv/bin/python tools/build_related_standards.py --check
 ```
