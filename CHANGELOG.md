@@ -1,12 +1,5 @@
 # Changelog
 
-## 1.5.0
-
-- Add the optional [biostasis profile](spec/biostasis.md) for ex vivo preservation and perfusion. Include versioned terms, source-bound quantities, derivations, stage-linked time series, and comparison results.
-- Validate cards with [`tools/validate_card.py`](tools/validate_card.py). It selects the schema from the card format. Integrations that invoke the retained `tools/validate.py` can select format 1.5 with `--schema schema/hypothesis-1.5.schema.json`.
-- Existing cards retain their format, pins and hashes. See [migration from 1.4.2](spec/migration-1.5.md) when adding the profile to a new card version.
-- Known limits: specialised whole-organism tolerance measures, structural assessment criteria, gas mixture composition, timing of additives and arm lineage remain outside this release. Grouped gaps are planned for 1.5.x. OBD `level` and OHF `human_proximity` have different meanings.
-
 ## 1.4.2
 
 - Widen admission for format 1.4 cards explicitly selecting known release 1.4.2: the added-zone core uncertainty, alternative, open-question and explanation lists may omit their parent source only as a nonempty value-only wrapper whose every record has its own valid, resolved source. These lists have no parent passage item or assessment. A present parent source still binds the complete original list; earlier selectors retain their rules. Element checks do not establish exhaustive source coverage.

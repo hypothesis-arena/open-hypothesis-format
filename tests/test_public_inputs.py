@@ -19,13 +19,10 @@ from tools.check_gaps import check as check_gaps
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public/standard-1'
-# These validators gained format 1.5 support. Their released public copies
-# retain the bytes pinned when the format 1.4 public view was assembled.
+# The mapping checker gained 1.5 support. Its released public copy retains
+# the bytes pinned when the format 1.4 public view was assembled.
 RELEASED_VALIDATOR_PINS = {
-    'tools/check_gaps.py': 'sha256:92a2a4dda2c1a727d1fa9ff486a0680fc93fab0883e3aa9c6aef1d3df211f027',
-    'tools/check_ledger.py': 'sha256:add24440e8c0782ec22e23b5f89c590e0c0208f9964ee45a3069cf6e4dc11720',
     'tools/check_mapping.py': 'sha256:a0d06c551eccdbf823746f470f23de9036f4cb5e1059f1e9f7f84fbfc71cbaa8',
-    'tools/check_refs.py': 'sha256:045f071fb88a7b4a0e2b42e852ad01bf19ee267983e892ba3e2b117233525c82',
 }
 
 

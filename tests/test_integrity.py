@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.check_card_refs import check as check_card_refs
 from tools.check_gaps import check as check_gaps
 from tools.check_refs import check as check_refs
 from tools.strict_json import load
@@ -196,7 +197,8 @@ def test_selection_record_accepts_a_gap():
 @pytest.mark.parametrize('path', CARDS, ids=lambda p: p.name)
 def test_converted_cards_pass_integrity_checks(path):
     document = load(path)
-    result = check_refs(document)
+    check = check_card_refs if document['standard_version'] == '1.5' else check_refs
+    result = check(document)
     assert result['valid'], result['errors']
     # A rung recorded for a line whose taxon is free text, such as "flies", cannot be derived; the
     # warning discloses it and is the only one a converted card may carry.

@@ -8,7 +8,11 @@ Biological hypotheses are written as prose, spread across papers, preprints and,
 
 In OHF, a **hypothesis** is a proposed claim about a living system, typically an explanation of an observed phenomenon, that goes beyond established knowledge at the time it is stated, is stated with its scope and conditions, and entails observations that would count for or against it. The [glossary](spec/glossary.md) defines the other terms.
 
-This repository holds OHF 1.5.0: the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.5 adds an optional [biostasis profile](spec/biostasis.md). Cards of earlier formats stay valid and are checked by their own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
+## Releases
+
+The current release is **OHF 1.5.0**. Its release notes are in [CHANGELOG-1.5.md](CHANGELOG-1.5.md). The earlier release notes through 1.4.2 remain in [CHANGELOG.md](CHANGELOG.md).
+
+This repository holds the specification, JSON Schemas, vocabularies, example cards and reference tools. OHF 1.5 adds an optional [biostasis profile](spec/biostasis.md). Cards of earlier formats stay valid and are checked by their own rules. Additions are listed in [OHF 1.1](spec/README.md#ohf-11), [OHF 1.2](spec/README.md#ohf-12), [OHF 1.3](spec/README.md#ohf-13) and [OHF 1.4](spec/README.md#ohf-14).
 
 - **Implementers** who write, convert or read cards: start with the [1.5 card schema](schema/hypothesis-1.5.schema.json), the [earlier card schema](schema/hypothesis-1.schema.json), and the [validator](tools/validate_card.py).
 - **Scientists and reviewers**: start with the [field reference](spec/fields.md) and the [specification](spec/README.md).
@@ -49,13 +53,20 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-1.5.txt
 .venv/bin/python tools/validate_card.py examples/cards/biostasis-extended-liver-perfusion.json
 .venv/bin/python tools/content_hash.py --check examples/cards/biostasis-extended-liver-perfusion.json
-.venv/bin/python tools/check_gaps.py examples/cards/biostasis-extended-liver-perfusion.json
-.venv/bin/python tools/check_refs.py examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/check_card_gaps.py examples/cards/biostasis-extended-liver-perfusion.json
+.venv/bin/python tools/check_card_refs.py examples/cards/biostasis-extended-liver-perfusion.json
 ```
 
 The validator rejects duplicate JSON members, non-finite numbers and invalid calendar timestamps, and reports every schema error. The gap checker applies the [gap rules](spec/README.md#gaps) to the gaps a card lists and lists the checks that need a reviewer. It does not show that every missing applicable field is listed: a field that is absent and has no gap is not reported. The reference checker resolves the internal references of a card, as listed in [identifiers and references](spec/references.md), applies the integrity rules the schema cannot express, lists which predictions are comparable, and computes the [completeness](spec/README.md#completeness) level from the card's own records; a declared level above the computed one is an error. The check on source bytes relies on the source verification the card records; the tools do not refetch the source. Both checkers assume a schema-valid card.
 
 For the example cards, CI also checks that each card's `added.by.converter_hash` is the hash of conversion rules kept in the repository, and that each card's entailment verdicts match the checks recorded in its ledger. See [`examples/README.md`](examples/README.md#converter-pins-and-entailment-ledgers).
+
+| Card format | Schema validation | References | Gaps | Entailment ledger |
+| --- | --- | --- | --- | --- |
+| 1.0–1.4 | `tools/validate.py` | `tools/check_refs.py` | `tools/check_gaps.py` | `tools/check_ledger.py` |
+| 1.5 | `tools/validate_card.py` | `tools/check_card_refs.py` | `tools/check_card_gaps.py` | `tools/check_card_ledger.py` |
+
+The commands for 1.5 also accept earlier cards under their declared format. `tools/validate_card.py` picks the schema from the card format. Use `tools/validate.py --schema schema/hypothesis-1.5.schema.json card.json` to validate against that schema explicitly. Run the ledger command only when a card has an entailment ledger.
 
 A schema pass checks shape only. It does not show that a quotation matches its source, that a source supports a claim, or that a card is complete.
 

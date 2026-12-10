@@ -3,7 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from tools import check_gaps, check_ledger, check_refs
+from tools import check_card_ledger as check_ledger
+from tools import check_card_gaps as check_gaps
+from tools import check_card_refs as check_refs
 from tools.content_hash import content_hash
 from tools.strict_json import load
 
@@ -1202,3 +1204,29 @@ def test_public_examples_keep_reported_dispersion_and_observation_intervals():
     assert [p['quantity']['as_printed']['value'] for p in points] == [
         '7.98 (1.63–16.03) mmol/hour','5.78 (4.98–7.63) mmol/hour'
     ]
+
+
+@pytest.mark.parametrize('release', ['1.4.0', '1.4.1', '1.4.2'])
+def test_current_card_commands_accept_retained_formats(tmp_path, release):
+    import json
+    from subprocess import run
+    import sys
+
+    from tests.test_child_sourced_lists import card as with_child_list
+
+    card, _, _ = with_child_list('opens', release, parent=release != '1.4.2')
+    ledger = with_ledger(card)
+    card_path = tmp_path / 'card.json'
+    ledger_path = tmp_path / 'ledger.json'
+    card_path.write_text(json.dumps(card))
+    ledger_path.write_text(json.dumps(ledger))
+
+    for tool, paths in [
+        ('validate_card', [card_path]),
+        ('check_card_refs', [card_path]),
+        ('check_card_gaps', [card_path]),
+        ('check_card_ledger', [card_path, ledger_path]),
+    ]:
+        result = run([sys.executable, str(ROOT / 'tools' / f'{tool}.py'), *map(str, paths)],
+                     text=True, capture_output=True, check=False)
+        assert result.returncode == 0, (tool, result.stdout, result.stderr)

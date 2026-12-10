@@ -45,8 +45,8 @@ jobs:
         run: |
           .venv/bin/python tools/validate_card.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
           .venv/bin/python tools/content_hash.py --check examples/cards/*.json tests/fixtures/fictional/fx_*.json
-          .venv/bin/python tools/check_gaps.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
-          .venv/bin/python tools/check_refs.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
+          .venv/bin/python tools/check_card_gaps.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
+          .venv/bin/python tools/check_card_refs.py examples/cards/*.json tests/fixtures/fictional/fx_*.json
           .venv/bin/python tools/converter_hash.py --check examples/cards/*.json
           shopt -s nullglob
           for ledger in examples/ledgers/*.json; do
