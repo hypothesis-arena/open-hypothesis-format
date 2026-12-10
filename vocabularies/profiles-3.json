@@ -111,6 +111,7 @@
         "profile.biostasis.studies[].arms[].outcomes[].criteria_ref",
         "profile.biostasis.studies[].arms[].outcomes[].criterion_as_printed",
         "profile.biostasis.studies[].arms[].outcomes[].event_direction",
+        "profile.biostasis.studies[].arms[].outcomes[].id",
         "profile.biostasis.studies[].arms[].outcomes[].measure",
         "profile.biostasis.studies[].arms[].outcomes[].n_event",
         "profile.biostasis.studies[].arms[].outcomes[].n_measured",
