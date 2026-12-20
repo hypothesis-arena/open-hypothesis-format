@@ -5,6 +5,16 @@ hypothesis, why it matters, the evidence for and against it, and the questions
 it opens. People and models can contribute to the same card. Write Markdown
 or work directly with JSON. Each block can identify its contributor and source.
 
+## Why OHF
+
+Hypotheses scattered across papers, preprints and model outputs can be hard
+to compare. In OHF, a **hypothesis** is a claim about a living system that
+goes beyond established knowledge at the time it is proposed and implies
+observations that could count for or against it. A card states where the claim
+applies and links each prediction and piece of evidence to the part it concerns.
+Readers can then compare competing explanations and track which parts have
+been tested as new results appear.
+
 ## Quick start
 
 Save these two lines as `draft.md`.
