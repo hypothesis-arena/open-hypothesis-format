@@ -1,0 +1,21 @@
+{
+  "ohf": "2.0",
+  "id": "draft",
+  "version": 1,
+  "status": "draft",
+  "contributors": [
+    {
+      "id": "author",
+      "type": "person",
+      "name": "Mira Lane"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "claim",
+      "kind": "claim",
+      "statement": "Urban trees under night lighting shed leaves later at equal air temperatures.",
+      "markdown": "Urban trees under night lighting shed leaves later at equal air temperatures."
+    }
+  ]
+}

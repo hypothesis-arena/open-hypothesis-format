@@ -19,6 +19,13 @@ jobs:
         run: |
           python3.12 -m venv .venv
           .venv/bin/python -m pip install -r requirements-1.5.txt
+      - name: OHF 2.0 cards and Markdown
+        run: |
+          .venv/bin/python -m pip install -r requirements-2.0.txt
+          .venv/bin/python -m unittest tests/test_ohf2.py
+          for card in examples/2.0/*.json examples/2.0/*.md; do
+            .venv/bin/python tools/ohf2.py validate "$card"
+          done
       - name: Tests
         run: .venv/bin/python -m pytest -q
       - name: Catalogue, mapping and generated files
