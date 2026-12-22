@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "card_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "by": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "result": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "details": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "card_sha256",
+    "by",
+    "date",
+    "checked",
+    "result"
+  ],
+  "additionalProperties": false
+}

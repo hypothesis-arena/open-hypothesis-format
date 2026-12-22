@@ -1,6 +1,6 @@
 # Open Hypothesis Format
 
-**OHF 2.0.0** is the current release. An OHF card records a biological
+**OHF 2.1.0** is the current release. An OHF card records a biological
 hypothesis, why it matters, the evidence for and against it, and the questions
 it opens. People and models can contribute to the same card. Write Markdown
 or work directly with JSON. Each block can identify its contributor and source.
@@ -14,6 +14,22 @@ observations that could count for or against it. A card states where the claim
 applies and links each prediction and piece of evidence to the part it concerns.
 Readers can then compare competing explanations and track which parts have
 been tested as new results appear.
+
+## Worked example · What do two codons mean in woodlice?
+
+Explore a [Russian OHF card](examples/2.1/woodlice/woodlice.md) adapted from
+[Genome Gazing 89](https://conjectures.claude.com/genome-gazing/89).
+Compare three claims, follow 24 dataset links and read the
+[editorial audit](examples/2.1/woodlice/REVIEW.md). The biology remains a conjecture.
+
+OHF 2.1 adds an optional HTTP(S) `url` to each dataset item. Existing
+[2.0 cards](SPEC-2.0.md) keep their original schema and digests.
+Use Python with [these dependencies](requirements-2.0.txt) to run
+
+```sh
+python3 tools/ohf2.py validate examples/2.1/woodlice/woodlice.json --audit examples/2.1/woodlice/woodlice.audit.json
+python3 tools/ohf2.py render examples/2.1/woodlice/woodlice.json --audit examples/2.1/woodlice/woodlice.audit.json -o woodlice.html
+```
 
 ## Quick start
 
@@ -39,9 +55,9 @@ The first check reports the draft's readiness and what publication requires.
 Open `fibroblasts.html` to see an example with figures and an analysis of
 public gene expression data.
 
-- [Specification and migration guide](SPEC-2.0.md) · [Release notes](CHANGELOG-2.0.md)
+- [Specification and migration guide](SPEC-2.1.md) · [Release notes](CHANGELOG-2.1.md)
 - [Examples in Markdown and JSON](examples/2.0) · [Command-line tool](tools/ohf2.py)
-- [Card schema](schema/2.0/ohf-2.0.schema.json) · [Biostasis profile](schema/2.0/profiles/biostasis.schema.json) · [Audit schema](schema/2.0/audit.schema.json)
+- [Card schema](schema/2.1/ohf-2.1.schema.json) · [Biostasis profile](schema/2.1/profiles/biostasis.schema.json) · [Audit schema](schema/2.1/audit.schema.json)
 
 ## Previous versions
 

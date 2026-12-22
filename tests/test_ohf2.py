@@ -34,6 +34,48 @@ class Cards(unittest.TestCase):
                 self.assertEqual(ohf2.md2json(text), card)
                 self.assertEqual(ohf2.json2md(card), text)
 
+    def test_dataset_url(self):
+        card = example("draft")
+        item = dict(scheme="SRA", id="ERR14151077", description="A < B")
+        card["blocks"].append(dict(kind="data", id="runs", markdown="Runs", items=[item]))
+        ohf2.validate(card, EXAMPLES)
+        card["ohf"] = "2.1"
+        previous = ohf2.digest(card)
+        item["url"] = "https://example.org/run?x=1&y=2#metadata"
+        ohf2.validate(card, EXAMPLES)
+        self.assertNotEqual(previous, ohf2.digest(card))
+        self.assertEqual(ohf2.md2json(ohf2.json2md(card)), card)
+        self.assertIn('<a href="https://example.org/run?x=1&amp;y=2#metadata">'
+                      'ERR14151077</a></td><td>A &lt; B', ohf2.render(card, EXAMPLES))
+        items = card["blocks"][-1]["items"]
+        items.append(dict(item, url="http://example.org/mirror"))
+        with self.assertRaisesRegex(ValueError, "duplicate dataset"):
+            ohf2.validate(card, EXAMPLES)
+        items.pop()
+        for bad in ("", "ftp://example.org", "javascript:void(0)", "/relative",
+                    "https:///empty", "https://x/a b", "https://u:p@host",
+                    "https://example.org:70000", "https://host\n", "https://a\\b"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                item["url"] = bad
+                ohf2.validate(card, EXAMPLES)
+
+    def test_public_map_and_audit(self):
+        folder = ROOT / "examples/2.1/woodlice"
+        card = ohf2.load_card(folder / "woodlice.json")
+        audit = ohf2.read_json(folder / "woodlice.audit.json")
+        ohf2.validate(card, folder)
+        self.assertEqual(ohf2.md2json((folder / "woodlice.md").read_text()), card)
+        self.assertEqual(ohf2.readiness(card, audit)[0], "audited")
+        html = ohf2.render(card, folder, audit)
+        for label in ("Explore by target", "Known gaps", "Result · pass", "Endpoint ·", "<table>"):
+            self.assertIn(label, html)
+        self.assertIn('href="#split/ugu"', html)
+        with self.assertRaisesRegex(ValueError, "audit hash mismatch"):
+            ohf2.render(card, folder, dict(audit, card_sha256="0" * 64))
+        card["ohf"] = "2.0"
+        with self.assertRaisesRegex(ValueError, "url"):
+            ohf2.validate(card, folder)
+
     def test_markdown_boundaries(self):
         card = example("draft")
         card["blocks"][0]["markdown"] = "\n## body\n~~~yaml\n\\## text\n**Café**"

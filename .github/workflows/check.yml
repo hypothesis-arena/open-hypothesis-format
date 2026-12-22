@@ -19,6 +19,19 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install -r requirements-1.5.txt
+      - name: OHF 2.0 and 2.1 cards and Markdown
+        run: |
+          python -m venv .venv-2.0
+          .venv-2.0/bin/python -m pip install -r requirements-2.0.txt
+          .venv-2.0/bin/python -m unittest tests/test_ohf2.py
+          for card in examples/2.0/*.json examples/2.0/*.md; do
+            .venv-2.0/bin/python tools/ohf2.py validate "$card"
+          done
+          example=examples/2.1/woodlice/woodlice
+          for ext in md json; do
+            .venv-2.0/bin/python tools/ohf2.py validate "$example.$ext" --audit "$example.audit.json"
+          done
+          .venv-2.0/bin/python tools/ohf2.py render "$example.json" --audit "$example.audit.json" -o /tmp/woodlice.html
       - name: Tests
         run: .venv/bin/python -m pytest -q
       - name: Catalogue, mapping and generated files

@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "../ohf-2.1.schema.json#/$defs/id"
+      },
+      "arms": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/id"
+            },
+            "role": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+            },
+            "specimen": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                },
+                "term": {
+                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                },
+                "taxon": {
+                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                },
+                "donor": {
+                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "n": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+            },
+            "model": {
+              "type": "object",
+              "properties": {
+                "recipient_taxon": {
+                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                },
+                "life_supporting": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "stages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/id"
+                  },
+                  "phase": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "method": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "purpose": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "duration": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "temperature": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "cooling_rate": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "warming_rate": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "water_state": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "warming_method": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "solution": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "carrier": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "components": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "concentration": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                            },
+                            "basis": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "haematocrit": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "volume": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "management": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  "cryoprotectant_steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                    }
+                  },
+                  "oxygenation": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "perfusion": {
+                    "type": "object",
+                    "properties": {
+                      "duration": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "active_duration": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "temperature": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "hematocrit": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "perfusate_volume": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "management": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        }
+                      },
+                      "waveform": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "control": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "schedule": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "access": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        }
+                      },
+                      "device": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "oxygenator": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "reservoir": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "filter": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                      },
+                      "flow": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "site": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "role": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "quantity": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                            }
+                          },
+                          "required": [
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "pressure": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "site": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "role": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "quantity": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                            }
+                          },
+                          "required": [
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "fio2": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "po2": {
+                        "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                      },
+                      "perfusate": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                          },
+                          "carrier": {
+                            "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                          },
+                          "components": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                                },
+                                "concentration": {
+                                  "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                                },
+                                "basis": {
+                                  "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "haematocrit": {
+                            "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                          },
+                          "volume": {
+                            "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                          },
+                          "management": {
+                            "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "parameters": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "quantity": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                            },
+                            "site": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            },
+                            "role": {
+                              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  "ischaemia": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        },
+                        "duration": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                        },
+                        "start": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        },
+                        "end": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "duration"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "phase"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "outcomes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/id"
+                  },
+                  "type": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "measure": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "stage_ref": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/id"
+                  },
+                  "assessment_time": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "assessment_time_origin": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "quantity": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "n_measured": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "n_event": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "event_direction": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "summary_statistic": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  }
+                },
+                "required": [
+                  "id",
+                  "measure"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "series": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "indicator": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "subject": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "aggregation": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "stage_ref": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/id"
+                        },
+                        "time_origin": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        },
+                        "elapsed": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                        },
+                        "quantity": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                        },
+                        "summary_statistic": {
+                          "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                        }
+                      },
+                      "required": [
+                        "stage_ref",
+                        "time_origin",
+                        "elapsed",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "indicator",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "stages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "comparisons": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/id"
+            },
+            "arm_ref": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/id"
+            },
+            "reference_arm_ref": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/id"
+            },
+            "measure": {
+              "$ref": "../ohf-2.1.schema.json#/$defs/text"
+            },
+            "statistics": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "measure": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/text"
+                  },
+                  "quantity": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  },
+                  "p": {
+                    "$ref": "../ohf-2.1.schema.json#/$defs/quantity"
+                  }
+                },
+                "required": [
+                  "measure"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "arm_ref",
+            "reference_arm_ref",
+            "measure"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "arms"
+    ],
+    "additionalProperties": false
+  }
+}

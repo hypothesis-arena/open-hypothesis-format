@@ -1,0 +1,25 @@
+source_block	accession	url
+dat1	SRR22764587	https://www.ncbi.nlm.nih.gov/sra/?term=SRR22764587
+dat1	ERR14151077	https://www.ebi.ac.uk/ena/browser/view/ERR14151077
+dat1	ERR14835526	https://www.ebi.ac.uk/ena/browser/view/ERR14835526
+dat1	ERR14886531	https://www.ebi.ac.uk/ena/browser/view/ERR14886531
+dat1	ERR15232676	https://www.ebi.ac.uk/ena/browser/view/ERR15232676
+dat1	ERR14835877	https://www.ebi.ac.uk/ena/browser/view/ERR14835877
+dat1	ERR14835527	https://www.ebi.ac.uk/ena/browser/view/ERR14835527
+dat1	ERR15350389	https://www.ebi.ac.uk/ena/browser/view/ERR15350389
+dat1	ERR15350390	https://www.ebi.ac.uk/ena/browser/view/ERR15350390
+dat1	ERR14835528	https://www.ebi.ac.uk/ena/browser/view/ERR14835528
+dat1	SRR27386477	https://www.ncbi.nlm.nih.gov/sra/?term=SRR27386477
+dat1	ERR14835524	https://www.ebi.ac.uk/ena/browser/view/ERR14835524
+dat1	SRR27386467	https://www.ncbi.nlm.nih.gov/sra/?term=SRR27386467
+dat1	SRR22938947	https://www.ncbi.nlm.nih.gov/sra/?term=SRR22938947
+dat1	SRR22938943	https://www.ncbi.nlm.nih.gov/sra/?term=SRR22938943
+dat1	SRR27386475	https://www.ncbi.nlm.nih.gov/sra/?term=SRR27386475
+dat2	GCA_034700045.1	https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_034700045.1/
+dat2	JAQGCT010000009.1	https://www.ncbi.nlm.nih.gov/nuccore/JAQGCT010000009.1
+dat3	JAQIXM010000208.1	https://www.ncbi.nlm.nih.gov/nuccore/JAQIXM010000208.1
+dat3	SEYY01012601.1	https://www.ncbi.nlm.nih.gov/nuccore/SEYY01012601.1
+dat3	OZ125854.1	https://www.ncbi.nlm.nih.gov/nuccore/OZ125854.1
+dat4	SRR15593701	https://www.ncbi.nlm.nih.gov/sra/?term=SRR15593701
+dat5	PRJNA916870	https://www.ncbi.nlm.nih.gov/bioproject/PRJNA916870
+ev-anticodon · Inputs	NC_038207.1	https://www.ncbi.nlm.nih.gov/nuccore/NC_038207.1

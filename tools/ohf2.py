@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 import jsonschema
 import yaml
@@ -132,11 +133,12 @@ def load_card(path):
     return read_json(path)
 
 
-def load_schema():
-    schema = read_json(SCHEMA / "ohf-2.0.schema.json")
-    profile = (SCHEMA / "profiles/biostasis.schema.json").read_text(encoding="utf-8")
+def load_schema(version="2.1"):
+    directory = SCHEMA.parent / version
+    schema = read_json(directory / f"ohf-{version}.schema.json")
+    profile = (directory / "profiles/biostasis.schema.json").read_text(encoding="utf-8")
     # Resolve the two local schema documents without network access.
-    schema["$defs"]["studies"] = json.loads(profile.replace("../ohf-2.0.schema.json#", "#"))
+    schema["$defs"]["studies"] = json.loads(profile.replace(f"../ohf-{version}.schema.json#", "#"))
     for variant in schema["$defs"]["block"]["oneOf"]:
         if "studies" in variant["properties"]:
             variant["properties"]["studies"] = {"$ref": "#/$defs/studies"}
@@ -144,6 +146,7 @@ def load_schema():
 
 
 CARD = load_schema()
+LEGACY_CARD = load_schema("2.0")
 AUDIT = read_json(SCHEMA / "audit.schema.json")
 
 
@@ -151,7 +154,7 @@ def check_schema(value, schema):
     validator = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
     error = next(validator.iter_errors(value), None)
     if error:
-        if error.validator == "oneOf" and error.schema is CARD["$defs"]["block"] and isinstance(error.instance, dict):
+        if error.validator == "oneOf" and error.schema is schema.get("$defs", {}).get("block") and isinstance(error.instance, dict):
             for index, variant in enumerate(error.validator_value):
                 if variant["properties"]["kind"]["const"] == error.instance.get("kind"):
                     error = next(e for e in error.context if e.schema_path[0] == index)
@@ -197,6 +200,10 @@ def check_links(card):
             for entry in index(block["items"], "key"):
                 refs[f"#{key}/{entry}"] = "citation"
         if block["kind"] == "data":
+            for item in block["items"]:
+                if "url" in item:
+                    parsed = urlsplit(item["url"])
+                    require(parsed.hostname and parsed.port != 0, "invalid dataset URL")
             ids = {(item["scheme"], item["id"], item.get("version")) for item in block["items"]}
             require(len(ids) == len(block["items"]), "duplicate dataset")
 
@@ -281,7 +288,7 @@ def digest(card):
 
 
 def validate(card, root, update=False):
-    check_schema(card, CARD)
+    check_schema(card, LEGACY_CARD if isinstance(card, dict) and card.get("ohf") == "2.0" else CARD)
     check_links(card)
     if "released_at" in card:
         require(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
@@ -746,7 +753,48 @@ def prose_html(text):
     return "<p>" + text.replace("\n\n", "</p><p>") + "</p>"
 
 
-def render(card, root):
+def overview(card, audit):
+    """Build a navigable map from explicit targets, without inferring support."""
+    out = []
+    labels = {}
+    groups = {}
+    for block in card["blocks"]:
+        key = "#" + block["id"]
+        labels[key] = block.get("heading") or block.get("statement") or block["id"]
+        for atom in block.get("atoms", []):
+            labels[key + "/" + atom["id"]] = atom["text"]
+        for target in block.get("targets", []):
+            groups.setdefault(target, []).append(block)
+
+    def link(ref):
+        return f'<a href="{escape(ref)}">{escape(labels.get(ref, ref))}</a>'
+
+    if groups:
+        out.append("<h2>Explore by target</h2>")
+        for target, blocks in groups.items():
+            out.append(f'<details><summary>{escape(labels.get(target, target))} ({len(blocks)})</summary>')
+            out.append(link(target) + "<ul>")
+            for block in blocks:
+                direction = escape(block.get("direction", block.get("result", "")))
+                out.append(f'<li>{escape(block["kind"])} · {link("#" + block["id"])} {direction}</li>')
+            out.append("</ul></details>")
+    if card.get("gaps"):
+        out.append("<h2>Known gaps</h2>")
+        for gap in card["gaps"]:
+            out.append(f'<p>{link(gap["target"])} · {escape(gap["reason"])} · {escape(gap.get("note", ""))}</p>')
+    if card.get("change") or audit:
+        out.append("<h2>Revision and review</h2>")
+        if card.get("change"):
+            out.append("<p>" + escape(card["change"]["note"]) + "</p>")
+        if audit:
+            readiness(card, audit)
+            for field in ("result", "date", "by", "checked", "details"):
+                if field in audit:
+                    out.append(f"<p>{field.title()} · {escape(audit[field])}</p>")
+    return out
+
+
+def render(card, root, audit=None):
     title = escape(card.get("title", card["id"]))
     people = {p["id"]: escape(p.get("name") or f"{p['model']} {p['version']}")
               for p in card["contributors"]}
@@ -757,17 +805,23 @@ def render(card, root):
 body{max-width:48rem;margin:4rem auto;padding:0 5%;font:18px/1.6 Georgia,serif;color:#192f34}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1}h2{border-top:1px solid #ccc;padding-top:1em}
 small,summary,figcaption{font:15px/1.5 system-ui;color:#426560}summary{cursor:pointer}
-img{max-width:100%}article{margin-bottom:2em}p,pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body{overflow-wrap:anywhere}summary{cursor:pointer;padding:.5rem 0}article:target,p:target{outline:2px solid #59978b}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font:15px/1.5 system-ui}
+td,th{padding:.35rem;text-align:left;border-bottom:1px solid #bbb}img{max-width:100%}article{margin-bottom:2em}p,pre{white-space:pre-wrap;overflow-wrap:anywhere}
 a{color:#145c63}figure{margin:1em 0}pre{font-size:14px}
-</style><main>""", f"<small>OHF 2.0 · {card['status']} · v{card['version']}</small>",
+</style><main>""", f"<small>OHF {card['ohf']} · {card['status']} · v{card['version']}</small>",
            f"<h1>{title}</h1>", f"<p>{escape(card.get('abstract',''))}</p>"]
+    out.extend(overview(card, audit))
     files = index(card.get("files", []), "path")
     for kind, label in ORDER.items():
         group = [b for b in card["blocks"] if b["kind"] == kind]
         if kind == "related" and card.get("related"):
             out.append(f"<h2>{label}</h2>")
             for link in card["related"]:
-                out.append(f"<p>{link['relation']} · {escape(link['ref'])}</p>")
+                ref = escape(link["ref"])
+                if ref.startswith(("https://", "http://")):
+                    ref = f'<a href="{ref}">{ref}</a>'
+                out.append(f"<p>{escape(link['relation'])} · {ref}</p>")
         if not group:
             continue
         out.append(f"<h2>{label}</h2>")
@@ -794,9 +848,14 @@ a{color:#145c63}figure{margin:1em 0}pre{font-size:14px}
             out.append(prose_html(b["markdown"]))
             for atom in b.get("atoms", []):
                 out.append(f'<p id="{b["id"]}/{atom["id"]}">{atom["id"]} · {escape(atom["text"])}</p>')
-            for field in ("rationale", "stakes", "approach", "limitations", "method", "preset_criteria"):
+            for field in ("scope", "endpoint", "rationale", "stakes", "approach", "limitations", "method", "preset_criteria"):
                 if field in b:
                     out.append(f"<p>{field.title()} · {escape(b[field])}</p>")
+            for field in ("threshold", "estimate", "horizon"):
+                if field in b:
+                    value = b[field]
+                    number = value.get("value", value.get("interval"))
+                    out.append(f'<p>{field.title()} · {escape(str(number))} {escape(value["unit"])}</p>')
             if kind == "references":
                 for entry in b["items"]:
                     url = entry.get("url") or ("https://doi.org/" + entry["doi"] if "doi" in entry
@@ -804,8 +863,15 @@ a{color:#145c63}figure{margin:1em 0}pre{font-size:14px}
                     out.append(f'<p id="{b["id"]}/{entry["key"]}"><a href="{escape(url)}">'
                                f'{escape(entry["citation"])}</a></p>')
             if kind == "data":
+                out.append("<table><thead><tr><th>Scheme</th><th>Identifier</th><th>Description</th></tr></thead><tbody>")
                 for entry in b["items"]:
-                    out.append(f'<p>{escape(entry["scheme"])} · {escape(entry["id"])}</p>')
+                    label = escape(entry["id"])
+                    if "url" in entry:
+                        label = f'<a href="{escape(entry["url"])}">{label}</a>'
+                    description = escape(entry.get("description", ""))
+                    version = " · " + escape(entry["version"]) if "version" in entry else ""
+                    out.append(f'<tr><td>{escape(entry["scheme"])}</td><td>{label}{version}</td><td>{description}</td></tr>')
+                out.append("</tbody></table>")
             out.append(f"<small>{people[b.get('by', default)]}</small> ")
             refs = list(b.get("targets", []))
             for field in ("sources", "figures", "generated_from", "discriminated_by"):
@@ -835,7 +901,7 @@ def main():
     args = parser.parse_args()
     path = args.input
     card = load_card(path)
-    require(args.audit is None or args.command == "validate", "--audit requires validate")
+    require(args.audit is None or args.command in ("validate", "render"), "--audit requires validate or render")
     if args.command == "from15":
         card = from15(card)
     validate(card, path.parent, update=args.command == "hash")
@@ -846,7 +912,7 @@ def main():
         if audit is not None:
             output += "Audit result: " + audit["result"] + "\n"
     elif args.command == "render":
-        output = render(card, path.parent)
+        output = render(card, path.parent, read_json(args.audit) if args.audit else None)
     elif args.command == "json2md":
         output = json2md(card)
     else:

@@ -1,0 +1,936 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^#[A-Za-z0-9_][\\w.-]*(/[A-Za-z0-9_][\\w.-]*)?$"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "locator": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "ref",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "interval": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "^[!-~]+$"
+        },
+        "uncertainty": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "lower": {
+              "type": "number"
+            },
+            "upper": {
+              "type": "number"
+            },
+            "level": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "amount"
+              ]
+            },
+            {
+              "required": [
+                "lower",
+                "upper"
+              ]
+            }
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "as_printed": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "interval"
+          ]
+        }
+      ]
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "markdown"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "markdown": {
+          "type": "string",
+          "pattern": "^(?![\\s\\S]*\\r)(?=[\\s\\S]*\\S)[\\s\\S]*[^\\n](?![\\s\\S])"
+        },
+        "heading": {
+          "$ref": "#/$defs/text"
+        },
+        "by": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "claim"
+            },
+            "statement": {
+              "$ref": "#/$defs/text"
+            },
+            "scope": {
+              "$ref": "#/$defs/text"
+            },
+            "context": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "atoms": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "text": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "role": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "id",
+                  "text",
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "statement"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "significance"
+            },
+            "explains": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "reinterprets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "benefit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "summary"
+            }
+          },
+          "required": []
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "mechanism"
+            },
+            "entities": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "required": []
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "figure"
+            },
+            "file": {
+              "$ref": "#/$defs/text"
+            },
+            "figure_kind": {
+              "enum": [
+                "concept",
+                "mechanism",
+                "observation",
+                "data_plot",
+                "prediction",
+                "comparison",
+                "adapted_from_source"
+              ]
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            },
+            "alt": {
+              "$ref": "#/$defs/text"
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "panel": {
+              "$ref": "#/$defs/text"
+            },
+            "generated_from": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "required": [
+            "file",
+            "figure_kind",
+            "caption",
+            "alt"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "evidence"
+            },
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed",
+                "context"
+              ]
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "analysis": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/ref"
+                  }
+                },
+                "inputs": {
+                  "$ref": "#/$defs/text"
+                },
+                "outputs": {
+                  "$ref": "#/$defs/text"
+                },
+                "plan": {
+                  "enum": [
+                    "prespecified",
+                    "exploratory",
+                    "post_hoc"
+                  ]
+                },
+                "method": {
+                  "$ref": "#/$defs/text"
+                },
+                "code_ref": {
+                  "$ref": "#/$defs/ref"
+                }
+              },
+              "required": [
+                "data",
+                "inputs",
+                "outputs",
+                "plan"
+              ],
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "method"
+                  ]
+                },
+                {
+                  "required": [
+                    "code_ref"
+                  ]
+                }
+              ]
+            },
+            "analysis_ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "estimate": {
+              "$ref": "#/$defs/quantity"
+            },
+            "limitations": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "heading",
+            "direction"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "alternative"
+            },
+            "discriminated_by": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "required": []
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "prediction"
+            },
+            "statement": {
+              "$ref": "#/$defs/text"
+            },
+            "endpoint": {
+              "$ref": "#/$defs/text"
+            },
+            "direction": {
+              "$ref": "#/$defs/text"
+            },
+            "threshold": {
+              "$ref": "#/$defs/quantity"
+            },
+            "horizon": {
+              "$ref": "#/$defs/quantity"
+            },
+            "epistemic_status": {
+              "enum": [
+                "novel",
+                "retrodicted",
+                "accommodated"
+              ]
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "required": [
+            "statement"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "falsification"
+            },
+            "condition": {
+              "$ref": "#/$defs/text"
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "required": [
+            "condition"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "question"
+            },
+            "question": {
+              "$ref": "#/$defs/text"
+            },
+            "rationale": {
+              "$ref": "#/$defs/text"
+            },
+            "stakes": {
+              "$ref": "#/$defs/text"
+            },
+            "approach": {
+              "$ref": "#/$defs/text"
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "spawned": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "status": {
+              "enum": [
+                "open",
+                "answered"
+              ]
+            }
+          },
+          "required": [
+            "question"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "validation"
+            },
+            "result": {
+              "enum": [
+                "supported",
+                "refuted",
+                "inconclusive"
+              ]
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "method": {
+              "$ref": "#/$defs/text"
+            },
+            "preset_criteria": {
+              "$ref": "#/$defs/text"
+            },
+            "figures": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "limitations": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "result",
+            "targets",
+            "date",
+            "by"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "references"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "citation": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "doi": {
+                    "type": "string",
+                    "pattern": "^10\\.\\d{4,9}/\\S+$"
+                  },
+                  "pmid": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://[^\\s]+$"
+                  },
+                  "summary": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "key",
+                  "citation"
+                ],
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "doi"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pmid"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "items"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "data"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scheme": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "id": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "version": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://(?:\\[[0-9a-fA-F:.]+\\]|[^\\s/?#@:\\\\<>\"\\u0000-\\u001f\\u007f]+)(?::[0-9]+)?(?:[/?#][^\\s\\\\<>\"\\u0000-\\u001f\\u007f]*)?(?![\\s\\S])"
+                  },
+                  "description": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "scheme",
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "items"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "disclosure"
+            },
+            "coi": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "patents": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "acknowledgments": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "profile:biostasis"
+            },
+            "studies": {
+              "$ref": "profiles/biostasis.schema.json"
+            }
+          },
+          "required": [
+            "studies"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "ohf": {
+      "const": "2.1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "conjecture",
+        "supported",
+        "refuted",
+        "mixed",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "released_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "media_type": {
+            "type": "string",
+            "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+          },
+          "rights": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "path",
+          "media_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "related": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "$ref": "#/$defs/text"
+          },
+          "relation": {
+            "enum": [
+              "competes",
+              "extends",
+              "specializes",
+              "derived_from_question",
+              "supersedes",
+              "duplicates",
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "ref",
+          "relation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "model",
+              "organization"
+            ]
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "model": {
+            "$ref": "#/$defs/text"
+          },
+          "version": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "type": {
+              "const": "model"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "model",
+            "version"
+          ]
+        },
+        "else": {
+          "required": [
+            "name"
+          ]
+        }
+      }
+    },
+    "by": {
+      "$ref": "#/$defs/id"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "short": {
+      "$ref": "#/$defs/text"
+    },
+    "abstract": {
+      "$ref": "#/$defs/text"
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/block"
+      },
+      "contains": {
+        "properties": {
+          "kind": {
+            "const": "claim"
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/ref"
+          },
+          "reason": {
+            "enum": [
+              "not_reported",
+              "searched_not_found",
+              "not_applicable"
+            ]
+          },
+          "note": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "ohf",
+    "id",
+    "version",
+    "status",
+    "contributors",
+    "blocks"
+  ],
+  "additionalProperties": false
+}
